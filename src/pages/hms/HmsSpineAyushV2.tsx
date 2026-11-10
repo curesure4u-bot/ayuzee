@@ -70,7 +70,7 @@ const branchSpineData = [
   { branch: "Tenkasi", patients: 18, revenue: 108000, packages: 8, satisfaction: 4.4, successRate: 78 },
 ];
 
-const HmsSpineAyushV2 = () => {
+const HmsSpineAyush = () => {
   const [searchParams] = useSearchParams();
   const tab = searchParams.get("tab") || "dashboard";
   const [liveKPIs, setLiveKPIs] = useState({

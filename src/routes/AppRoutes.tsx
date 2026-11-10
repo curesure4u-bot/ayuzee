@@ -778,16 +778,70 @@ export const AppRoutes = () => (
               <Route path="doctor-leave" element={withSuspense(<P.HmsDoctorLeave />)} />
               <Route path="spine-ayush" element={withSuspense(<P.HmsSpineAyush />)} />
               <Route path="spine-ayush-v2" element={withSuspense(<P.HmsSpineAyushV2 />)} />
-              
-              {/* V2 Routes */}
-              <Route path="spine-ayush-v2/dashboard" element={withSuspense(<P.V2Dashboard />)} />
-              <Route path="spine-ayush-v2/assessment" element={withSuspense(<P.V2Assessment />)} />
-              <Route path="spine-ayush-v2/examination" element={withSuspense(<P.V2Examination />)} />
-              <Route path="spine-ayush-v2/patients" element={withSuspense(<P.V2Patients />)} />
-              <Route path="spine-ayush-v2/protocols" element={withSuspense(<P.V2Protocols />)} />
-              <Route path="spine-ayush-v2/packages" element={withSuspense(<P.V2Packages />)} />
-              <Route path="spine-ayush-v2/outcomes" element={withSuspense(<P.V2Outcomes />)} />
-              <Route path="spine-ayush-v2/franchise" element={withSuspense(<P.V2Franchise />)} />
+
+              {/* ─── Spine V2 Routes (exact copy of Spine for backup/comparison) ─── */}
+              <Route path="v2-spine-command-center" element={withSuspense(<P.V2SpineCommandCenter />)} />
+              <Route path="v2-spine-checklists" element={withSuspense(<P.V2SpineChecklists />)} />
+              <Route path="v2-spine-dermatome-mapper" element={withSuspense(<P.V2SpineDermatomeMapper />)} />
+              <Route path="v2-spine-quick-protocol" element={withSuspense(<P.V2SpineQuickProtocol />)} />
+              <Route path="v2-spine-treatment-protocol-builder" element={withSuspense(<P.V2SpineTreatmentProtocolBuilder />)} />
+              <Route path="v2-spine-therapy-comparison" element={withSuspense(<P.V2SpineTherapyComparison />)} />
+              <Route path="v2-spine-level1-session" element={withSuspense(<P.V2SpineLevel1Session />)} />
+              <Route path="v2-spine-level2-session" element={withSuspense(<P.V2SpineLevel2Session />)} />
+              <Route path="v2-spine-therapies" element={withSuspense(<P.V2SpineIntegrativeTherapies />)} />
+              <Route path="v2-spine-therapies/:therapyId" element={withSuspense(<P.V2SpineTherapyDetail />)} />
+              <Route path="v2-spine-functional-neurology" element={withSuspense(<P.V2SpineFunctionalNeurology />)} />
+              <Route path="v2-spine-therapy-session" element={withSuspense(<P.V2SpineTherapySession />)} />
+              <Route path="v2-spine-outcome-tracker" element={withSuspense(<P.V2SpineOutcomeTracker />)} />
+              <Route path="v2-spine-patient-journey" element={withSuspense(<P.V2SpinePatientJourney />)} />
+              <Route path="v2-spine-patient-recovery" element={withSuspense(<P.V2SpinePatientRecovery />)} />
+              <Route path="v2-spine-discharge-plan" element={withSuspense(<P.V2SpineDischargePlan />)} />
+              <Route path="v2-spine-dispenza" element={withSuspense(<P.V2SpineDispenzaDashboard />)} />
+              <Route path="v2-spine-dispenza-breathwork" element={withSuspense(<P.V2SpineDispenzaBreathwork />)} />
+              <Route path="v2-spine-dispenza-body-blessing" element={withSuspense(<P.V2SpineDispenzaBodyBlessing />)} />
+              <Route path="v2-spine-dispenza-open-focus" element={withSuspense(<P.V2SpineDispenzaOpenFocus />)} />
+              <Route path="v2-spine-dispenza-walking" element={withSuspense(<P.V2SpineDispenzaWalking />)} />
+              <Route path="v2-spine-dispenza-pineal" element={withSuspense(<P.V2SpineDispenzaPineal />)} />
+              <Route path="v2-spine-dispenza-scheduler" element={withSuspense(<P.V2SpineDispenzaScheduler />)} />
+              <Route path="v2-spine-dispenza-journal" element={withSuspense(<P.V2SpineDispenzaJournal />)} />
+              <Route path="v2-spine-dispenza-coherence" element={withSuspense(<P.V2SpineDispenzaCoherence />)} />
+              <Route path="v2-spine-dispenza-rehearsal" element={withSuspense(<P.V2SpineDispenzaRehearsal />)} />
+              <Route path="v2-spine-dispenza-score" element={withSuspense(<P.V2SpineDispenzaScore />)} />
+              <Route path="v2-spine-modules" element={withSuspense(<P.V2SpineAyushModules />)} />
+              <Route path="v2-spine-modules/:moduleId" element={withSuspense(<P.V2SpineAyushModuleDetail />)} />
+              <Route path="v2-spine-ayush-native" element={withSuspense(<P.V2SpineAyushNativeModules />)} />
+              <Route path="v2-spine-clinical-resources" element={withSuspense(<P.V2SpineClinicalResources />)} />
+              <Route path="v2-spine-ai-tools" element={withSuspense(<P.V2SpineAITools />)} />
+              <Route path="v2-spine-franchise-hub" element={withSuspense(<P.V2SpineFranchiseHub />)} />
+              <Route path="v2-spine-franchise-setup" element={withSuspense(<P.V2SpineFranchiseSetup />)} />
+              <Route path="v2-spine-franchise-layout" element={withSuspense(<P.V2SpineFranchiseLayout />)} />
+              <Route path="v2-spine-franchise-ops" element={withSuspense(<P.V2SpineFranchiseOps />)} />
+              <Route path="v2-spine-franchise-cost" element={withSuspense(<P.V2SpineFranchiseCost />)} />
+              <Route path="v2-spine-franchise-roster" element={withSuspense(<P.V2SpineFranchiseRoster />)} />
+              <Route path="v2-spine-franchise-portal" element={withSuspense(<P.V2SpineFranchisePortal />)} />
+              <Route path="v2-spine-subscriptions" element={withSuspense(<P.V2SpineSubscriptions />)} />
+              <Route path="v2-spine-success-stories" element={withSuspense(<P.V2SpineSuccessStories />)} />
+              <Route path="v2-spine-offers" element={withSuspense(<P.V2SpineOffers />)} />
+              <Route path="v2-spine-video-library" element={withSuspense(<P.V2SpineVideoLibrary />)} />
+              <Route path="v2-spine-social-hub" element={withSuspense(<P.V2SpineSocialHub />)} />
+              <Route path="v2-spine-library" element={withSuspense(<P.V2SpineLibrary />)} />
+              <Route path="v2-spine-integrations" element={withSuspense(<P.V2SpineIntegrations />)} />
+              <Route path="v2-spine-referral-network" element={withSuspense(<P.V2SpineReferralNetwork />)} />
+              <Route path="v2-spine-wellness-age" element={withSuspense(<P.V2SpineWellnessAge />)} />
+              <Route path="v2-spine-rejuvenation" element={withSuspense(<P.V2SpineRejuvenation />)} />
+              <Route path="v2-spine-retreats" element={withSuspense(<P.V2SpineRetreats />)} />
+              <Route path="v2-spine-vajikarana" element={withSuspense(<P.V2SpineVajikaranaHub />)} />
+              <Route path="v2-spine-pelvic-floor" element={withSuspense(<P.V2SpinePelvicFloor />)} />
+              <Route path="v2-spine-vitality-assessment" element={withSuspense(<P.V2SpineVitalityAssessment />)} />
+              <Route path="v2-spine-rehab-registry" element={withSuspense(<P.V2SpineRehabRegistry />)} />
+              <Route path="v2-spine-rehab-followup" element={withSuspense(<P.V2SpineRehabFollowup />)} />
+              <Route path="v2-spine-csr" element={withSuspense(<P.V2SpineCsrManager />)} />
+              <Route path="v2-spine-followup-rules" element={withSuspense(<P.V2SpineFollowUpRules />)} />
+              <Route path="v2-spine-community" element={withSuspense(<P.V2SpineCommunityCoaching />)} />
+              <Route path="v2-spine-community-pipeline" element={withSuspense(<P.V2SpineCommunityPipeline />)} />
+              <Route path="v2-spine-cashflow-game" element={withSuspense(<P.V2SpineCashflowGame />)} />
+              <Route path="v2-spine-super-admin" element={withSuspense(<P.V2SpineSuperAdmin />)} />
+              <Route path="v2-spine-chief-physician" element={withSuspense(<P.V2SpineChiefPhysician />)} />
               <Route path="spine-modules" element={withSuspense(<P.HmsSpineAyushModules />)} />
               <Route path="spine-modules/:moduleId" element={withSuspense(<P.HmsSpineAyushModuleDetail />)} />
               <Route path="spine-therapies" element={withSuspense(<P.HmsSpineIntegrativeTherapies />)} />

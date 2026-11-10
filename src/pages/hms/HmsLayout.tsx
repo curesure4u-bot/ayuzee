@@ -456,16 +456,95 @@ const tabSubItems: Record<string, { divider?: string; to: string; label: string;
     { to: "/hms/spine-cashflow-game", label: "🎲 Spine Cashflow Game", icon: Dumbbell },
   ],
 
-  // Spine V2 Tab
+  // Spine V2 Tab — exact copy of Spine menu (backup/comparison)
   spinev2: [
-    { divider: "Spine V2 Dashboard", to: "/hms/spine-ayush-v2/dashboard", label: "V2 Dashboard", icon: Home },
-    { to: "/hms/spine-ayush-v2/assessment", label: "AI Assessment", icon: Brain },
-    { to: "/hms/spine-ayush-v2/examination", label: "7-System Examination", icon: Stethoscope },
-    { to: "/hms/spine-ayush-v2/patients", label: "Patient Management", icon: Users },
-    { to: "/hms/spine-ayush-v2/protocols", label: "Treatment Protocols", icon: Target },
-    { to: "/hms/spine-ayush-v2/packages", label: "Packages & Pricing", icon: Package },
-    { to: "/hms/spine-ayush-v2/outcomes", label: "Outcomes & Tracking", icon: Activity },
-    { to: "/hms/spine-ayush-v2/franchise", label: "Franchise KPIs", icon: Building2 },
+    { divider: "🔐 V2 Owner Only", to: "/hms/v2-spine-super-admin", label: "V2 Super Admin (Control)", icon: ShieldCheck },
+    { to: "/hms/v2-spine-chief-physician", label: "V2 Chief Physician Suite", icon: Crown },
+
+    { divider: "V2 Daily Operations", to: "/hms/v2-spine-command-center", label: "V2 ⭐ Daily Command Center", icon: LayoutDashboard },
+    { to: "/hms/spine-ayush-v2", label: "V2 Spine Dashboard", icon: Home },
+    { to: "/hms/v2-spine-checklists", label: "V2 SOP & Safety Checklists", icon: ClipboardCheck },
+
+    { divider: "V2 Patient Journey", to: "/hms/spine-ayush-v2?tab=assessment", label: "V2 AI Assessment (₹199)", icon: Brain },
+    { to: "/hms/spine-ayush-v2?tab=examination", label: "V2 Examination (7 Systems)", icon: Stethoscope },
+    { to: "/hms/spine-ayush-v2?tab=connections", label: "V2 Disease Connection Map", icon: Activity },
+    { to: "/hms/v2-spine-dermatome-mapper", label: "V2 Dermatome Mapper", icon: Brain },
+
+    { divider: "V2 Treatment Planning", to: "/hms/v2-spine-quick-protocol", label: "V2 Quick Protocol Builder", icon: Zap },
+    { to: "/hms/v2-spine-treatment-protocol-builder", label: "V2 Advanced Protocol Builder", icon: ClipboardList },
+    { to: "/hms/v2-spine-therapy-comparison", label: "V2 Therapy Comparison Engine", icon: Scale },
+    { to: "/hms/spine-ayush-v2?tab=packages", label: "V2 Packages & Pricing", icon: Package },
+
+    { divider: "V2 Treatment Delivery", to: "/hms/spine-ayush-v2?tab=level1", label: "V2 Level 1: First Treatment", icon: Syringe },
+    { to: "/hms/spine-ayush-v2?tab=protocols", label: "V2 Level 2: Panchakarma", icon: Sparkles },
+    { to: "/hms/v2-spine-therapies", label: "V2 All Therapies (19)", icon: Globe },
+    { to: "/hms/v2-spine-functional-neurology", label: "V2 T19: Functional Neurology", icon: Brain },
+    { to: "/hms/v2-spine-level1-session", label: "V2 Record Level 1 Session", icon: Zap },
+    { to: "/hms/v2-spine-level2-session", label: "V2 Record Level 2 Session", icon: Sparkles },
+    { to: "/hms/v2-spine-therapy-session", label: "V2 Record Therapy Session", icon: Stethoscope },
+
+    { divider: "V2 Tracking & Outcomes", to: "/hms/v2-spine-outcome-tracker", label: "V2 Outcome Tracker", icon: Activity },
+    { to: "/hms/v2-spine-patient-journey", label: "V2 Patient Journey", icon: Heart },
+    { to: "/hms/v2-spine-patient-recovery", label: "V2 Patient Recovery Score", icon: Target },
+    { to: "/hms/v2-spine-discharge-plan", label: "V2 Discharge & Home Plan", icon: FileText },
+
+    { divider: "V2 Mind-Body (Dispenza)", to: "/hms/v2-spine-dispenza", label: "V2 All 10 Tools (Dashboard)", icon: Brain },
+    { to: "/hms/v2-spine-dispenza-breathwork", label: "V2 Breath Work (Spinal)", icon: Wind, badge: "premium" },
+    { to: "/hms/v2-spine-dispenza-body-blessing", label: "V2 Body Part Blessing", icon: Heart, badge: "premium" },
+    { to: "/hms/v2-spine-dispenza-open-focus", label: "V2 Space-Time (Open Focus)", icon: Maximize, badge: "free" },
+    { to: "/hms/v2-spine-dispenza-walking", label: "V2 Walking Meditation", icon: Footprints, badge: "premium" },
+    { to: "/hms/v2-spine-dispenza-pineal", label: "V2 Pineal Gland Activation", icon: Sparkles, badge: "premium" },
+    { to: "/hms/v2-spine-dispenza-scheduler", label: "V2 Meditation Scheduler", icon: CalendarClock, badge: "premium" },
+    { to: "/hms/v2-spine-dispenza-journal", label: "V2 Elevated Emotion Journal", icon: BookHeart, badge: "free" },
+    { to: "/hms/v2-spine-dispenza-coherence", label: "V2 Coherence Healing (Group)", icon: Users, badge: "clinic" },
+    { to: "/hms/v2-spine-dispenza-rehearsal", label: "V2 Mental Rehearsal", icon: Brain, badge: "premium" },
+    { to: "/hms/v2-spine-dispenza-score", label: "V2 Brain-Heart Coherence Score", icon: Activity, badge: "premium" },
+
+    { divider: "V2 Clinical Knowledge", to: "/hms/v2-spine-modules", label: "V2 All Modules (M1-M18)", icon: GraduationCap },
+    { to: "/hms/v2-spine-ayush-native", label: "V2 AYUSH Native (M14-M18)", icon: Leaf },
+    { to: "/hms/v2-spine-clinical-resources", label: "V2 Clinical Resources", icon: BookOpen },
+    { to: "/hms/v2-spine-ai-tools", label: "V2 AI Tools (Intelligence)", icon: Brain },
+    { to: "/hms/spine-ayush-v2?tab=rejuvenation", label: "V2 Rejuvenation", icon: Heart },
+    { to: "/hms/spine-ayush-v2?tab=followup", label: "V2 Follow-up (Video LMS)", icon: Smartphone },
+
+    { divider: "V2 Franchise Tools", to: "/hms/v2-spine-franchise-hub", label: "V2 Franchise Hub (Home)", icon: Building2 },
+    { to: "/hms/v2-spine-franchise-setup", label: "V2 1. Setup Wizard", icon: Rocket },
+    { to: "/hms/v2-spine-franchise-layout", label: "V2 2. Layout Planner", icon: LayoutGrid },
+    { to: "/hms/v2-spine-franchise-ops", label: "V2 3. Operations Dashboard", icon: BarChart3 },
+    { to: "/hms/v2-spine-franchise-cost", label: "V2 4. Cost Calculator", icon: Calculator },
+    { to: "/hms/v2-spine-franchise-roster", label: "V2 5. Staff Roster", icon: CalendarClock },
+    { to: "/hms/v2-spine-franchise-portal", label: "V2 6. Patient Portal", icon: Smartphone },
+
+    { divider: "V2 Growth & Revenue", to: "/hms/v2-spine-subscriptions", label: "V2 Memberships & Subscriptions", icon: Repeat },
+    { to: "/hms/v2-spine-success-stories", label: "V2 Success Stories", icon: Trophy },
+    { to: "/hms/v2-spine-offers", label: "V2 Offers & Promotions", icon: Tag },
+
+    { divider: "V2 Content & Marketing", to: "/hms/v2-spine-video-library", label: "V2 Video Library (YouTube)", icon: Video },
+    { to: "/hms/v2-spine-social-hub", label: "V2 Social Hub", icon: Share2 },
+    { to: "/hms/v2-spine-library", label: "V2 Patient Library", icon: BookOpen },
+    { to: "/hms/v2-spine-integrations", label: "V2 Integrations & APIs", icon: Plug },
+
+    { divider: "V2 Referral & Influencer", to: "/hms/v2-spine-referral-network", label: "V2 Referral Network Hub", icon: Users },
+
+    { divider: "V2 Longevity & Rejuvenation", to: "/hms/v2-spine-wellness-age", label: "V2 Wellness Age Tracker", icon: Gauge },
+    { to: "/hms/v2-spine-rejuvenation", label: "V2 Rejuvenation (Rasayana)", icon: Flower2 },
+    { to: "/hms/v2-spine-retreats", label: "V2 Retreats & Boot Camps", icon: Tent },
+
+    { divider: "V2 Vitality & Vajikarana (18+)", to: "/hms/v2-spine-vajikarana", label: "V2 Vajikarana & Pelvic Health", icon: HeartPulse },
+    { to: "/hms/v2-spine-pelvic-floor", label: "V2 Pelvic Floor / Kegel Program", icon: Dumbbell },
+    { to: "/hms/v2-spine-vitality-assessment", label: "V2 Confidential Assessment", icon: ClipboardList },
+
+    { divider: "V2 Spinal Injury Rehab & CSR", to: "/hms/v2-spine-rehab-registry", label: "V2 Rehab Registry", icon: Accessibility },
+    { to: "/hms/v2-spine-rehab-followup", label: "V2 Tele-Rehab Follow-Up", icon: Smartphone },
+    { to: "/hms/v2-spine-csr", label: "V2 CSR Fund & Sponsorship", icon: HeartHandshake },
+
+    { divider: "V2 Community & Business", to: "/hms/v2-spine-followup-rules", label: "V2 Follow-Up Rules", icon: Bell },
+    { to: "/hms/v2-spine-community", label: "V2 Community & Funnel", icon: Crown },
+    { to: "/hms/v2-spine-community-pipeline", label: "V2 Engagement Pipeline", icon: Users },
+    { to: "/hms/spine-ayush-v2?tab=franchise", label: "V2 Franchise Operations", icon: Building2 },
+    { to: "/hms/spine-ayush-v2?tab=marketing", label: "V2 Funnel & Marketing", icon: Globe },
+    { to: "/hms/spine-ayush-v2?tab=kpis", label: "V2 Franchise KPIs", icon: BarChart3 },
+    { to: "/hms/v2-spine-cashflow-game", label: "V2 🎲 Spine Cashflow Game", icon: Dumbbell },
   ],
 
   // Legacy Productivity
@@ -680,7 +759,7 @@ const HmsLayout = () => {
     else if (
       p.includes("/hms/spine-")
     ) { setActiveTab("spine"); }
-    else if (p.includes("/hms/spine-ayush-v2")) { setActiveTab("spinev2"); }
+    else if (p.includes("/hms/spine-ayush-v2") || p.includes("/hms/v2-spine-")) { setActiveTab("spinev2"); }
 
     // Default: dashboard (for settings, masters, branch management, etc.)
     else { setActiveTab("dashboard"); }
