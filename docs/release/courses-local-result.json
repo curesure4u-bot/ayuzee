@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-07T16:17:37.917Z",
+  "target": "Existing local Auth/PostgREST/PostgreSQL, actual local TOTP, fictional checkout/capture only",
+  "candidateFingerprint": "bf8cbcf0bbfae824dd686c4b985579ac76b4413865eee1da2fb14b115cd7260c",
+  "passed": 6,
+  "scenarios": [
+    "Ten native draft retries create one owned version; learners cannot read draft answers",
+    "Explicit content delegation and real local TOTP gate independent publication",
+    "Ten native enrolments pin one approved version; private answers and foreign records deny",
+    "Ten acknowledgement/grade/issue retries each produce one persisted effect; published attempt limit is immutable",
+    "Real local capture/activation grants paid learning; pending refund withdraws current access",
+    "Strict payload/worker fences and current native Auth session deny forged progress and old token access"
+  ],
+  "syntheticUsersCleaned": 6,
+  "syntheticCoursesCleaned": 2,
+  "policiesDisabled": true,
+  "hostedChanges": false,
+  "providerApiRequests": 0,
+  "paidResources": false
+}

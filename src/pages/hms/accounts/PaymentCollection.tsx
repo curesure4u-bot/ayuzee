@@ -48,7 +48,7 @@ const PaymentCollection = () => {
   const loadPayments = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_patient_advances")
         .select("*")
         .order("created_at", { ascending: false })
@@ -56,7 +56,7 @@ const PaymentCollection = () => {
 
       if (error) throw error;
 
-      setPayments((data || []).map((a: any, idx: number) => ({
+      setPayments((data || []).map((a, idx: number) => ({
         id: a.id,
         receiptNo: a.receipt_number || `RCT-${idx + 1}`,
         patientName: "Patient",

@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Heart, MessageCircle, Flag, Pencil, Trash2, LockKeyhole, Globe2, Check } from 'lucide-react';
 import { z } from 'zod';
-import { commentSchema, type CommunityPost, type CommunitySource } from './model';
+import { commentSchema, nextCommunityCursor, type CommunityPost, type CommunitySource } from './model';
+import { CommunityPageControls } from './CommunityPages';
+import { useCommunityPagination } from './useCommunityPagination';
 const displayDate = (date: string) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
 export function Avatar({ name }: { name: string }) { return <span className="cp-avatar" aria-hidden="true">{name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || 'A'}</span>; }
 export function PostCard({ post, source, contextKey, run, onEdit, onDelete, onReport, highlighted = false }: {
@@ -11,12 +13,25 @@ export function PostCard({ post, source, contextKey, run, onEdit, onDelete, onRe
   onEdit(): void; onDelete(): void; onReport(): void; highlighted?: boolean;
 }) {
   const [commentsOpen, setCommentsOpen] = useState(highlighted); const [draft, setDraft] = useState(''); const [busy, setBusy] = useState(false);
-  const comments = useQuery({ queryKey: ['community', contextKey, 'comments', post.id], enabled: commentsOpen,
-    queryFn: async ({ signal }) => z.object({ comments: z.array(commentSchema).max(50) }).parse(await source.request('comments', { id: post.id }, signal)) });
+  const pages = useCommunityPagination();
+  const commentsHeading = useRef<HTMLHeadingElement>(null);
+  const replyRequest = useRef<{ body: string; key: string } | null>(null);
+  const comments = useQuery({ queryKey: ['community', contextKey, 'comments', post.id, pages.cursor], enabled: commentsOpen,
+    queryFn: async ({ signal }) => z.object({ comments: z.array(commentSchema).max(50), nextCursor: nextCommunityCursor })
+      .parse(await source.request('comments', { id: post.id, ...pages.payload }, signal)) });
   async function action(callback: () => Promise<unknown>, message: string) { if (busy) return false; setBusy(true); try { return await run(callback, message); } finally { setBusy(false); } }
   async function submitComment(event: React.FormEvent) {
-    event.preventDefault(); if (!draft.trim() || draft.length > 1000) return;
-    if (await action(() => source.request('comment', { id: post.id, body: draft.trim() }), 'Comment posted.')) setDraft('');
+    event.preventDefault();
+    const body = draft.trim();
+    if (!body || draft.length > 1000 || busy) return;
+    if (replyRequest.current?.body !== body) {
+      replyRequest.current = { body, key: crypto.randomUUID() };
+    }
+    const requestKey = replyRequest.current.key;
+    if (await action(() => source.request('comment', { id: post.id, body, request_key: requestKey }), 'Comment posted.')) {
+      replyRequest.current = null;
+      setDraft(current => current.trim() === body ? '' : current);
+    }
   }
   const totalVotes = post.poll?.options.reduce((total, option) => total + option.votes, 0) ?? 0;
   const closed = Boolean(post.poll && Date.parse(post.poll.closesAt) <= Date.now());
@@ -38,11 +53,11 @@ export function PostCard({ post, source, contextKey, run, onEdit, onDelete, onRe
       {post.mine ? <><button className="cp-action cp-more" onClick={onEdit} aria-label={`Edit ${post.title}`}><Pencil size={17} aria-hidden="true" /></button><button className="cp-action" onClick={onDelete} aria-label={`Delete ${post.title}`}><Trash2 size={17} aria-hidden="true" /></button></> : <button className="cp-action cp-more" onClick={onReport} aria-label={`Report ${post.title}`}><Flag size={17} aria-hidden="true" /></button>}
     </div>
     {commentsOpen && <section className="cp-comment-section" id={`comments-${post.id}`} aria-label={`Comments on ${post.title}`}>
-      <h3 className="font-semibold">Conversation</h3>
+      <h3 className="font-semibold" ref={commentsHeading} tabIndex={-1}>Conversation</h3>
       {comments.isPending ? <p role="status">Loading comments…</p> : comments.isError ? <div className="cp-error" role="alert">Comments could not be loaded. <button className="cp-secondary" onClick={() => { void comments.refetch(); }}>Retry comments</button></div> : <>
         {comments.data.comments.length === 0 && <p className="cp-subtitle mt-3">No replies yet. Start a thoughtful conversation.</p>}
         {comments.data.comments.map(comment => <div className="cp-comment" key={comment.id}><strong>{comment.authorName}</strong><p>{comment.body}</p><div className="cp-meta"><time dateTime={comment.createdAt}>{displayDate(comment.createdAt)}</time>{comment.mine && <button className="cp-text-button" disabled={busy} onClick={() => { void action(() => source.request('delete_comment', { id: comment.id }), 'Comment removed.'); }}>Delete your comment</button>}</div></div>)}
-        {comments.data.comments.length === 50 && <p className="cp-meta">Showing the first 50 comments.</p>}
+        <CommunityPageControls label="comments" pages={pages} nextCursor={comments.data.nextCursor} onNavigate={() => commentsHeading.current?.focus()} />
       </>}
       <form onSubmit={submitComment} className="mt-4"><label className="cp-field">Write a reply<textarea value={draft} onChange={e => setDraft(e.target.value)} required maxLength={1000} rows={2} placeholder="Add to the conversation…" /></label><button type="submit" className="cp-primary" disabled={busy || !draft.trim()}>Post reply</button></form>
     </section>}

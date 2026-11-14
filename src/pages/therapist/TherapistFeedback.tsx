@@ -42,7 +42,7 @@ export default function TherapistFeedback() {
 
   const fetchReviews = async () => {
     setLoading(true);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("therapist_patient_reviews")
       .select("*")
       .eq("therapist_id", therapist.id)
@@ -54,7 +54,7 @@ export default function TherapistFeedback() {
   };
 
   const submitResponse = async (reviewId: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("therapist_patient_reviews")
       .update({ therapist_response: responseText, responded_at: new Date().toISOString() })
       .eq("id", reviewId);

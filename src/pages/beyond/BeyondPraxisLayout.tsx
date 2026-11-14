@@ -117,20 +117,20 @@ const BeyondPraxisLayout = () => {
       }
 
       // Try to load beyond profile
-      const { data: beyondProfile } = await (supabase as any)
+      const { data: beyondProfile } = await (supabase)
         .from("beyond_profiles")
         .select("full_name, career_stage")
         .eq("user_id", userId)
         .maybeSingle();
 
-      const { data: xpData } = await (supabase as any)
+      const { data: xpData } = await (supabase)
         .from("beyond_user_xp")
         .select("total_xp, current_level, level_title")
         .eq("user_id", userId)
         .maybeSingle();
 
       // Load membership tier
-      const { data: subData } = await (supabase as any)
+      const { data: subData } = await (supabase)
         .from("beyond_membership_subscriptions")
         .select("plan_slug")
         .eq("user_id", userId)

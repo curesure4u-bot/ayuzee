@@ -28,7 +28,7 @@ export default function FranchiseOrderPortal() {
   const loadCatalog = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, quantity_available, cost_per_unit, batch_number")
         .gt("quantity_available", 0)
@@ -53,11 +53,11 @@ export default function FranchiseOrderPortal() {
       if (!user) { toast.error("Login required"); return; }
 
       // Create a transfer request (franchise order = transfer from main store)
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .insert({
-          from_store_id: (await (supabase as any).from("hms_ward_stores").select("id").limit(1).single()).data?.id,
-          to_store_id: (await (supabase as any).from("hms_ward_stores").select("id").limit(1).single()).data?.id,
+          from_store_id: (await (supabase).from("hms_ward_stores").select("id").limit(1).single()).data?.id,
+          to_store_id: (await (supabase).from("hms_ward_stores").select("id").limit(1).single()).data?.id,
           product_name: item.product_name,
           quantity: 10,
           batch_number: item.batch_number,

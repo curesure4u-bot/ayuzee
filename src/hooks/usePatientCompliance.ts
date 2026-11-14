@@ -86,7 +86,7 @@ export const usePatientCompliance = (patientId?: string): PatientComplianceData 
       // Fetch recent compliance scores (last 30 days)
       const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
 
-      const { data: scores, error: scoreErr } = await (supabase as any)
+      const { data: scores, error: scoreErr } = await (supabase)
         .from("patient_compliance_scores")
         .select("*")
         .eq("patient_id", patientId)
@@ -94,7 +94,7 @@ export const usePatientCompliance = (patientId?: string): PatientComplianceData 
         .order("score_date", { ascending: false });
 
       // Fetch badges
-      const { data: badges, error: badgeErr } = await (supabase as any)
+      const { data: badges, error: badgeErr } = await (supabase)
         .from("patient_compliance_badges")
         .select("*")
         .eq("patient_id", patientId)
@@ -126,7 +126,7 @@ export const usePatientCompliance = (patientId?: string): PatientComplianceData 
 
       // Map badges
       const mappedBadges: ComplianceBadge[] = (badges && badges.length > 0)
-        ? badges.map((b: any) => ({
+        ? badges.map((b) => ({
             id: b.id,
             name: b.badge_name,
             description: b.badge_description || "",
@@ -196,7 +196,7 @@ export const usePatientCompliance = (patientId?: string): PatientComplianceData 
 
     const overall = Math.round((scores.medication + scores.diet + scores.yoga + scores.followup + scores.lifestyle) / 5);
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("patient_compliance_scores")
       .upsert({
         patient_id: patientId,

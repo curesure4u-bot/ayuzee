@@ -62,13 +62,13 @@ export default function TherapistCommunication() {
   const fetchMessages = async () => {
     setLoading(true);
     const [inboxRes, sentRes] = await Promise.all([
-      (supabase as any)
+      (supabase)
         .from("therapist_messages")
         .select("*")
         .eq("recipient_id", therapist.id)
         .eq("recipient_type", "therapist")
         .order("created_at", { ascending: false }),
-      (supabase as any)
+      (supabase)
         .from("therapist_messages")
         .select("*")
         .eq("sender_id", therapist.id)
@@ -86,7 +86,7 @@ export default function TherapistCommunication() {
       setSelectedMessage(msg);
       return;
     }
-    await (supabase as any)
+    await (supabase)
       .from("therapist_messages")
       .update({ is_read: true, read_at: new Date().toISOString() })
       .eq("id", msg.id);
@@ -99,7 +99,7 @@ export default function TherapistCommunication() {
       toast.error("Subject and message are required");
       return;
     }
-    const { error } = await (supabase as any).from("therapist_messages").insert({
+    const { error } = await (supabase).from("therapist_messages").insert({
       sender_type: "therapist",
       sender_id: therapist.id,
       recipient_type: newRecipientType,

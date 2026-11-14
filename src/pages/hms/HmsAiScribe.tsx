@@ -220,7 +220,7 @@ const HmsAiScribe = () => {
   const submitFeedback = async (type: "up" | "down") => {
     setFeedbackGiven(type);
     try {
-      await (supabase as any).from("ai_feedback").insert({
+      await (supabase).from("ai_feedback").insert({
         feature: "ai-scribe",
         rating: type === "up" ? 1 : -1,
         context: { language, medSystem, had_transcript: !!transcript },

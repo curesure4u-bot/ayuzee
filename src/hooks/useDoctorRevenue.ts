@@ -41,7 +41,7 @@ export function useDoctorRevenue() {
     rules: CommissionRule[] = DEFAULT_RULES
   ): Promise<DoctorRevenueData> => {
     // Fetch all bills for this doctor in the period
-    const { data: bills } = await (supabase as any)
+    const { data: bills } = await (supabase)
       .from("hms_bills")
       .select("total_amount, paid_amount, bill_type")
       .eq("doctor_name", doctorName)
@@ -53,18 +53,18 @@ export function useDoctorRevenue() {
     const allBills = bills || [];
 
     const consultationRevenue = allBills
-      .filter((b: any) => b.bill_type === "consultation")
-      .reduce((s: number, b: any) => s + (b.paid_amount || 0), 0);
+      .filter((b) => b.bill_type === "consultation")
+      .reduce((s: number, b) => s + (b.paid_amount || 0), 0);
 
     const pharmacyRevenue = allBills
-      .filter((b: any) => b.bill_type === "pharmacy")
-      .reduce((s: number, b: any) => s + (b.paid_amount || 0), 0);
+      .filter((b) => b.bill_type === "pharmacy")
+      .reduce((s: number, b) => s + (b.paid_amount || 0), 0);
 
     const procedureRevenue = allBills
-      .filter((b: any) => ["procedure", "package"].includes(b.bill_type))
-      .reduce((s: number, b: any) => s + (b.paid_amount || 0), 0);
+      .filter((b) => ["procedure", "package"].includes(b.bill_type))
+      .reduce((s: number, b) => s + (b.paid_amount || 0), 0);
 
-    const totalRevenue = allBills.reduce((s: number, b: any) => s + (b.paid_amount || 0), 0);
+    const totalRevenue = allBills.reduce((s: number, b) => s + (b.paid_amount || 0), 0);
 
     // Calculate commission
     const consultRule = rules.find((r) => r.type === "consultation");
@@ -79,7 +79,7 @@ export function useDoctorRevenue() {
     const avgPct = totalRevenue > 0 ? (commission / totalRevenue) * 100 : 0;
 
     // Count consultations
-    const { count: consultCount } = await (supabase as any)
+    const { count: consultCount } = await (supabase)
       .from("hms_op_visits")
       .select("id", { count: "exact" })
       .eq("doctor_name", doctorName)
@@ -102,7 +102,7 @@ export function useDoctorRevenue() {
 
   const getAllDoctorsRevenue = async (startDate: string, endDate: string, branch = "Main Branch") => {
     // Get unique doctor names from bills
-    const { data: bills } = await (supabase as any)
+    const { data: bills } = await (supabase)
       .from("hms_bills")
       .select("doctor_name")
       .eq("branch", branch)
@@ -111,7 +111,7 @@ export function useDoctorRevenue() {
       .gte("bill_date", startDate)
       .lte("bill_date", endDate);
 
-    const doctorNames = [...new Set((bills || []).map((b: any) => b.doctor_name).filter(Boolean))];
+    const doctorNames = [...new Set((bills || []).map((b) => b.doctor_name).filter(Boolean))];
 
     const results: DoctorRevenueData[] = [];
     for (const name of doctorNames) {

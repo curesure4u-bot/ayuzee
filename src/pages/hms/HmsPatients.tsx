@@ -33,7 +33,7 @@ const HmsPatients = () => {
   const [aiHint, setAiHint] = useState("");
 
   const load = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("profiles")
       .select("user_id,full_name,phone,email,gender,age,blood_group,created_at")
       .order("created_at", { ascending: false })

@@ -29,7 +29,7 @@ const DeadStock = () => {
   const loadDeadStock = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("*")
         .gt("quantity_available", 0)
@@ -38,7 +38,7 @@ const DeadStock = () => {
       if (error) throw error;
 
       const now = new Date();
-      const deadItems: DeadStockItem[] = (data || []).map((item: any) => {
+      const deadItems: DeadStockItem[] = (data || []).map((item) => {
         const lastConsumed = item.last_consumed_at ? new Date(item.last_consumed_at) : new Date(item.created_at);
         const daysSince = Math.floor((now.getTime() - lastConsumed.getTime()) / (1000 * 60 * 60 * 24));
         return {

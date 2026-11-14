@@ -69,7 +69,7 @@ const PatientVitals = () => {
   const loadVitalsHistory = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_triage_records")
         .select("*")
         .order("created_at", { ascending: false })
@@ -77,7 +77,7 @@ const PatientVitals = () => {
 
       if (error) throw error;
 
-      setVitalsHistory((data || []).map((r: any) => ({
+      setVitalsHistory((data || []).map((r) => ({
         date: new Date(r.created_at).toLocaleDateString(),
         type: "OP",
         height: r.height?.toString() || "",
@@ -112,7 +112,7 @@ const PatientVitals = () => {
       const bpParts = bp.split("/");
       const bmi = height && weight ? (Number(weight) / ((Number(height) / 100) ** 2)).toFixed(1) : null;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_triage_records")
         .insert({
           patient_id: user.id,

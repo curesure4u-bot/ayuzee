@@ -32,7 +32,7 @@ export const useLoyalty = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_loyalty_members")
         .select("*")
         .order("points", { ascending: false });

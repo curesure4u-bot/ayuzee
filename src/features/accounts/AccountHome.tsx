@@ -37,6 +37,8 @@ export default function AccountHome() {
         : state.account && !state.account.completedAt ? <Onboarding key={state.session.user.id} fullName={state.account.fullName || String(state.session.user.user_metadata.full_name ?? '')} role={requestedType(state.session.user.user_metadata.requested_account_type)} />
         : state.account && <>
           <p>Welcome, {state.account.fullName}.</p>
+          <Link className="account-button secondary" to="/account/security">Manage authenticator security</Link>
+          <Link className="account-button secondary" to="/account/profile">Edit profile or apply for professional access</Link>
           {state.account.requestedRole !== 'patient' && !state.account.roles.includes(state.account.requestedRole) && primaryRole(state.account.roles) !== 'admin'
             ? <p role="status" className="account-feedback">Your {accountLabels[state.account.requestedRole]} access request is saved for review. Additional access will appear here when it is granted.</p> : null}
           {grantedRoles.length > 1 && <h2 className="text-2xl font-semibold">Choose your workspace</h2>}

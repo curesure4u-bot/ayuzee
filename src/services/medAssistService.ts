@@ -144,7 +144,7 @@ export async function getOrCreateSession(
     const { data: session } = await supabase.auth.getSession();
     if (!session?.session?.user) return null;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("medassist_sessions")
       .insert({
         patient_id: session.session.user.id,
@@ -165,7 +165,7 @@ export async function getOrCreateSession(
  * Persist message to DB
  */
 async function persistMessage(sessionId: string, role: string, content: string) {
-  await (supabase as any).from("medassist_messages").insert({
+  await (supabase).from("medassist_messages").insert({
     session_id: sessionId,
     role,
     content,

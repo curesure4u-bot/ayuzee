@@ -12,5 +12,5 @@ afterEach(cleanup);
 const show=(path='/')=>render(<MemoryRouter initialEntries={[path]}><NotificationCenter/></MemoryRouter>);
 it('notification entry contains no sample alerts or fabricated unread badge',()=>{show();expect(screen.getByRole('link',{name:'Your community notifications'})).toHaveAttribute('href','/feed?workspace=patient&panel=notifications');expect(screen.queryByText(/Patient Ramesh|Order Delivered|Task Overdue|9\+/)).not.toBeInTheDocument();});
 it('multiple roles require a deliberate workspace selection',()=>{mock.state.account!.roles=['patient','doctor'];show();expect(screen.getByRole('link',{name:'Choose a workspace for notifications'})).toHaveAttribute('href','/account');});
-it('a requested role must actually be granted',()=>{show('/feed?workspace=admin');expect(screen.getByRole('link')).toHaveAttribute('href','/feed?workspace=patient&panel=notifications');});
+it('a forged workspace hint returns to explicit workspace selection',()=>{show('/feed?workspace=admin');expect(screen.getByRole('link',{name:'Choose a workspace for notifications'})).toHaveAttribute('href','/account');});
 it('unverified access exposes no notification entry',()=>{mock.state.error='Permission loading failed';show();expect(screen.queryByRole('link')).not.toBeInTheDocument();});

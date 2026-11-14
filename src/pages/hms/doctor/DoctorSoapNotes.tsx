@@ -57,7 +57,7 @@ const DoctorSoapNotes = () => {
     const fetchVisits = async () => {
       setLoadingVisits(true);
       const today = new Date().toISOString().slice(0, 10);
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_op_visits")
         .select("id, patient_display_id, visit_date, doctor_name, chief_complaint, status")
         .eq("visit_date", today)
@@ -67,18 +67,18 @@ const DoctorSoapNotes = () => {
 
       if (data) {
         // Fetch patient names for each visit
-        const patientIds = data.map((v: any) => v.patient_display_id);
-        const { data: patients } = await (supabase as any)
+        const patientIds = data.map((v) => v.patient_display_id);
+        const { data: patients } = await (supabase)
           .from("hms_op_patients")
           .select("patient_id, first_name, last_name")
           .in("patient_id", patientIds);
 
         const patientMap = new Map(
-          (patients || []).map((p: any) => [p.patient_id, `${p.first_name} ${p.last_name || ""}`.trim()])
+          (patients || []).map((p) => [p.patient_id, `${p.first_name} ${p.last_name || ""}`.trim()])
         );
 
         setRecentVisits(
-          data.map((v: any) => ({
+          data.map((v) => ({
             ...v,
             patient_name: patientMap.get(v.patient_display_id) || v.patient_display_id,
           }))
@@ -94,7 +94,7 @@ const DoctorSoapNotes = () => {
     if (!selectedVisitId) return;
     const loadNote = async () => {
       setLoading(true);
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_clinical_notes")
         .select("*")
         .eq("visit_id", selectedVisitId)
@@ -137,7 +137,7 @@ const DoctorSoapNotes = () => {
     const uid = session.session?.user?.id;
 
     // Get patient_id from visit
-    const { data: visit } = await (supabase as any)
+    const { data: visit } = await (supabase)
       .from("hms_op_visits")
       .select("patient_id")
       .eq("id", selectedVisitId)
@@ -158,14 +158,14 @@ const DoctorSoapNotes = () => {
     let error;
     if (currentNoteId) {
       // Update existing
-      const res = await (supabase as any)
+      const res = await (supabase)
         .from("hms_clinical_notes")
         .update(noteData)
         .eq("id", currentNoteId);
       error = res.error;
     } else {
       // Insert new
-      const res = await (supabase as any)
+      const res = await (supabase)
         .from("hms_clinical_notes")
         .insert(noteData)
         .select("id")
@@ -185,7 +185,7 @@ const DoctorSoapNotes = () => {
     if (!currentNoteId) return toast.error("Save notes before signing");
     setSigning(true);
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_clinical_notes")
       .update({ is_signed: true, signed_at: new Date().toISOString() })
       .eq("id", currentNoteId);

@@ -33,7 +33,7 @@ export default function ConsumptionDashboard() {
     setLoading(true);
     try {
       // Fetch consumption log with store info
-      const { data: consumption, error: cErr } = await (supabase as any)
+      const { data: consumption, error: cErr } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(id, ward_name), hms_ward_stock_items(product_name)")
         .eq("consumption_type", "patient_use")
@@ -45,7 +45,7 @@ export default function ConsumptionDashboard() {
       const storeMap: Record<string, StoreConsumption> = {};
       const itemMap: Record<string, TopItem> = {};
 
-      (consumption || []).forEach((row: any) => {
+      (consumption || []).forEach((row) => {
         const storeId = row.ward_store_id;
         const storeName = row.hms_ward_stores?.ward_name || "Unknown Store";
         const productName = row.hms_ward_stock_items?.product_name || "Unknown";

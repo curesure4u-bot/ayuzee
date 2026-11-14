@@ -15,7 +15,7 @@ export function useAttendance() {
   const markAttendance = async (params: MarkAttendanceParams) => {
     const today = new Date().toISOString().slice(0, 10);
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_attendance")
       .upsert({
         staff_id: params.staff_id,
@@ -40,7 +40,7 @@ export function useAttendance() {
     const checkOutTime = new Date().toISOString();
 
     // Get check-in time to calculate hours
-    const { data: record } = await (supabase as any)
+    const { data: record } = await (supabase)
       .from("hms_attendance")
       .select("check_in")
       .eq("staff_id", staffId)
@@ -52,7 +52,7 @@ export function useAttendance() {
       totalHours = Math.round(((new Date(checkOutTime).getTime() - new Date(record.check_in).getTime()) / 3600000) * 100) / 100;
     }
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_attendance")
       .update({ check_out: checkOutTime, total_hours: totalHours })
       .eq("staff_id", staffId)
@@ -64,7 +64,7 @@ export function useAttendance() {
 
   const getTodayAttendance = async (branch = "Main Branch") => {
     const today = new Date().toISOString().slice(0, 10);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_attendance")
       .select("*")
       .eq("attendance_date", today)
@@ -79,7 +79,7 @@ export function useAttendance() {
     const startDate = `${year}-${String(month).padStart(2, "0")}-01`;
     const endDate = new Date(year, month, 0).toISOString().slice(0, 10); // last day
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_attendance")
       .select("*")
       .eq("staff_id", staffId)

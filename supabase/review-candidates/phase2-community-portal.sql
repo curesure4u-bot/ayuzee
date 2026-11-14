@@ -16,6 +16,9 @@ ALTER TABLE public.community_moderation_log ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.community_reports,public.community_moderation_log FROM PUBLIC,anon,authenticated;
 GRANT ALL ON public.community_reports,public.community_moderation_log TO service_role;
 CREATE INDEX community_reports_open ON public.community_reports(created_at,id) WHERE decision IS NULL;
+-- Reconcile cached counters before using the trigger-maintained sort key.
+UPDATE public.feed_posts p SET comment_count=(SELECT count(*) FROM public.feed_comments c WHERE c.post_id=p.id),like_count=(SELECT count(*) FROM public.feed_likes l WHERE l.post_id=p.id);
+CREATE INDEX community_feed_discussed ON public.feed_posts(visibility,(COALESCE(comment_count,0)) DESC,created_at DESC,id DESC) WHERE is_published IS TRUE AND community_hidden IS FALSE;
 CREATE INDEX community_feed_recent ON public.feed_posts(visibility,created_at DESC,id DESC) WHERE is_published IS TRUE AND community_hidden IS FALSE;
 
 CREATE FUNCTION ayuzee_private.community_doctor() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
@@ -64,7 +67,7 @@ CREATE FUNCTION ayuzee_private.community_portal(p_action text,p_payload jsonb) R
 DECLARE
  u uuid:=auth.uid(); w text:=p_payload->>'workspace'; v jsonb; v_post public.feed_posts; v_comment public.feed_comments; v_report public.community_reports;
  is_doc boolean; is_patient boolean; is_mod boolean; a text; k text; v_title text; v_body text; opts jsonb;
- target uuid; option_no integer; n integer; page_no integer; q text; result jsonb;
+ target uuid; option_no integer; n integer; page_no integer; q text; result jsonb; order_sql text;
 BEGIN
  IF NOT ayuzee_private.rbac_actor() OR w IS NULL OR NOT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=u AND role::text=w) THEN
   RAISE EXCEPTION 'Community access denied' USING ERRCODE='42501';
@@ -79,28 +82,34 @@ BEGIN
   page_no:=COALESCE((p_payload->>'page')::integer,1);
   IF page_no NOT BETWEEN 1 AND 1000 OR a NOT IN ('public','doctor','patient') OR k NOT IN ('all','discussion','question','poll') THEN RAISE EXCEPTION 'Invalid filters' USING ERRCODE='22023'; END IF;
   IF (a='doctor' AND NOT is_doc) OR (a='patient' AND NOT is_patient) THEN RAISE EXCEPTION 'Audience unavailable' USING ERRCODE='42501'; END IF;
+  IF COALESCE(p_payload->>'sort','recent') NOT IN('recent','discussed') THEN RAISE EXCEPTION 'Invalid sort' USING ERRCODE='22023';END IF;
+  order_sql:=CASE WHEN p_payload->>'sort'='discussed' THEN 'COALESCE(p.comment_count,0) DESC,p.created_at DESC,p.id DESC' ELSE 'p.created_at DESC,p.id DESC' END;
+  -- Only two literal ORDER BY clauses are selectable. All request values stay parameters.
+  -- The definer API already checked actor/workspace; direct scope predicates allow
+  -- the partial index to bound reads before projection rather than rechecking each row.
+  EXECUTE format($feed$
   WITH selected AS (
-   SELECT p.* FROM public.feed_posts p WHERE ayuzee_private.community_can_read(p.id)
-    AND (p.visibility='public' OR (p.visibility='doctor' AND is_doc) OR (p.visibility='patient' AND is_patient) OR is_mod)
-    AND CASE WHEN p_payload->>'id' IS NOT NULL THEN p.id=(p_payload->>'id')::uuid ELSE
-     p.visibility=a AND (k='all' OR p.post_type=CASE k WHEN 'discussion' THEN 'public_post' WHEN 'question' THEN 'patient_question' ELSE k END)
-     AND (NOT COALESCE((p_payload->>'mine')::boolean,false) OR p.author_user_id=u)
-     AND (q='' OR position(lower(q) in lower(COALESCE(p.title,'')||' '||p.body))>0) END
-   ORDER BY CASE WHEN p_payload->>'sort'='discussed' THEN (SELECT count(*) FROM public.feed_comments fc WHERE fc.post_id=p.id) END DESC,
-   p.created_at DESC,p.id DESC OFFSET (page_no-1)*12 LIMIT 13
+   SELECT p.* FROM public.feed_posts p WHERE p.is_published IS TRUE AND p.community_hidden IS FALSE
+    AND (p.visibility='public' OR (p.visibility='doctor' AND $2) OR (p.visibility='patient' AND $3) OR $4)
+    AND CASE WHEN $9::uuid IS NOT NULL THEN p.id=$9 ELSE
+     p.visibility=$5 AND ($6='all' OR p.post_type=CASE $6 WHEN 'discussion' THEN 'public_post' WHEN 'question' THEN 'patient_question' ELSE $6 END)
+     AND (NOT $8 OR p.author_user_id=$1)
+     AND ($7='' OR position(lower($7) in lower(COALESCE(p.title,'')||' '||p.body))>0) END
+   ORDER BY %s OFFSET ($10-1)*12 LIMIT 13
   ), projected AS (
    SELECT jsonb_build_object('id',p.id,'authorId',p.author_user_id,'authorName',p.author_name,'title',COALESCE(p.title,''),'body',p.body,
     'kind',CASE p.post_type WHEN 'patient_question' THEN 'question' WHEN 'poll' THEN 'poll' ELSE 'discussion' END,'audience',p.visibility,
     'createdAt',p.created_at,'editedAt',CASE WHEN p.updated_at>p.created_at THEN p.updated_at ELSE NULL END,
     'likeCount',(SELECT count(*) FROM public.feed_likes l WHERE l.post_id=p.id),
     'commentCount',(SELECT count(*) FROM public.feed_comments fc WHERE fc.post_id=p.id),
-    'liked',EXISTS(SELECT 1 FROM public.feed_likes l WHERE l.post_id=p.id AND l.user_id=u),'mine',p.author_user_id=u,
+    'liked',EXISTS(SELECT 1 FROM public.feed_likes l WHERE l.post_id=p.id AND l.user_id=$1),'mine',p.author_user_id=$1,
     'poll',CASE WHEN p.post_type='poll' THEN jsonb_build_object('options',(
      SELECT jsonb_agg(jsonb_build_object('text',o.value->>'text','votes',(SELECT count(*) FROM public.feed_poll_votes pv WHERE pv.post_id=p.id AND pv.option_index=o.ordinality-1)) ORDER BY o.ordinality)
      FROM jsonb_array_elements(p.poll_options) WITH ORDINALITY o),
-     'selected',(SELECT option_index FROM public.feed_poll_votes pv WHERE pv.post_id=p.id AND pv.user_id=u),'closesAt',p.poll_expires_at) ELSE NULL END) AS item,
-    row_number() OVER(ORDER BY CASE WHEN p_payload->>'sort'='discussed' THEN (SELECT count(*) FROM public.feed_comments fc WHERE fc.post_id=p.id) END DESC,p.created_at DESC,p.id DESC) AS row_no FROM selected p
-  ) SELECT jsonb_build_object('viewer',v,'posts',COALESCE(jsonb_agg(item ORDER BY row_no) FILTER(WHERE row_no<=12),'[]'::jsonb),'hasMore',count(*)>12) INTO result FROM projected;
+     'selected',(SELECT option_index FROM public.feed_poll_votes pv WHERE pv.post_id=p.id AND pv.user_id=$1),'closesAt',p.poll_expires_at) ELSE NULL END) AS item,
+    row_number() OVER(ORDER BY %s) AS row_no FROM selected p
+  ) SELECT jsonb_build_object('viewer',$11::jsonb,'posts',COALESCE(jsonb_agg(item ORDER BY row_no) FILTER(WHERE row_no<=12),'[]'::jsonb),'hasMore',count(*)>12) FROM projected;
+  $feed$,order_sql,order_sql) INTO result USING u,is_doc,is_patient,is_mod,a,k,q,COALESCE((p_payload->>'mine')::boolean,false),(p_payload->>'id')::uuid,page_no,v;
   RETURN result;
  END IF;
  IF p_action IN ('notifications','notification') THEN

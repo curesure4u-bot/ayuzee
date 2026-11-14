@@ -45,7 +45,7 @@ export function useStudyGroupList() {
     const uid = session.session?.user.id ?? null;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("study_groups")
       .select("*")
       .order("member_count", { ascending: false });
@@ -53,11 +53,11 @@ export function useStudyGroupList() {
     setGroups((data || []) as StudyGroup[]);
 
     if (uid) {
-      const { data: memberships } = await (supabase as any)
+      const { data: memberships } = await (supabase)
         .from("study_group_members")
         .select("group_id")
         .eq("user_id", uid);
-      setMyGroupIds((memberships || []).map((m: any) => m.group_id));
+      setMyGroupIds((memberships || []).map((m) => m.group_id));
     }
 
     setLoading(false);
@@ -71,7 +71,7 @@ export function useStudyGroupList() {
     async (name: string, subject: string, description: string) => {
       if (!userId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("study_groups")
         .insert({ name, subject, description, created_by: userId })
         .select()
@@ -80,7 +80,7 @@ export function useStudyGroupList() {
       if (error) return { error: error.message };
 
       // Auto-join creator as admin
-      await (supabase as any).from("study_group_members").insert({
+      await (supabase).from("study_group_members").insert({
         group_id: data.id,
         user_id: userId,
         role: "admin",
@@ -96,7 +96,7 @@ export function useStudyGroupList() {
     async (groupId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("study_group_members")
         .insert({ group_id: groupId, user_id: userId, role: "member" });
 
@@ -116,7 +116,7 @@ export function useStudyGroupList() {
     async (groupId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("study_group_members")
         .delete()
         .eq("group_id", groupId)
@@ -153,7 +153,7 @@ export function useStudyGroupDetail(groupId: string | undefined) {
     setUserId(session.session?.user.id ?? null);
 
     // Fetch group info
-    const { data: groupData } = await (supabase as any)
+    const { data: groupData } = await (supabase)
       .from("study_groups")
       .select("*")
       .eq("id", groupId)
@@ -162,7 +162,7 @@ export function useStudyGroupDetail(groupId: string | undefined) {
     setGroup(groupData as StudyGroup | null);
 
     // Fetch posts
-    const { data: postData } = await (supabase as any)
+    const { data: postData } = await (supabase)
       .from("study_group_posts")
       .select("*")
       .eq("group_id", groupId)
@@ -173,13 +173,13 @@ export function useStudyGroupDetail(groupId: string | undefined) {
     // Enrich with author names
     const userIds = [...new Set(postList.map((p) => p.user_id))];
     if (userIds.length > 0) {
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("student_profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
 
       const nameMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
+      (profiles || []).forEach((p) => {
         nameMap[p.user_id] = p.full_name;
       });
       postList.forEach((post) => {
@@ -199,7 +199,7 @@ export function useStudyGroupDetail(groupId: string | undefined) {
     async (content: string, postType: string, resourceUrl?: string) => {
       if (!userId || !groupId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("study_group_posts")
         .insert({
           group_id: groupId,
@@ -222,7 +222,7 @@ export function useStudyGroupDetail(groupId: string | undefined) {
 
   const deletePost = useCallback(
     async (postId: string) => {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("study_group_posts")
         .delete()
         .eq("id", postId)

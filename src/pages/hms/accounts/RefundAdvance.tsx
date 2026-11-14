@@ -70,7 +70,7 @@ const RefundAdvance = () => {
 
   const loadAdvances = async () => {
     try {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_patient_advances")
         .select("*")
         .order("created_at", { ascending: false });

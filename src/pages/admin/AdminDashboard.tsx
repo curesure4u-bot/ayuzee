@@ -50,7 +50,7 @@ const AdminDashboard = () => {
         supabase.from("doctors").select("id", { count: "exact", head: true }).eq("is_verified", false),
         supabase.from("therapists").select("id", { count: "exact", head: true }).eq("verification_status", "pending"),
         supabase.from("therapy_venues").select("id", { count: "exact", head: true }).eq("is_verified", false),
-        (supabase as any).from("student_profiles").select("id", { count: "exact", head: true }).eq("is_verified", false),
+        (supabase).from("student_profiles").select("id", { count: "exact", head: true }).eq("is_verified", false),
         supabase.from("therapist_safety_flags").select("id,reason,severity,created_at,therapists(full_name)").eq("resolved", false).order("created_at", { ascending: false }).limit(3),
       ]);
 

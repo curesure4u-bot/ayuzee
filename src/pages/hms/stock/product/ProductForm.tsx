@@ -31,7 +31,7 @@ const ProductForm = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -123,7 +123,7 @@ const ProductForm = () => {
 
     setSaving(true);
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_items")
         .insert({
           ward_store_id: selectedStoreId,
@@ -484,7 +484,7 @@ const ProductForm = () => {
                 </div>
                 <div>
                   <Label className="text-xs">Instruction</Label>
-                  <Select value={form.prescInstruction} onValueChange={(v: any) => handleChange("prescInstruction", v)}>
+                  <Select value={form.prescInstruction} onValueChange={(v) => handleChange("prescInstruction", v)}>
                     <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Before Food">Before Food</SelectItem>

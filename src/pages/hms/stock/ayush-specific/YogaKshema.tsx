@@ -38,7 +38,7 @@ export default function YogaKshema() {
   const loadItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, expiry_date, created_at, quantity_available")
         .gt("quantity_available", 0)
@@ -47,7 +47,7 @@ export default function YogaKshema() {
       if (error) throw error;
 
       const now = new Date();
-      setItems((data || []).map((item: any) => {
+      setItems((data || []).map((item) => {
         const life = getStandardLife(item.product_category);
 
         if (life.unlimited) {

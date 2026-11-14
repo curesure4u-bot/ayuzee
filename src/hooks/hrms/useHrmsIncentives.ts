@@ -88,7 +88,7 @@ export const useHrmsIncentives = (month?: number, year?: number) => {
 
     try {
       // 1. Fetch incentive rules
-      const { data: ruleRows, error: rulesErr } = await (supabase as any)
+      const { data: ruleRows, error: rulesErr } = await (supabase)
         .from("hrms_incentive_rules")
         .select("*")
         .eq("is_active", true)
@@ -121,7 +121,7 @@ export const useHrmsIncentives = (month?: number, year?: number) => {
       }
 
       // 2. Fetch employee incentives for selected period
-      const { data: incRows } = await (supabase as any)
+      const { data: incRows } = await (supabase)
         .from("hrms_employee_incentives")
         .select("*, hms_staff(name, employee_code, department, role), hrms_incentive_rules(name, code)")
         .eq("month", m)
@@ -172,7 +172,7 @@ export const useHrmsIncentives = (month?: number, year?: number) => {
       const { data: session } = await supabase.auth.getSession();
       const uid = session.session?.user?.id;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_employee_incentives")
         .update({
           status: "approved",
@@ -200,7 +200,7 @@ export const useHrmsIncentives = (month?: number, year?: number) => {
 
   const rejectIncentive = async (id: string, reason: string): Promise<boolean> => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_employee_incentives")
         .update({
           status: "rejected",

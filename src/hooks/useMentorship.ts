@@ -60,7 +60,7 @@ export function useMentorList() {
     setUserId(uid);
 
     if (uid) {
-      const { data: profile } = await (supabase as any)
+      const { data: profile } = await (supabase)
         .from("student_profiles")
         .select("full_name")
         .eq("user_id", uid)
@@ -69,7 +69,7 @@ export function useMentorList() {
     }
 
     // Fetch available mentors
-    const { data: mentorData } = await (supabase as any)
+    const { data: mentorData } = await (supabase)
       .from("student_mentors")
       .select("*")
       .eq("is_available", true)
@@ -79,7 +79,7 @@ export function useMentorList() {
 
     // Fetch user's requests
     if (uid) {
-      const { data: requests } = await (supabase as any)
+      const { data: requests } = await (supabase)
         .from("mentorship_requests")
         .select("*")
         .eq("mentee_user_id", uid)
@@ -90,13 +90,13 @@ export function useMentorList() {
       // Enrich with mentor names
       if (reqList.length > 0) {
         const mentorIds = [...new Set(reqList.map((r) => r.mentor_id))];
-        const { data: mentorProfiles } = await (supabase as any)
+        const { data: mentorProfiles } = await (supabase)
           .from("student_mentors")
           .select("id, full_name, specialization")
           .in("id", mentorIds);
 
         const mentorMap: Record<string, { name: string; spec: string }> = {};
-        (mentorProfiles || []).forEach((m: any) => {
+        (mentorProfiles || []).forEach((m) => {
           mentorMap[m.id] = { name: m.full_name, spec: m.specialization };
         });
 
@@ -120,7 +120,7 @@ export function useMentorList() {
     async (mentorId: string, message: string) => {
       if (!userId) return { success: false, error: "Not logged in" };
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("mentorship_requests")
         .insert({
           mentor_id: mentorId,
@@ -159,7 +159,7 @@ export function useMentorshipMessages(requestId: string | undefined) {
     const { data: session } = await supabase.auth.getSession();
     setUserId(session.session?.user.id ?? null);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("mentorship_messages")
       .select("*")
       .eq("request_id", requestId)
@@ -177,7 +177,7 @@ export function useMentorshipMessages(requestId: string | undefined) {
     async (content: string) => {
       if (!userId || !requestId || !content.trim()) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("mentorship_messages")
         .insert({ request_id: requestId, sender_id: userId, content: content.trim() })
         .select()

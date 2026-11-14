@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-05",
+  "target": "Existing loopback-only Supabase Auth, private Storage, PostgREST and PostgreSQL",
+  "fingerprints": {
+    "identity": "06b5f1caca4b9753114996e0744bd2f907fe6952f37e32de10f39fa4a362c18c",
+    "authority": "f6300db12d3d5c04038360c1e37bc859970792e580e0e5ddb20a567228398409",
+    "lifecycle": "c737b377372afbb8e7d211d182e8d8d0cc641ad026ef5434c131b9546e93b100"
+  },
+  "passed": 6,
+  "scenarios": [
+    "Gateway/native owned profiles and no automatic professional grant",
+    "Real private Storage upload, measured receipt, direct owner/foreign denial and pending application",
+    "Real Auth TOTP step-up, delegated review, pending activation and exactly one role grant",
+    "Private proxy download, fresh MFA-factor revocation with a still-signed old token",
+    "Real bearer membership source, organization/branch scope, operation probes and service-only provisioning",
+    "Session revocation denies existing JWT profile and file access"
+  ],
+  "syntheticAccountsCleaned": 3,
+  "objectsCleaned": 1,
+  "hostedChanges": false,
+  "providerRequests": 0,
+  "paidResources": false
+}

@@ -42,16 +42,16 @@ export default function PatientReturn() {
     setLoading(true);
     try {
       const [{ data: stores }, { data: items }, { data: returnLogs }] = await Promise.all([
-        (supabase as any).from("hms_ward_stores").select("id, ward_name").eq("is_active", true),
-        (supabase as any).from("hms_ward_stock_items").select("id, product_name, ward_store_id").gt("quantity_available", 0),
-        (supabase as any).from("hms_ward_consumption_log").select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)").eq("consumption_type", "returned").order("created_at", { ascending: false }).limit(50),
+        (supabase).from("hms_ward_stores").select("id, ward_name").eq("is_active", true),
+        (supabase).from("hms_ward_stock_items").select("id, product_name, ward_store_id").gt("quantity_available", 0),
+        (supabase).from("hms_ward_consumption_log").select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)").eq("consumption_type", "returned").order("created_at", { ascending: false }).limit(50),
       ]);
 
       setWardStores(stores || []);
       setStockItems(items || []);
       if (stores && stores.length > 0) setReturnStore(stores[0].id);
 
-      setReturns((returnLogs || []).map((row: any) => ({
+      setReturns((returnLogs || []).map((row) => ({
         ...row,
         product_name: row.hms_ward_stock_items?.product_name || "—",
         store_name: row.hms_ward_stores?.ward_name || "—",
@@ -76,7 +76,7 @@ export default function PatientReturn() {
       // Find matching stock item
       const matched = stockItems.find(s => s.product_name.toLowerCase() === returnProduct.toLowerCase());
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_consumption_log")
         .insert({
           ward_store_id: returnStore,
@@ -93,14 +93,14 @@ export default function PatientReturn() {
 
       // Also update stock quantity (add back)
       if (matched) {
-        const { data: current } = await (supabase as any)
+        const { data: current } = await (supabase)
           .from("hms_ward_stock_items")
           .select("quantity_available")
           .eq("id", matched.id)
           .single();
 
         if (current) {
-          await (supabase as any)
+          await (supabase)
             .from("hms_ward_stock_items")
             .update({ quantity_available: current.quantity_available + parseFloat(returnQty) })
             .eq("id", matched.id);

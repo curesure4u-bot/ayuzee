@@ -35,7 +35,7 @@ export const useDietKitchen = () => {
     setError(null);
     try {
       const today = new Date().toISOString().split("T")[0];
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_diet_orders")
         .select("*")
         .eq("order_date", today)
@@ -67,7 +67,7 @@ export const useDietKitchen = () => {
   useEffect(() => { fetchOrders(); }, [fetchOrders]);
 
   const updateStatus = async (id: string, status: DietOrderStatus): Promise<boolean> => {
-    const { error: updateErr } = await (supabase as any)
+    const { error: updateErr } = await (supabase)
       .from("hms_diet_orders")
       .update({ status })
       .eq("id", id);

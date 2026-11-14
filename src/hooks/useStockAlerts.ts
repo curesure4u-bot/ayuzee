@@ -28,7 +28,7 @@ export function useStockAlerts(branch = "Main Branch") {
 
   useEffect(() => {
     const load = async () => {
-      const { data: products, error } = await (supabase as any)
+      const { data: products, error } = await (supabase)
         .from("hms_stock_products")
         .select("id, product_name, category, current_stock, reorder_level")
         .eq("branch", branch)
@@ -41,7 +41,7 @@ export function useStockAlerts(branch = "Main Branch") {
 
       const alerts: StockAlert[] = [];
 
-      (products || []).forEach((p: any) => {
+      (products || []).forEach((p) => {
         const stock = p.current_stock || 0;
         const reorder = p.reorder_level || 0;
 

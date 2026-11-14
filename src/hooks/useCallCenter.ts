@@ -35,7 +35,7 @@ export function useCallCenter() {
     const { data: session } = await supabase.auth.getSession();
     const uid = session.session?.user?.id;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_call_log")
       .insert({
         caller_name: params.caller_name || null,
@@ -61,7 +61,7 @@ export function useCallCenter() {
 
   const getTodayCalls = async (branch = "Main Branch") => {
     const today = new Date().toISOString().slice(0, 10);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_call_log")
       .select("*")
       .gte("call_time", today + "T00:00:00")
@@ -76,7 +76,7 @@ export function useCallCenter() {
     const { data: session } = await supabase.auth.getSession();
     const uid = session.session?.user?.id;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_crm_tasks")
       .insert({
         patient_id: params.patient_id || null,
@@ -101,7 +101,7 @@ export function useCallCenter() {
   };
 
   const getPendingTasks = async (assignedTo?: string, branch = "Main Branch") => {
-    let query = (supabase as any)
+    let query = (supabase)
       .from("hms_crm_tasks")
       .select("*")
       .in("status", ["pending", "in_progress", "overdue"])
@@ -117,7 +117,7 @@ export function useCallCenter() {
   };
 
   const completeTask = async (taskId: string, result?: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_crm_tasks")
       .update({ status: "completed", completed_at: new Date().toISOString(), result: result || null })
       .eq("id", taskId);

@@ -2,6 +2,8 @@
 
 Ayuzee is a React/Supabase project for AYUSH care, community, commerce and hospital workflows. This branch contains locally verified foundations and explicit previews of unfinished features. The feature table below describes the intended scope, not a claim of production availability.
 
+Full delivery roadmap: [five-phase production plan](PRODUCTION_PLAN.md).
+
 Current status: [phase ledger](docs/release/phase-progress.md), [CI repair evidence](docs/release/ci-repair-2026-11-05.md), [feature keep/remove decisions](docs/review/FEATURES_FOR_DECISION.md) and [resume checkpoint](docs/release/RESUME.md). Original implementations of 310 preview screens remain in `retained-previews/`. Do not reconnect them before backend, permissions and phase acceptance checks pass.
 
 ---

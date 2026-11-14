@@ -124,7 +124,7 @@ export default function AdminSupportTickets() {
 
   const fetchTickets = async () => {
     setLoading(true);
-    let query = (supabase as any)
+    let query = (supabase)
       .from("platform_support_tickets")
       .select("*")
       .order("created_at", { ascending: false });
@@ -196,7 +196,7 @@ export default function AdminSupportTickets() {
       return;
     }
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("platform_support_tickets")
       .update(updates)
       .eq("id", selectedTicket.id);

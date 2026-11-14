@@ -1231,3 +1231,9 @@ export const CommerceFulfilment = lazyPage(() => import("@/pages/shop/Fulfilment
 
 export const CommerceResolution = lazyPage(() => import("@/pages/shop/Resolution"));
 export const CommerceRefundOperations = lazyPage(() => import("@/pages/shop/RefundOperations"));
+
+export const WalletPage = lazyPage(() => import("@/features/wallet/WalletRoute"));
+export const ProfilePage = lazyPage(() => import("@/features/profiles/ProfileRoute"));
+export const SecurityPage = lazyPage(() => import("@/features/accounts/SecurityRoute"));
+export const QuizPage = lazyPage(() => import("@/features/learning/QuizRoute"));
+export const LearningCourses = lazyPage(() => import("@/features/learning/CourseRoute"));

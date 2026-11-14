@@ -30,15 +30,15 @@ export default function SpineSuperAdmin() {
           supabase.from("spine_therapy_sessions").select("id", { count: "exact" }),
         ]);
         const data = franchiseRes.data || [];
-        const centerList = data.filter((d: any) => d.record_type === "center");
-        const bookings = data.filter((d: any) => d.record_type === "booking");
-        const kitOrders = data.filter((d: any) => d.record_type === "kit_order");
+        const centerList = data.filter((d) => d.record_type === "center");
+        const bookings = data.filter((d) => d.record_type === "booking");
+        const kitOrders = data.filter((d) => d.record_type === "kit_order");
         setCenters(centerList);
         setNetwork({
           centers: centerList.length,
-          patients: centerList.reduce((s: number, c: any) => s + (c.patients || 0), 0),
-          revenue: centerList.reduce((s: number, c: any) => s + (c.revenue || 0), 0),
-          packages: centerList.reduce((s: number, c: any) => s + (c.packages || 0), 0),
+          patients: centerList.reduce((s: number, c) => s + (c.patients || 0), 0),
+          revenue: centerList.reduce((s: number, c) => s + (c.revenue || 0), 0),
+          packages: centerList.reduce((s: number, c) => s + (c.packages || 0), 0),
           bookings: bookings.length,
           kitOrders: kitOrders.length,
           sessions: sessionsRes.count || 0,

@@ -133,7 +133,7 @@ export const useQueueAnalytics = (): QueueAnalyticsData & { refetch: () => void 
 
       // Fetch today's queue entries
       const today = new Date().toISOString().split("T")[0];
-      const { data: queueEntries, error } = await (supabase as any)
+      const { data: queueEntries, error } = await (supabase)
         .from("opd_queue_entries")
         .select("*")
         .eq("doctor_id", uid)
@@ -156,10 +156,10 @@ export const useQueueAnalytics = (): QueueAnalyticsData & { refetch: () => void 
 
       // ─── Waiting Patients ──────────────────────────────────────────
 
-      const waiting = queueEntries.filter((e: any) => e.status === "waiting");
-      const completed = queueEntries.filter((e: any) => e.status === "completed");
+      const waiting = queueEntries.filter((e) => e.status === "waiting");
+      const completed = queueEntries.filter((e) => e.status === "completed");
 
-      const waitingPatients: WaitingPatient[] = waiting.map((e: any) => {
+      const waitingPatients: WaitingPatient[] = waiting.map((e) => {
         const checkIn = new Date(e.check_in_time);
         const waitMinutes = Math.round((now.getTime() - checkIn.getTime()) / 60000);
         return {
@@ -177,17 +177,17 @@ export const useQueueAnalytics = (): QueueAnalyticsData & { refetch: () => void 
       // ─── Stats ─────────────────────────────────────────────────────
 
       const avgWait = waiting.length > 0
-        ? Math.round(waiting.reduce((sum: number, e: any) => {
+        ? Math.round(waiting.reduce((sum: number, e) => {
             return sum + (now.getTime() - new Date(e.check_in_time).getTime()) / 60000;
           }, 0) / waiting.length)
         : 0;
 
       const avgConsultation = completed.length > 0
         ? Math.round(completed
-            .filter((e: any) => e.consultation_start_time && e.consultation_end_time)
-            .reduce((sum: number, e: any) => {
+            .filter((e) => e.consultation_start_time && e.consultation_end_time)
+            .reduce((sum: number, e) => {
               return sum + (new Date(e.consultation_end_time).getTime() - new Date(e.consultation_start_time).getTime()) / 60000;
-            }, 0) / Math.max(completed.filter((e: any) => e.consultation_end_time).length, 1))
+            }, 0) / Math.max(completed.filter((e) => e.consultation_end_time).length, 1))
         : 12;
 
       const longestWait = waitingPatients.length > 0 ? waitingPatients[0].waitMinutes : 0;
@@ -245,7 +245,7 @@ export const useQueueAnalytics = (): QueueAnalyticsData & { refetch: () => void 
 
   // Real-time subscription for queue updates
   useEffect(() => {
-    const channel = (supabase as any)
+    const channel = (supabase)
       .channel("opd-queue-realtime")
       .on(
         "postgres_changes",

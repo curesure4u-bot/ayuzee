@@ -158,14 +158,14 @@ const HrmsDutyRoster = () => {
     setError(null);
     try {
       // Fetch shifts
-      const { data: shiftRows } = await (supabase as any)
+      const { data: shiftRows } = await (supabase)
         .from("hrms_shifts")
         .select("*")
         .eq("is_active", true)
         .order("start_time");
 
       if (shiftRows && shiftRows.length > 0) {
-        setShifts(shiftRows.map((s: any) => ({
+        setShifts(shiftRows.map((s) => ({
           id: s.id, name: s.name, code: s.code,
           startTime: s.start_time, endTime: s.end_time,
           isNightShift: s.is_night_shift, color: s.color,
@@ -173,14 +173,14 @@ const HrmsDutyRoster = () => {
       }
 
       // Fetch staff
-      const { data: staffRows } = await (supabase as any)
+      const { data: staffRows } = await (supabase)
         .from("hms_staff")
         .select("id, name, employee_code, department, role")
         .eq("is_active", true)
         .order("name");
 
       if (staffRows && staffRows.length > 0) {
-        setStaff(staffRows.map((s: any) => ({
+        setStaff(staffRows.map((s) => ({
           id: s.id, name: s.name, employeeCode: s.employee_code || "",
           department: s.department || "Unassigned", role: s.role,
         })));
@@ -190,7 +190,7 @@ const HrmsDutyRoster = () => {
       const endDate = new Date(weekStart);
       endDate.setDate(endDate.getDate() + 6);
 
-      const { data: rosterRows, error: rErr } = await (supabase as any)
+      const { data: rosterRows, error: rErr } = await (supabase)
         .from("hrms_duty_roster")
         .select("*, hrms_shifts(name, code, color)")
         .gte("roster_date", weekStart.toISOString().split("T")[0])
@@ -210,10 +210,10 @@ const HrmsDutyRoster = () => {
           id: s.id, name: s.name, employee_code: s.employeeCode, department: s.department, role: s.role,
         }));
         const rosterMap = new Map<string, any>();
-        rosterRows.forEach((r: any) => rosterMap.set(`${r.employee_id}-${r.roster_date}`, r));
+        rosterRows.forEach((r) => rosterMap.set(`${r.employee_id}-${r.roster_date}`, r));
 
         const entries: RosterEntry[] = [];
-        staffList.forEach((s: any) => {
+        staffList.forEach((s) => {
           weekDays.forEach((day) => {
             const dateStr = day.toISOString().split("T")[0];
             const key = `${s.id}-${dateStr}`;
@@ -273,7 +273,7 @@ const HrmsDutyRoster = () => {
       return;
     }
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hrms_duty_roster")
       .upsert({
         employee_id: assignEmployee,

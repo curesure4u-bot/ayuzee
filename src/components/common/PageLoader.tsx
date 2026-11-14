@@ -22,8 +22,8 @@ export const PageLoader = ({
       className,
     )}
   >
-    <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
-    <p className="text-sm font-medium">{label}</p>
+    <Loader2 className="h-8 w-8 animate-spin motion-reduce:animate-none text-primary" aria-hidden="true" />
+    <p className="text-lg font-medium">{label}</p>
   </div>
 );
 

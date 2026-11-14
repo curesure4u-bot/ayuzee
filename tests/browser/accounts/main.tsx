@@ -6,6 +6,7 @@ import AccountHome from '../../../src/features/accounts/AccountHome';
 import EmailCallback from '../../../src/features/accounts/EmailCallback';
 import PasswordRecovery from '../../../src/features/accounts/PasswordRecovery';
 import AccountPicker from '../../../src/features/accounts/AccountPicker';
+import { accountEntryPath, accountTypes } from '../../../src/features/accounts/model';
 import '../../../src/index.css';
 
 createRoot(document.getElementById('root')!).render(<BrowserRouter>
@@ -17,7 +18,10 @@ createRoot(document.getElementById('root')!).render(<BrowserRouter>
     </nav>
   </aside>
   <Routes>
-    <Route path="/auth" element={<AccountAuth />} /><Route path="/auth/callback" element={<EmailCallback />} />
+    {accountTypes.map(type => <Route key={type} path={accountEntryPath(type)} element={<AccountAuth key={type} initialRole={type} />} />)}
+    <Route path="/admin/auth" element={<AccountAuth loginOnly />} />
+    <Route path="/hms/auth" element={<AccountAuth loginOnly />} />
+    <Route path="/auth/callback" element={<EmailCallback />} />
     <Route path="/account" element={<AccountHome />} /><Route path="/reset-password" element={<PasswordRecovery />} />
     <Route path="/login" element={<AccountPicker />} /><Route path="*" element={<p>Unreleased area preview</p>} />
   </Routes>

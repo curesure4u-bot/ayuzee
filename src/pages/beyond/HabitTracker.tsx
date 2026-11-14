@@ -86,8 +86,8 @@ const HabitTracker = () => {
     const userId = session.session.user.id;
     const weekAgo = last7Days[0];
     const [habitsRes, logsRes] = await Promise.all([
-      (supabase as any).from("beyond_habits").select("*").eq("user_id", userId).eq("is_active", true).order("created_at"),
-      (supabase as any).from("beyond_habit_logs").select("habit_id, date").eq("user_id", userId).gte("date", weekAgo),
+      (supabase).from("beyond_habits").select("*").eq("user_id", userId).eq("is_active", true).order("created_at"),
+      (supabase).from("beyond_habit_logs").select("habit_id, date").eq("user_id", userId).gte("date", weekAgo),
     ]);
     setHabits(habitsRes.data || []);
     setLogs(logsRes.data || []);
@@ -98,7 +98,7 @@ const HabitTracker = () => {
     if (!newName.trim()) { toast.error("Enter a habit name"); return; }
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
-    const { data } = await (supabase as any).from("beyond_habits").insert({
+    const { data } = await (supabase).from("beyond_habits").insert({
       user_id: session.session.user.id, name: newName.trim(), category: newCategory,
     }).select().single();
     if (data) setHabits((prev) => [...prev, data]);
@@ -110,14 +110,14 @@ const HabitTracker = () => {
 
   const saveEdit = async (habitId: string) => {
     if (!editName.trim()) return;
-    await (supabase as any).from("beyond_habits").update({ name: editName.trim() }).eq("id", habitId);
+    await (supabase).from("beyond_habits").update({ name: editName.trim() }).eq("id", habitId);
     setHabits((prev) => prev.map((h) => h.id === habitId ? { ...h, name: editName.trim() } : h));
     setEditingId(null); setEditName("");
     toast.success("Habit renamed");
   };
 
   const deleteHabit = async (habitId: string) => {
-    await (supabase as any).from("beyond_habits").update({ is_active: false }).eq("id", habitId);
+    await (supabase).from("beyond_habits").update({ is_active: false }).eq("id", habitId);
     setHabits((prev) => prev.filter((h) => h.id !== habitId));
     toast("Habit archived");
   };
@@ -129,10 +129,10 @@ const HabitTracker = () => {
     const existing = logs.find((l) => l.habit_id === habitId && l.date === date);
 
     if (existing) {
-      await (supabase as any).from("beyond_habit_logs").delete().eq("user_id", userId).eq("habit_id", habitId).eq("date", date);
+      await (supabase).from("beyond_habit_logs").delete().eq("user_id", userId).eq("habit_id", habitId).eq("date", date);
       setLogs((prev) => prev.filter((l) => !(l.habit_id === habitId && l.date === date)));
     } else {
-      await (supabase as any).from("beyond_habit_logs").insert({ user_id: userId, habit_id: habitId, date });
+      await (supabase).from("beyond_habit_logs").insert({ user_id: userId, habit_id: habitId, date });
       setLogs((prev) => [...prev, { habit_id: habitId, date }]);
 
       // Streak calculation
@@ -145,7 +145,7 @@ const HabitTracker = () => {
       }
       const habit = habits.find((h) => h.id === habitId);
       const newLongest = Math.max(habit?.longest_streak || 0, streak);
-      await (supabase as any).from("beyond_habits").update({ current_streak: streak, longest_streak: newLongest }).eq("id", habitId);
+      await (supabase).from("beyond_habits").update({ current_streak: streak, longest_streak: newLongest }).eq("id", habitId);
       setHabits((prev) => prev.map((h) => h.id === habitId ? { ...h, current_streak: streak, longest_streak: newLongest } : h));
 
       if (date === today) {

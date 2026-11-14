@@ -4,7 +4,7 @@
  */
 
 import { useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { legacyFinanceClient as supabase } from "@/features/wallet/legacyFinance";
 import {
   earnXP,
   earnCoins,

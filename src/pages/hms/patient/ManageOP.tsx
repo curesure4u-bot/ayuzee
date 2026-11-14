@@ -70,7 +70,7 @@ const ManageOP = () => {
     if (!q || q.length < 2) { setSearchResults([]); return; }
     setSearching(true);
     try {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_op_patients")
         .select("id, patient_id, uhid, first_name, last_name, mobile, gender, age_years, total_visits, last_visit_date")
         .or(`mobile.ilike.%${q}%,first_name.ilike.%${q}%,last_name.ilike.%${q}%,patient_id.ilike.%${q}%,uhid.ilike.%${q}%`)
@@ -113,7 +113,7 @@ const ManageOP = () => {
   const loadVisits = async () => {
     setLoading(true);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_op_visits")
         .select(`
           id, op_number, patient_display_id, doctor_name, referred_by,
@@ -130,7 +130,7 @@ const ManageOP = () => {
       const { data, error } = await query.limit(100);
       if (error) throw error;
 
-      const mapped: OPVisit[] = (data || []).map((v: any) => ({
+      const mapped: OPVisit[] = (data || []).map((v) => ({
         id: v.id,
         op_number: v.op_number,
         patient_display_id: v.patient_display_id,
@@ -176,7 +176,7 @@ const ManageOP = () => {
 
       if (!patientRow) {
         // Check if patient exists by mobile in hms_op_patients
-        const { data: existing } = await (supabase as any)
+        const { data: existing } = await (supabase)
           .from("hms_op_patients")
           .select("id, patient_id, total_visits")
           .eq("mobile", checkinForm.mobile.trim())
@@ -188,7 +188,7 @@ const ManageOP = () => {
         } else {
           // Also check if this person has a platform account (profiles table)
           let authUserId: string | null = null;
-          const { data: platformUser } = await (supabase as any)
+          const { data: platformUser } = await (supabase)
             .from("profiles")
             .select("user_id, full_name, phone")
             .eq("phone", checkinForm.mobile.trim())
@@ -197,10 +197,10 @@ const ManageOP = () => {
           if (platformUser) authUserId = platformUser.user_id;
 
           // Generate patient ID and create new patient
-          const { data: pidData } = await (supabase as any).rpc("generate_patient_id", { prefix: "AL" });
+          const { data: pidData } = await (supabase).rpc("generate_patient_id", { prefix: "AL" });
           const patientDisplayId = pidData || `AL-${Date.now().toString().slice(-5)}`;
 
-          const { data: newPat, error: patErr } = await (supabase as any)
+          const { data: newPat, error: patErr } = await (supabase)
             .from("hms_op_patients")
             .insert({
               patient_id: patientDisplayId,
@@ -222,11 +222,11 @@ const ManageOP = () => {
       }
 
       // Get next token
-      const { data: tokenData } = await (supabase as any).rpc("next_session_token", { p_branch: "Main Branch" });
+      const { data: tokenData } = await (supabase).rpc("next_session_token", { p_branch: "Main Branch" });
       const token = tokenData || 1;
 
       // Create visit (check-in)
-      const { error: visitErr } = await (supabase as any)
+      const { error: visitErr } = await (supabase)
         .from("hms_op_visits")
         .insert({
           patient_id: patientRow.id,
@@ -246,7 +246,7 @@ const ManageOP = () => {
       if (visitErr) throw visitErr;
 
       // Update patient visit count
-      await (supabase as any)
+      await (supabase)
         .from("hms_op_patients")
         .update({ total_visits: (patientRow.total_visits || 0) + 1, last_visit_date: new Date().toISOString().slice(0, 10) })
         .eq("id", patientRow.id);
@@ -264,7 +264,7 @@ const ManageOP = () => {
 
   // Checkout patient
   const handleCheckout = async (visit: OPVisit) => {
-    await (supabase as any)
+    await (supabase)
       .from("hms_op_visits")
       .update({ status: "checked_out", check_out_time: new Date().toISOString() })
       .eq("id", visit.id);

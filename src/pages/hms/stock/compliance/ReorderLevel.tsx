@@ -29,7 +29,7 @@ export default function ReorderLevel() {
   const loadItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, quantity_available, min_stock_level, max_stock_level, cost_per_unit")
         .gt("max_stock_level", 0)
@@ -37,7 +37,7 @@ export default function ReorderLevel() {
 
       if (error) throw error;
 
-      setItems((data || []).map((item: any) => {
+      setItems((data || []).map((item) => {
         const stockPercent = item.max_stock_level > 0 ? Math.round((item.quantity_available / item.max_stock_level) * 100) : 0;
         let status: "critical" | "below_rol" | "ok" = "ok";
         if (item.quantity_available <= item.min_stock_level) status = "critical";
@@ -59,12 +59,12 @@ export default function ReorderLevel() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error("Login required"); return; }
 
-      const stores = await (supabase as any).from("hms_ward_stores").select("id").limit(1).single();
+      const stores = await (supabase).from("hms_ward_stores").select("id").limit(1).single();
       const storeId = stores.data?.id;
 
       for (const item of needsReorder) {
         const reorderQty = item.max_stock_level - item.quantity_available;
-        await (supabase as any).from("hms_ward_stock_transfers").insert({
+        await (supabase).from("hms_ward_stock_transfers").insert({
           from_store_id: storeId,
           to_store_id: storeId,
           product_name: item.product_name,

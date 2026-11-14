@@ -104,7 +104,7 @@ export const useHrmsLeave = () => {
 
     try {
       // 1. Fetch leave types
-      const { data: types, error: typesErr } = await (supabase as any)
+      const { data: types, error: typesErr } = await (supabase)
         .from("hrms_leave_types")
         .select("*")
         .eq("is_active", true)
@@ -139,7 +139,7 @@ export const useHrmsLeave = () => {
 
       if (uid) {
         // Get employee_id for current user
-        const { data: empRow } = await (supabase as any)
+        const { data: empRow } = await (supabase)
           .from("hms_staff")
           .select("id")
           .eq("user_id", uid)
@@ -148,7 +148,7 @@ export const useHrmsLeave = () => {
 
         if (empRow) {
           const currentYear = new Date().getFullYear();
-          const { data: bals } = await (supabase as any)
+          const { data: bals } = await (supabase)
             .from("hrms_leave_balances")
             .select("*, hrms_leave_types(name, code, color)")
             .eq("employee_id", empRow.id)
@@ -171,7 +171,7 @@ export const useHrmsLeave = () => {
       }
 
       // 3. Fetch leave requests (HR sees all pending, employee sees own)
-      const { data: reqs } = await (supabase as any)
+      const { data: reqs } = await (supabase)
         .from("hrms_leave_requests")
         .select("*, hms_staff(name, employee_code, department), hrms_leave_types(name, code)")
         .order("created_at", { ascending: false })
@@ -221,7 +221,7 @@ export const useHrmsLeave = () => {
       if (!uid) return false;
 
       // Get employee_id
-      const { data: emp } = await (supabase as any)
+      const { data: emp } = await (supabase)
         .from("hms_staff")
         .select("id, branch_id, organisation_id")
         .eq("user_id", uid)
@@ -230,7 +230,7 @@ export const useHrmsLeave = () => {
 
       if (!emp) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_leave_requests")
         .insert({
           employee_id: emp.id,
@@ -266,7 +266,7 @@ export const useHrmsLeave = () => {
       const { data: session } = await supabase.auth.getSession();
       const uid = session.session?.user?.id;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_leave_requests")
         .update({
           status: "approved",
@@ -295,7 +295,7 @@ export const useHrmsLeave = () => {
       const { data: session } = await supabase.auth.getSession();
       const uid = session.session?.user?.id;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_leave_requests")
         .update({
           status: "rejected",
@@ -321,7 +321,7 @@ export const useHrmsLeave = () => {
 
   const cancelLeave = async (requestId: string, reason?: string): Promise<boolean> => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_leave_requests")
         .update({
           status: "cancelled",

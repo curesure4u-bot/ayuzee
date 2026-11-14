@@ -33,7 +33,7 @@ export const useOnlineBooking = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_online_bookings")
         .select("*")
         .order("date", { ascending: false })
@@ -66,7 +66,7 @@ export const useOnlineBooking = () => {
   useEffect(() => { fetchBookings(); }, [fetchBookings]);
 
   const updateStatus = async (id: string, status: BookingStatus): Promise<boolean> => {
-    const { error: updateErr } = await (supabase as any)
+    const { error: updateErr } = await (supabase)
       .from("hms_online_bookings")
       .update({ status })
       .eq("id", id);

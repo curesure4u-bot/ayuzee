@@ -27,7 +27,7 @@ export default function HerbProcurement() {
     setLoading(true);
     try {
       // Fetch items from stock that are raw materials (Churna, herbs, raw)
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, quantity_available, quantity_unit, cost_per_unit, batch_number, min_stock_level")
         .gt("quantity_available", 0)
@@ -37,10 +37,10 @@ export default function HerbProcurement() {
 
       // Filter to herb-like categories
       const herbCategories = ["churna", "powder", "taila", "raw"];
-      setHerbs((data || []).filter((item: any) => {
+      setHerbs((data || []).filter((item) => {
         const cat = (item.product_category || "").toLowerCase();
         return herbCategories.some(h => cat.includes(h)) || item.product_name.toLowerCase().includes("churna");
-      }).map((item: any) => ({
+      }).map((item) => ({
         ...item,
         low: item.quantity_available <= item.min_stock_level,
       })));

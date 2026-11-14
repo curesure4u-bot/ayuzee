@@ -26,17 +26,17 @@ const OwnerDashboard = () => {
   const loadStats = async () => {
     try {
       const [{ data: sales }, { data: advances }, { count: storeCount }, { count: stockCount }, { count: triageCount }, { count: noshowCount }] = await Promise.all([
-        (supabase as any).from("hms_ward_consumption_log").select("bill_amount").eq("billed_to_patient", true),
-        (supabase as any).from("hms_patient_advances").select("amount"),
-        (supabase as any).from("hms_ward_stores").select("*", { count: "exact", head: true }).eq("is_active", true),
-        (supabase as any).from("hms_ward_stock_items").select("*", { count: "exact", head: true }),
-        (supabase as any).from("hms_triage_records").select("*", { count: "exact", head: true }),
-        (supabase as any).from("hms_noshow_records").select("*", { count: "exact", head: true }),
+        (supabase).from("hms_ward_consumption_log").select("bill_amount").eq("billed_to_patient", true),
+        (supabase).from("hms_patient_advances").select("amount"),
+        (supabase).from("hms_ward_stores").select("*", { count: "exact", head: true }).eq("is_active", true),
+        (supabase).from("hms_ward_stock_items").select("*", { count: "exact", head: true }),
+        (supabase).from("hms_triage_records").select("*", { count: "exact", head: true }),
+        (supabase).from("hms_noshow_records").select("*", { count: "exact", head: true }),
       ]);
 
       setStats({
-        revenue: (sales || []).reduce((s: number, r: any) => s + (r.bill_amount || 0), 0),
-        advances: (advances || []).reduce((s: number, a: any) => s + (a.amount || 0), 0),
+        revenue: (sales || []).reduce((s: number, r) => s + (r.bill_amount || 0), 0),
+        advances: (advances || []).reduce((s: number, a) => s + (a.amount || 0), 0),
         stores: storeCount || 0,
         stockItems: stockCount || 0,
         patients: triageCount || 0,

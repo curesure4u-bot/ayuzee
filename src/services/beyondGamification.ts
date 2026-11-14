@@ -4,7 +4,7 @@
  * All functions are client-side Supabase calls.
  */
 
-import { supabase } from "@/integrations/supabase/client";
+import { legacyFinanceClient as supabase } from "@/features/wallet/legacyFinance";
 
 // ════════════════════════════════════════════════════════════
 // LEVEL THRESHOLDS

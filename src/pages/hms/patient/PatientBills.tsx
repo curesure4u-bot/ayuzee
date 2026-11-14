@@ -41,12 +41,12 @@ const PatientBills = () => {
     setLoading(true);
     try {
       const [{ data: advData }, { data: pharmData }] = await Promise.all([
-        (supabase as any).from("hms_patient_advances").select("*").order("created_at", { ascending: false }),
-        (supabase as any).from("hms_ward_consumption_log").select("*, hms_ward_stock_items(product_name)").eq("consumption_type", "patient_use").eq("billed_to_patient", true).order("created_at", { ascending: false }).limit(20),
+        (supabase).from("hms_patient_advances").select("*").order("created_at", { ascending: false }),
+        (supabase).from("hms_ward_consumption_log").select("*, hms_ward_stock_items(product_name)").eq("consumption_type", "patient_use").eq("billed_to_patient", true).order("created_at", { ascending: false }).limit(20),
       ]);
 
       setAdvances(advData || []);
-      setPharmacyBills((pharmData || []).map((r: any) => ({
+      setPharmacyBills((pharmData || []).map((r) => ({
         ...r,
         product_name: r.hms_ward_stock_items?.product_name || "—",
       })));

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 
-const names = ['check-badges','job-fraud-detect','panchakarma-seed','panchakarma-check-conflicts','create-delhivery-shipment','delhivery-track','razorpay-refund'];
+const names = ['check-badges','job-fraud-detect','panchakarma-seed','panchakarma-check-conflicts','create-delhivery-shipment','delhivery-track','razorpay-refund','credit-referral','process-payout','settle-therapy-session'];
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const moduleUrl = source => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
@@ -32,4 +32,11 @@ test('all audited unfinished privileged function entrypoints deny execution', as
       assert.equal(handler(new Request('https://fixture.invalid', { method: 'OPTIONS' })).status, 204);
     }
   } finally { globalThis.Deno = priorDeno; globalThis.fetch = priorFetch; }
+});
+
+test('retained financial implementations match their recovery hashes and are not active imports', async () => {
+  const { createHash } = await import('node:crypto');
+  const manifest=JSON.parse(await read('../docs/release/legacy-finance-containment.json'));
+  for(const item of [...manifest.retained,...manifest.browserCallers])assert.equal(createHash('sha256').update(await read('../'+item.retainedSource)).digest('hex'),item.sha256);
+  for(const item of manifest.browserCallers){const source=await read('../'+item.source);assert.ok(source.includes('@/features/wallet/legacyFinance'));assert.ok(!source.includes('@/integrations/supabase/client'));}
 });

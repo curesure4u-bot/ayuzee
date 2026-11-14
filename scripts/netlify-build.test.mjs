@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checks, runBuild, validatePublicEnvironment } from './netlify-build.mjs';
+import { checks, runBuild, validateNetlifyContext, validatePublicEnvironment } from './netlify-build.mjs';
 
 const env = { VITE_SUPABASE_URL: 'https://syntheticproject.supabase.co', VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_synthetic' };
 const jwt = claims => ['header', Buffer.from(JSON.stringify(claims)).toString('base64url'), 'signature'].join('.');
@@ -14,7 +14,10 @@ test('missing config, placeholders, unsafe origins and privileged keys stop befo
     { ...env, VITE_SUPABASE_URL: 'https://private:credential@syntheticproject.supabase.co' },
     { ...env, VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_secret_canary' },
     { ...env, VITE_OTHER: jwt({ role: 'service_role' }) },
-    { ...env, VITE_TELEGRAM_BOT_TOKEN: 'credential-canary' }]) {
+    { ...env, VITE_TELEGRAM_BOT_TOKEN: 'credential-canary' },
+    { ...env, VITE_GEMINI_API_KEY: 'credential-canary' },
+    { ...env, VITE_ANTHROPIC_API_KEY: 'credential-canary' },
+    { ...env, VITE_WHATSAPP_ACCESS_TOKEN: 'credential-canary' }]) {
     let calls = 0;
     assert.throws(() => runBuild(invalid, () => { calls++; return { status: 0 }; }), error => {
       assert.doesNotMatch(error.message, /credential-canary|sb_secret_canary/);
@@ -56,4 +59,28 @@ test('Netlify uses the gated entrypoint', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.match(netlify, /command = "npm run build:netlify"/);
   assert.equal(pkg.scripts['build:netlify'], 'node scripts/netlify-build.mjs');
+});
+
+test('Netlify builds require an explicit target and deny production credentials in preview builds', () => {
+  const production = { ...env, NETLIFY: 'true', CONTEXT: 'production',
+    AYUZEE_PRODUCTION_SUPABASE_REF: 'syntheticproject' };
+  assert.deepEqual(validateNetlifyContext(production), []);
+  assert.ok(validateNetlifyContext({ ...production, VITE_SUPABASE_URL: 'https://other.supabase.co' }).length);
+  assert.ok(validateNetlifyContext({ ...production, CONTEXT: undefined }).length);
+  for (const context of ['deploy-preview', 'branch-deploy', 'preview-server']) {
+    const staging = { ...production, CONTEXT: context, AYUZEE_STAGING_SUPABASE_REF: 'staging',
+      VITE_SUPABASE_URL: 'https://staging.supabase.co/' };
+    assert.deepEqual(validateNetlifyContext(staging), []);
+    for (const invalid of [
+      { ...staging, VITE_SUPABASE_URL: production.VITE_SUPABASE_URL },
+      { ...production, CONTEXT: context, AYUZEE_STAGING_SUPABASE_REF: 'syntheticproject' },
+      { ...staging, SUPABASE_SERVICE_KEY: 'server-value-canary' },
+      { ...staging, AYUZEE_STAGING_SUPABASE_REF: undefined },
+    ]) {
+      assert.throws(() => runBuild(invalid, () => assert.fail('Build started')), error => {
+        assert.doesNotMatch(error.message, /server-value-canary/);
+        return /Netlify/.test(error.message);
+      });
+    }
+  }
 });

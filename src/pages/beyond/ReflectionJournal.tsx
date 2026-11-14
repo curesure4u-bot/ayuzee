@@ -98,7 +98,7 @@ const ReflectionJournal = () => {
   const loadEntries = async () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setLoading(false); return; }
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_journal_entries")
       .select("*")
       .eq("user_id", session.session.user.id)
@@ -126,7 +126,7 @@ const ReflectionJournal = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setSaving(false); return; }
 
-    await (supabase as any).from("beyond_journal_entries").insert({
+    await (supabase).from("beyond_journal_entries").insert({
       user_id: session.session.user.id,
       type,
       prompt: prompt || null,

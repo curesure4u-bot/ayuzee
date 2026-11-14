@@ -228,7 +228,7 @@ const AdminLayout = () => {
             <div key={group.label} className="mb-5">
               <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-wider text-admin-sidebar-muted">{group.label}</p>
               <div className="space-y-1">
-                {group.items.map((item: any) => (
+                {group.items.map((item) => (
                   <NavLink key={item.url} to={item.url} end={item.end} className={({ isActive }) => `block rounded-md px-3 py-2 text-sm transition-colors ${isActive ? "bg-admin-sidebar-accent text-primary-foreground" : "text-admin-sidebar-muted hover:bg-admin-sidebar-foreground/10 hover:text-admin-sidebar-foreground"}`}>
                     {item.title}
                   </NavLink>

@@ -33,7 +33,7 @@ const CreditPatient = () => {
   }, []);
 
   const loadStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -43,7 +43,7 @@ const CreditPatient = () => {
   const handleSearch = async () => {
     setLoading(true);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .eq("billed_to_patient", true)
@@ -56,7 +56,7 @@ const CreditPatient = () => {
       const { data, error } = await query;
       if (error) throw error;
 
-      let filtered = (data || []).map((row: any) => ({
+      let filtered = (data || []).map((row) => ({
         ...row,
         product_name: row.hms_ward_stock_items?.product_name || "—",
         store_name: row.hms_ward_stores?.ward_name || "—",

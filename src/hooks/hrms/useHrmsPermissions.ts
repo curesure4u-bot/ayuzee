@@ -117,12 +117,12 @@ export const useHrmsPermissions = (): HrmsPermissions => {
         }
 
         // 1. Fetch user roles
-        const { data: roleRows } = await (supabase as any)
+        const { data: roleRows } = await (supabase)
           .from("user_roles")
           .select("role")
           .eq("user_id", uid);
 
-        const userRoles = new Set<string>((roleRows ?? []).map((r: any) => r.role));
+        const userRoles = new Set<string>((roleRows ?? []).map((r) => r.role));
 
         // 2. Determine HRMS role (priority-based)
         let hrmsRole: HrmsRole = "employee";
@@ -138,7 +138,7 @@ export const useHrmsPermissions = (): HrmsPermissions => {
         }
 
         // 3. Fetch linked employee record
-        const { data: empRow } = await (supabase as any)
+        const { data: empRow } = await (supabase)
           .from("hms_staff")
           .select("id, branch_id, department_id, organisation_id, role")
           .eq("user_id", uid)

@@ -48,3 +48,14 @@ test('ripgrep discovery uses the same deterministic source filters',()=>{
 test('source discovery does not hide permission or execution failures',()=>{
  assert.throws(()=>listSourceFiles('/unused',()=>{throw Object.assign(Error('Denied'),{code:'EACCES'});}),/Denied/);
 });
+
+test('reviewed forward RPC is reported separately and limited to its owner and argument contract', () => {
+ const file = 'src/features/accounts/accountService.ts';
+ const candidates = [{ file, object: 'account_effective_roles', sql: 'supabase/review-candidates/phase1-effective-account.sql' }];
+ const source = "import {supabase} from '@/integrations/supabase/client'; supabase.rpc('account_effective_roles');";
+ const result = inspectSource(source, file, schema, candidates);
+ assert.deepEqual(result.issues, []);
+ assert.equal(result.candidateReferences.length, 1);
+ assert.equal(inspectSource(source, 'other.ts', schema, candidates).issues.length, 1);
+ assert.equal(inspectSource(source.replace("'account_effective_roles'", "'account_effective_roles', {}"), file, schema, candidates).issues.length, 1);
+});

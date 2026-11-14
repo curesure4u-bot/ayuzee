@@ -53,7 +53,7 @@ const JobMyApplications = () => {
     if (!session.session) { navigate("/auth", { replace: true }); return; }
     const uid = session.session.user.id;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("job_applications")
       .select("id, status, created_at, viewed_at, shortlisted_at, cover_note, job_listings(id, job_title, organization_name, location_city, location_state, job_type, salary_min, salary_max, department)")
       .eq("user_id", uid)

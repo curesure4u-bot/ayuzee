@@ -135,7 +135,7 @@ const JobPost = () => {
       setUserId(uid);
 
       // Check user roles
-      const { data: roleRows } = await (supabase as any)
+      const { data: roleRows } = await (supabase)
         .from("user_roles")
         .select("role")
         .eq("user_id", uid);
@@ -147,7 +147,7 @@ const JobPost = () => {
       const hasAllowedRole = roles.some((r: string) => ALLOWED_POSTER_ROLES.includes(r));
 
       // Check if employer is verified
-      const { data: verification } = await (supabase as any)
+      const { data: verification } = await (supabase)
         .from("employer_verifications")
         .select("verification_level, verification_status")
         .eq("user_id", uid)
@@ -205,7 +205,7 @@ const JobPost = () => {
       source: "direct",
     };
 
-    const { error } = await (supabase as any).from("job_listings").insert(payload);
+    const { error } = await (supabase).from("job_listings").insert(payload);
     setSaving(false);
     if (error) {
       toast.error(error.message);

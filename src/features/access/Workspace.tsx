@@ -1,10 +1,20 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutGrid } from 'lucide-react';
 import { accountStore, clearPrivateQueries, useAccountSession } from '@/features/accounts/accountService';
 import { grantedAccountRoles, roleLabels, workspacePath, type AccountRole } from './roles';
 import { features, mayEnterWorkspace, mayViewFeature, roleFeatures, type FeatureId } from './policy';
 import { identityFromAccount } from './accountIdentity';
+import { LearningWorkspace } from '@/features/learning/LearningWorkspace';
+import { HospitalMembershipPanel } from './HospitalMembershipPanel';
+import { ProfilePanel } from '@/features/profiles/ProfilePanel';
+import { ProfessionalReview } from '@/features/profiles/ProfessionalReview';
+import { profileSource } from '@/features/profiles/service';
+import { PayoutPanel } from '@/features/wallet/PayoutPanel';
+import { PayoutReview } from '@/features/wallet/PayoutReview';
+import { payoutSource, mayRequestPayout } from '@/features/wallet/payoutSource';
+import { WalletPanel } from '@/features/wallet/WalletPanel';
+import { walletSource } from '@/features/wallet/service';
 import './workspace.css';
 
 function Message({ title, children }: { title: string; children: ReactNode }) {
@@ -49,6 +59,9 @@ function WorkspaceContent({ role, feature }: { role: AccountRole; feature?: Feat
   const heading = useRef<HTMLHeadingElement>(null);
   const grants = grantedAccountRoles(state.account?.roles ?? []);
   const visibleFeatures = roleFeatures[role];
+  const payouts = useMemo(() => payoutSource(role), [role]);
+  const wallet = useMemo(() => walletSource(role), [role]);
+  const profiles = useMemo(() => profileSource(role), [role]);
   useEffect(() => { heading.current?.focus(); }, [location.pathname]);
   function switchWorkspace(value: string) {
     const granted = grants.find(item => item === value);
@@ -88,7 +101,7 @@ function WorkspaceContent({ role, feature }: { role: AccountRole; feature?: Feat
         <div className="workspace-notice"><span className="workspace-status">Preview</span>
           <p>We’re preparing these services. Service actions are not available here yet.</p>
         </div>
-        {feature ? <section className="workspace-feature" aria-labelledby="workspace-feature-title">
+        {feature === 'account.learning' || feature === 'student.learning' ? <LearningWorkspace role={role} contextKey={`${state.session?.user.id}:${role}:${state.revision}`} ownerKey={`${state.session?.user.id}:${role}`}/> : feature === 'account.profile' ? <><ProfilePanel source={profiles} contextKey={`${state.session?.user.id}:${role}:${state.revision}`} fullName={state.account?.fullName} /><HospitalMembershipPanel /></> : feature === 'admin.doctors' ? <ProfessionalReview source={profiles} contextKey={`${state.session?.user.id}:${role}:${state.revision}`} /> : feature === 'admin.accounts' ? <PayoutReview source={payouts} contextKey={`${state.session?.user.id}:${role}:${state.revision}`} /> : feature === 'account.wallet' ? <><WalletPanel source={wallet} contextKey={`${state.session?.user.id}:${role}:${state.revision}`} /><PayoutPanel source={payouts} contextKey={`${state.session?.user.id}:${role}:${state.revision}`} ownerKey={`${state.session?.user.id}:${role}`} canRequest={mayRequestPayout(role)}/></> : feature ? <section className="workspace-feature" aria-labelledby="workspace-feature-title">
           <h2 id="workspace-feature-title">This service is being prepared</h2>
           <p>There are no records or service actions available in this preview. Contact Ayuzee if you need help.</p>
           <Link to={workspacePath(role)}>Return to your overview</Link>

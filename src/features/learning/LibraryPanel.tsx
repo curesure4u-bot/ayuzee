@@ -1,0 +1,17 @@
+import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import type { LibrarySource } from './library';
+import './learning.css';
+export function LibraryPanel({source,contextKey}:{source:LibrarySource;contextKey:string}){
+ const[page,setPage]=useState(1);const query=useQuery({queryKey:['learning','library',contextKey,page],queryFn:({signal})=>source.list(page,signal),retry:false,gcTime:0});
+ return <section className="learning-panel" aria-label="Your library and memberships"><h2>Your library and memberships</h2><p>Access comes from a verified purchase or eligible redemption. Memberships do not grant professional or staff roles.</p><button onClick={()=>{void query.refetch();}}>Refresh access</button>
+ {query.isFetching?<p role="status">Checking your current library access…</p>:query.isError?<div role="alert"><p>Library access could not be checked. Previously displayed download access is hidden until it can be verified.</p><button onClick={()=>{void query.refetch();}}>Retry library</button></div>:query.data&&<>{query.data.items.length===0?<p>No library or membership access is recorded on this page.</p>:<ul className="learning-library">{query.data.items.map(item=><li key={item.id}><h3>{item.title}</h3><p>{item.kind==='membership'?'Membership':item.kind==='course'?'Course':'Private resource'} · Valid until {new Date(item.expires_at).toLocaleString()}</p>{item.available?(item.kind==='download'?<PrivateDownload source={source} id={item.resource_id}/>:item.kind==='course'?<Link to={'/learning/courses/'+item.resource_id}>Open course</Link>:<p>Membership access is active.</p>):<p role="status">Access is unavailable: it may be expired, paused or under review.</p>}</li>)}</ul>}<nav aria-label="Library pages"><button disabled={page===1} onClick={()=>setPage(value=>value-1)}>Previous page</button><span>Page {page}</span><button disabled={!query.data.hasMore||page===1000} onClick={()=>setPage(value=>value+1)}>Next page</button></nav></>}
+ </section>;
+}
+function PrivateDownload({source,id}:{source:LibrarySource;id:string}){
+ const[busy,setBusy]=useState(false),[error,setError]=useState('');const pending=useRef(false),alive=useRef(true),controller=useRef<AbortController|null>(null),objectUrl=useRef<string|null>(null);
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;controller.current?.abort();if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);};},[]);
+ async function download(){if(pending.current)return;pending.current=true;setBusy(true);setError('');controller.current=new AbortController();try{const file=await source.download(id,controller.current.signal);if(!alive.current||controller.current.signal.aborted)return;const url=URL.createObjectURL(file);objectUrl.current=url;const link=document.createElement('a');link.href=url;link.download='learning-resource.'+(file.type==='application/pdf'?'pdf':file.type==='image/png'?'png':'jpg');link.click();setTimeout(()=>{URL.revokeObjectURL(url);if(objectUrl.current===url)objectUrl.current=null;},1000);}catch{if(alive.current)setError('The private resource could not be downloaded. Refresh access and retry.');}finally{pending.current=false;if(alive.current)setBusy(false);}}
+ return <><button disabled={busy} onClick={()=>{void download();}}>{busy?'Checking private download…':'Download resource'}</button>{error&&<p role="alert">{error}</p>}</>;
+}

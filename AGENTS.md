@@ -2,6 +2,23 @@
 
 ## Current authorization and checkpoint
 
+- Latest checkpoint, 8 November 2026: continue expanded R1–R3 LOCAL work. Read
+  `docs/release/local-readiness.json` and the newest RESUME section. Original
+  local criteria44/44 do not close the expanded plan (R1 2/10, R2 2/9, R3 8/10).
+  Final source750 tests/61 files, types/build and26 source contracts pass.
+  Full lint remains1,304 errors; do not suppress it. Browser reset/retry was
+  explicitly authorized and succeeded; the former quota block is resolved.
+  Installed native SQL unchanged. New legacy reconciliation is a read-only
+  review tool, never an importer/permission to move funds. No new R4 start,
+  hosted/provider change, deployment or spending. Changes remain uncommitted.
+
+- Latest instruction, 7 November 2026: complete all LOCAL checks for the
+  new production-plan phases R1–R3; leave hosted checks open. Read
+  `PRODUCTION_PLAN.md` and track the original P0.x–P4.x evidence IDs. Continue
+  implementation and verification rather than relabeling unfinished previews.
+  After all R1–R3 local gates pass, proceed to new R4 local work. No hosted
+  changes, deployment, paid resources or feature removal are authorized.
+
 - CI repair is complete: source commit 128fbe2 is pushed to Sai-Branch and
   GitHub run 41991696181 verified eight successful jobs. Resume Phase 4 from
   its saved local wallet foundation. Sai approved
@@ -70,6 +87,32 @@
 - Most users are 40+: readable text, generous targets, persistent labels, visible
   keyboard focus and predictable navigation. Loading/empty/error/retry states
   must explain the next action. Respect reduced motion and real outcome evidence.
+
+## Codex delegation
+
+- Handle routine or tightly coupled work in the main chat. Delegate only when a
+  bounded assignment materially improves speed or gives a useful independent
+  review. Keep delegation one level deep. Start with at most one subagent and
+  use two only when their work can progress independently.
+- Map nicknames in prompts to these agent roles when delegating: Holt to
+  `explorer`, jake to `domain_implementer`, and amy to `boundary_reviewer`.
+- Use the built-in `explorer` with GPT-6 Luna at high reasoning when available
+  to trace an unfamiliar flow. Assign read-only work and ask for file and symbol
+  references. Use `domain_implementer` for a feature slice with an agreed
+  contract and explicit write paths. Use `boundary_reviewer` for a stable diff
+  that changes access, patient data, schema, financial state or shared behavior.
+- Give each agent the checkout and baseline, entry points, relevant domain
+  contract, owned paths and acceptance checks. Ask for a concise report with
+  findings or changed files, verification evidence and remaining gaps.
+- Default to one writer. Use parallel writers only with disjoint paths, a stable
+  interface and independent fixtures. The main agent owns shared routes, access
+  policy, generated types, migrations and cross-domain state transitions.
+  Serialize tests that use the same staging state. The main agent integrates
+  the combined diff and runs the relevant checks.
+- Subagents inherit the parent session's permissions. Select read-only
+  permissions for the entire audit when enforcement is needed. During an
+  implementation session, the explorer and reviewer are assigned read-only work.
+  Use synthetic data and respect the active release and environment boundaries.
 
 ## Database and local runtime
 

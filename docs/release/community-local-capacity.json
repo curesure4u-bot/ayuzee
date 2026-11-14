@@ -1,0 +1,64 @@
+{
+  "clientReviewDate": "2026-11-07",
+  "scope": "Synthetic local SQL workload only; one serial PostgreSQL/PGlite session. Not native HTTP/Auth or production concurrency acceptance.",
+  "fixture": {
+    "accounts": 10000,
+    "posts": 100000
+  },
+  "schemaSha256": "afe49defd49f36f879cfee2c4763d50cba7e7684c986240980f089b31d69f292",
+  "sustained": {
+    "users": 1000,
+    "targetDurationSeconds": 3600,
+    "durationSeconds": 3600,
+    "requests": 180001,
+    "unexpectedFailures": 0,
+    "errorRate": 0,
+    "readP95Ms": 6,
+    "writeP95Ms": 4,
+    "achievedRequestsPerSecond": 50,
+    "peakScheduleLagMs": 344
+  },
+  "correctedRamps": [
+    {
+      "users": 100,
+      "targetDurationSeconds": 30,
+      "durationSeconds": 30,
+      "requests": 151,
+      "unexpectedFailures": 0,
+      "errorRate": 0,
+      "readP95Ms": 7,
+      "writeP95Ms": 5,
+      "achievedRequestsPerSecond": 5.03,
+      "peakScheduleLagMs": 0
+    },
+    {
+      "users": 250,
+      "targetDurationSeconds": 30,
+      "durationSeconds": 30,
+      "requests": 376,
+      "unexpectedFailures": 0,
+      "errorRate": 0,
+      "readP95Ms": 6,
+      "writeP95Ms": 4,
+      "achievedRequestsPerSecond": 12.53,
+      "peakScheduleLagMs": 0
+    },
+    {
+      "users": 500,
+      "targetDurationSeconds": 30,
+      "durationSeconds": 30,
+      "requests": 751,
+      "unexpectedFailures": 0,
+      "errorRate": 0,
+      "readP95Ms": 6,
+      "writeP95Ms": 4,
+      "achievedRequestsPerSecond": 25.03,
+      "peakScheduleLagMs": 0
+    }
+  ],
+  "acceptedLocalWorkload": true,
+  "qualification": "The original 100-user warm-up ran at 9.46 rps instead of 5 because its delay was capped at 100ms. Scheduler corrected and all three warm-up levels repeated at the intended rates. The original full one-hour 1000-user stage was correctly paced at 50 rps; that evidence is preserved rather than relabelled.",
+  "hostedChanges": false,
+  "providerRequests": 0,
+  "paidResources": false
+}

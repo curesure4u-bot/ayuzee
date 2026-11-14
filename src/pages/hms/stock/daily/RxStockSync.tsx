@@ -45,7 +45,7 @@ export default function RxStockSync() {
     setLoading(true);
     try {
       // Fetch available stock items
-      const { data: items } = await (supabase as any)
+      const { data: items } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, quantity_available, batch_number, cost_per_unit")
         .gt("quantity_available", 0)
@@ -54,7 +54,7 @@ export default function RxStockSync() {
       setStockItems(items || []);
 
       // Fetch recent transfers as "reservations" (Rx sync uses transfers)
-      const { data: transfers } = await (supabase as any)
+      const { data: transfers } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name)")
         .order("created_at", { ascending: false })
@@ -73,7 +73,7 @@ export default function RxStockSync() {
 
   const handleDispense = async (id: string) => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .update({ status: "received" })
         .eq("id", id);
@@ -87,7 +87,7 @@ export default function RxStockSync() {
 
   const handleRelease = async (id: string) => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .update({ status: "rejected" })
         .eq("id", id);

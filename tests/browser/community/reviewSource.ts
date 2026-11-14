@@ -1,6 +1,17 @@
 // Fictional local review adapter. Production never imports this module.
 import { allowedAudiences, draftSchema, PAGE_SIZE, type CommunitySource, type CommunityViewer, type CommunityPost, type CommunityComment, type Payload } from '../../../src/features/community/model';
 const uuid = () => crypto.randomUUID();
+function page<T extends { id: string; createdAt: string }>(rows: T[], payload: Payload, descending = false) {
+  const direction = descending ? -1 : 1;
+  const compare = (a: Pick<T, 'id' | 'createdAt'>, b: Pick<T, 'id' | 'createdAt'>) =>
+    direction * (Date.parse(a.createdAt) - Date.parse(b.createdAt) || a.id.localeCompare(b.id));
+  const cursor = payload.after_id && payload.after_created_at
+    ? { id: String(payload.after_id), createdAt: String(payload.after_created_at) } : null;
+  const visible = rows.filter(row => !cursor || compare(row, cursor) > 0).sort(compare).slice(0, 51);
+  const last = visible[49];
+  return { items: visible.slice(0, 50), nextCursor: visible.length > 50 ? { id: last.id, createdAt: last.createdAt } : null };
+}
+
 const stamp = (days = 0) => new Date(Date.now() - days * 86400000).toISOString();
 export const reviewViewers: Record<string, CommunityViewer> = {
   patient: { id: '00000000-0000-4000-8000-000000000001', name: 'Priya Example', workspace: 'patient', doctor: false, patient: true, moderator: false },
@@ -39,14 +50,19 @@ export function createReviewSource(viewer: CommunityViewer, options: { state?: R
       const draft = draftSchema.parse(payload); if (!allowedAudiences(viewer).includes(draft.audience)) throw new Error('Audience denied');
       if (id) { if (!p || !allowed(p) || p.authorId !== viewer.id) throw new Error('Denied'); p.title=draft.title; p.body=draft.body; p.editedAt=stamp(); }
       else { state.posts.unshift({ ...draft, id:uuid(), authorId:viewer.id, authorName:viewer.name, createdAt:stamp(), editedAt:null, mine:true, liked:false, likeCount:0, commentCount:0, poll:draft.kind==='poll'?{options:draft.options.map(text=>({text,votes:0})),selected:null,closesAt:new Date(Date.now()+7*86400000).toISOString()}:null }); }
-    } else if (action === 'notifications') return { notifications:state.notes.filter(n=>n.userId===viewer.id&&!n.dismissed).map(n=>({...n,postId:state.posts.some(p=>p.id===n.postId&&allowed(p))?n.postId:null})).slice(0,50) };
+    } else if (action === 'notifications') {
+      const rows = state.notes.filter(n => n.userId === viewer.id && !n.dismissed)
+        .map(n => ({ ...n, postId: state.posts.some(post => post.id === n.postId && allowed(post)) ? n.postId : null }));
+      const { items, nextCursor } = page(rows, payload, true);
+      return { notifications: items, nextCursor };
+    }
     else if (action === 'notification') { state.notes.filter(n=>n.userId===viewer.id&&(payload.decision==='read_all'||n.id===id)).forEach(n=>{ if(payload.decision==='dismiss')n.dismissed=true;else n.isRead=true; }); }
-    else if (action === 'reports') { if(!viewer.moderator)throw new Error('Denied'); return {reports:state.reports}; }
+    else if (action === 'reports') { if (!viewer.moderator) throw new Error('Denied'); const { items, nextCursor } = page(state.reports, payload); return { reports: items, nextCursor }; }
     else if (action === 'moderate') { if(!viewer.moderator)throw new Error('Denied'); const report=state.reports.find(r=>r.id===id);if(!report)throw new Error('Denied'); if(payload.decision==='hide')state.hidden.push(report.postId);state.decisions.push({...report,decision:payload.decision,reviewer:viewer.id,reason:payload.reason});state.reports=state.reports.filter(r=>r.id!==id); }
     else if(action==='delete_comment') { for(const comments of Object.values(state.comments)){const i=comments.findIndex(c=>c.id===id&&c.userId===viewer.id);if(i>=0)comments.splice(i,1);} }
     else {
       if(!p||!allowed(p))throw new Error('Post unavailable');
-      if(action==='comments')return {comments:(state.comments[id]??[]).slice(0,50).map(c=>({...c,mine:c.userId===viewer.id}))};
+      if (action === 'comments') { const { items, nextCursor } = page(state.comments[id] ?? [], payload); return { comments: items.map(comment => ({ ...comment, mine: comment.userId === viewer.id })), nextCursor }; }
       if(action==='like'){const likes=new Set(state.likes[id]??[]);if(payload.liked)likes.add(viewer.id);else likes.delete(viewer.id);state.likes[id]=[...likes];}
       else if(action==='comment'){const comment={id:uuid(),authorName:viewer.name,userId:viewer.id,body:String(payload.body),createdAt:stamp(),mine:true};(state.comments[id]??=[]).push(comment);if(p.authorId!==viewer.id)state.notes.unshift({id:uuid(),userId:p.authorId,title:'New reply to your conversation',message:'A community member replied. Open the conversation to read it.',postId:id,isRead:false,dismissed:false,createdAt:stamp()});}
       else if(action==='vote'){if(!p.poll||Date.parse(p.poll.closesAt)<=Date.now()||!p.poll.options[Number(payload.option)])throw new Error('Invalid vote');(state.votes[id]??={})[viewer.id]=Number(payload.option);}

@@ -29,7 +29,7 @@ export default function KitAssembly() {
   const loadStock = async () => {
     setLoading(true);
     try {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, quantity_available, cost_per_unit")
         .gt("quantity_available", 0)

@@ -67,14 +67,14 @@ export const useIpd = (): IpdData & { refetch: () => void } => {
 
     try {
       // Fetch wards
-      const { data: wards, error: wardErr } = await (supabase as any)
+      const { data: wards, error: wardErr } = await (supabase)
         .from("hms_wards")
         .select("*")
         .eq("is_active", true)
         .order("name");
 
       // Fetch active admissions
-      const { data: admissions, error: admErr } = await (supabase as any)
+      const { data: admissions, error: admErr } = await (supabase)
         .from("hms_ip_admissions")
         .select("*")
         .not("status", "in", '("discharged","expired")')
@@ -91,7 +91,7 @@ export const useIpd = (): IpdData & { refetch: () => void } => {
         return;
       }
 
-      const mappedWards: Ward[] = (wards || []).map((w: any) => ({
+      const mappedWards: Ward[] = (wards || []).map((w) => ({
         id: w.id,
         name: w.name,
         beds: w.total_beds,
@@ -100,7 +100,7 @@ export const useIpd = (): IpdData & { refetch: () => void } => {
         chargePerDay: Number(w.charge_per_day) || 0,
       }));
 
-      const mappedAdmissions: Admission[] = (admissions || []).map((a: any) => ({
+      const mappedAdmissions: Admission[] = (admissions || []).map((a) => ({
         id: a.id,
         patient: a.patient_name,
         ward: a.ward_name || "—",

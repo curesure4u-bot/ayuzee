@@ -88,10 +88,10 @@ const HeroAdmin = () => {
 
   const loadStats = async () => {
     const [profilesRes, beyondRes, studentRes, postsRes] = await Promise.all([
-      (supabase as any).from("beyond_profiles").select("id", { count: "exact", head: true }),
-      (supabase as any).from("beyond_user_xp").select("id", { count: "exact", head: true }),
-      (supabase as any).from("beyond_pathway_enrollments").select("id", { count: "exact", head: true }),
-      (supabase as any).from("beyond_community_posts").select("id", { count: "exact", head: true }),
+      (supabase).from("beyond_profiles").select("id", { count: "exact", head: true }),
+      (supabase).from("beyond_user_xp").select("id", { count: "exact", head: true }),
+      (supabase).from("beyond_pathway_enrollments").select("id", { count: "exact", head: true }),
+      (supabase).from("beyond_community_posts").select("id", { count: "exact", head: true }),
     ]);
     setStats({
       totalUsers: profilesRes.count || 0,

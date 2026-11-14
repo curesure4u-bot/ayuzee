@@ -71,8 +71,8 @@ export const useBloodBank = () => {
     setError(null);
     try {
       const [{ data: sData, error: sErr }, { data: rData, error: rErr }] = await Promise.all([
-        (supabase as any).from("hms_blood_stock").select("*").order("blood_group"),
-        (supabase as any).from("hms_blood_requests").select("*").order("date", { ascending: false }).limit(20),
+        (supabase).from("hms_blood_stock").select("*").order("blood_group"),
+        (supabase).from("hms_blood_requests").select("*").order("date", { ascending: false }).limit(20),
       ]);
 
       if (sErr && rErr) { setError(sErr?.message); setLoading(false); return; }
@@ -102,7 +102,7 @@ export const useBloodBank = () => {
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const approveRequest = async (id: string): Promise<boolean> => {
-    const { error: updateErr } = await (supabase as any).from("hms_blood_requests").update({ status: "approved" }).eq("id", id);
+    const { error: updateErr } = await (supabase).from("hms_blood_requests").update({ status: "approved" }).eq("id", id);
     if (updateErr) {
       setRequests(prev => prev.map(r => r.id === id ? { ...r, status: "approved" as RequestStatus } : r));
       return true;

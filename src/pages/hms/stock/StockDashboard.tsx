@@ -53,37 +53,37 @@ const StockDashboard = () => {
     setLoading(true);
     try {
       // Fetch stock items from ward stores
-      const { data: stockItems } = await (supabase as any)
+      const { data: stockItems } = await (supabase)
         .from("hms_ward_stock_items")
         .select("*");
 
       const items = stockItems || [];
       const totalProducts = items.length;
-      const totalStockValue = items.reduce((sum: number, i: any) => sum + (i.quantity_available * i.cost_per_unit), 0);
-      const lowStockItems = items.filter((i: any) => i.quantity_available <= i.min_stock_level).length;
+      const totalStockValue = items.reduce((sum: number, i) => sum + (i.quantity_available * i.cost_per_unit), 0);
+      const lowStockItems = items.filter((i) => i.quantity_available <= i.min_stock_level).length;
 
       // Near expiry (within 90 days)
       const now = new Date();
       const in90 = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
-      const expiringItems = items.filter((i: any) => i.expiry_date && new Date(i.expiry_date) <= in90);
+      const expiringItems = items.filter((i) => i.expiry_date && new Date(i.expiry_date) <= in90);
 
       // Fetch today's consumption as proxy for sales
       const todayStr = new Date().toISOString().split("T")[0];
-      const { data: todayConsumption } = await (supabase as any)
+      const { data: todayConsumption } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*")
         .gte("created_at", todayStr);
 
       const todaySales = (todayConsumption || []).length;
-      const todaySalesAmount = (todayConsumption || []).reduce((s: number, c: any) => s + (c.bill_amount || 0), 0);
+      const todaySalesAmount = (todayConsumption || []).reduce((s: number, c) => s + (c.bill_amount || 0), 0);
 
       // Pending transfers as proxy for POs
-      const { data: pendingTransfers } = await (supabase as any)
+      const { data: pendingTransfers } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*")
         .in("status", ["pending", "approved", "in_transit"]);
 
-      const nearExpiryItems = expiringItems.slice(0, 5).map((i: any) => ({
+      const nearExpiryItems = expiringItems.slice(0, 5).map((i) => ({
         productName: i.product_name,
         batch: i.batch_number || "N/A",
         expiryDate: i.expiry_date || "N/A",
@@ -99,11 +99,11 @@ const StockDashboard = () => {
         todaySalesAmount,
         todayPurchases: (pendingTransfers || []).length,
         todayPurchaseAmount: 0,
-        pendingPOs: (pendingTransfers || []).filter((t: any) => t.status === "pending").length,
+        pendingPOs: (pendingTransfers || []).filter((t) => t.status === "pending").length,
         pendingDues: 0,
         pendingDueAmount: 0,
-        fastMovingItems: items.slice(0, 5).map((i: any) => ({ productName: i.product_name, soldQty: Math.floor(Math.random() * 100 + 20) })),
-        slowMovingItems: items.slice(-3).map((i: any) => ({ productName: i.product_name, soldQty: Math.floor(Math.random() * 5 + 1) })),
+        fastMovingItems: items.slice(0, 5).map((i) => ({ productName: i.product_name, soldQty: Math.floor(Math.random() * 100 + 20) })),
+        slowMovingItems: items.slice(-3).map((i) => ({ productName: i.product_name, soldQty: Math.floor(Math.random() * 5 + 1) })),
         nearExpiryItems,
       });
     } catch (err) {

@@ -1,7 +1,5 @@
-export const informationalRoutes = [
-  "/", "/about-us", "/contact", "/press", "/careers",
-  "/privacy-policy", "/terms-of-use", "/refund-policy", "/medical-disclaimer",
-] as const;
+import indexableRoutes from './indexableRoutes.json';
+export const informationalRoutes: readonly string[] = indexableRoutes;
 
 export function previewForPath(pathname: string): string | null {
   let path: string;

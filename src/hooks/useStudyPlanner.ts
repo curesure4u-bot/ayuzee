@@ -52,7 +52,7 @@ export function useStudyNotes() {
     setUserId(uid);
 
     if (uid) {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("student_notes")
         .select("*")
         .eq("user_id", uid)
@@ -73,7 +73,7 @@ export function useStudyNotes() {
     async (title: string, content: string, subject: string, tags: string[]) => {
       if (!userId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("student_notes")
         .insert({ user_id: userId, title, content, subject, tags })
         .select()
@@ -92,7 +92,7 @@ export function useStudyNotes() {
     async (noteId: string, updates: { title?: string; content?: string; subject?: string; tags?: string[]; is_pinned?: boolean }) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("student_notes")
         .update({ ...updates, updated_at: new Date().toISOString() })
         .eq("id", noteId)
@@ -113,7 +113,7 @@ export function useStudyNotes() {
     async (noteId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("student_notes")
         .delete()
         .eq("id", noteId)
@@ -155,7 +155,7 @@ export function useStudySessions() {
     setUserId(uid);
 
     if (uid) {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("student_study_sessions")
         .select("*")
         .eq("user_id", uid)
@@ -199,7 +199,7 @@ export function useStudySessions() {
     async (subject: string, durationMinutes: number, notes?: string) => {
       if (!userId || durationMinutes <= 0) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("student_study_sessions")
         .insert({
           user_id: userId,
@@ -232,7 +232,7 @@ export function useStudySessions() {
     async (sessionId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("student_study_sessions")
         .delete()
         .eq("id", sessionId)

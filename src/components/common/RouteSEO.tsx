@@ -10,7 +10,9 @@ export const RouteSEO = () => {
     const config = getRouteSEO(location.pathname);
     if (!config) return;
 
+    let cancelled = false;
     import("@/lib/seo").then(({ setSEO }) => {
+      if (cancelled) return;
       setSEO(
         formatPageTitle(config.title),
         config.description ?? DEFAULT_DESCRIPTION,
@@ -18,6 +20,7 @@ export const RouteSEO = () => {
         config,
       );
     });
+    return () => { cancelled = true; };
   }, [location.pathname]);
 
   return null;

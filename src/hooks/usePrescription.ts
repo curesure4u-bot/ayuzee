@@ -38,7 +38,7 @@ export function usePrescription() {
     const uid = session.session?.user?.id;
 
     // Insert prescription header
-    const { data: rx, error: rxError } = await (supabase as any)
+    const { data: rx, error: rxError } = await (supabase)
       .from("hms_prescriptions")
       .insert({
         visit_id: params.visit_id || null,
@@ -84,7 +84,7 @@ export function usePrescription() {
         sort_order: idx,
       }));
 
-      const { error: itemsError } = await (supabase as any)
+      const { error: itemsError } = await (supabase)
         .from("hms_prescription_items")
         .insert(lineItems);
 
@@ -93,7 +93,7 @@ export function usePrescription() {
 
     // Mark visit as prescription_given
     if (params.visit_id) {
-      await (supabase as any)
+      await (supabase)
         .from("hms_op_visits")
         .update({ prescription_given: true })
         .eq("id", params.visit_id);
@@ -104,7 +104,7 @@ export function usePrescription() {
 
   // Fetch pending prescriptions for pharmacy
   const getPendingForPharmacy = async (branch = "Main Branch") => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_prescriptions")
       .select(`
         id, patient_display_id, patient_name, doctor_name, diagnosis,
@@ -121,7 +121,7 @@ export function usePrescription() {
 
   // Get prescription items
   const getPrescriptionItems = async (prescriptionId: string) => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_prescription_items")
       .select("*")
       .eq("prescription_id", prescriptionId)
@@ -133,7 +133,7 @@ export function usePrescription() {
 
   // Mark as dispensed (pharmacy action)
   const markDispensed = async (prescriptionId: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_prescriptions")
       .update({ pharmacy_status: "dispensed", status: "dispensed", updated_at: new Date().toISOString() })
       .eq("id", prescriptionId);
@@ -141,7 +141,7 @@ export function usePrescription() {
     if (error) throw error;
 
     // Also mark all items as dispensed
-    await (supabase as any)
+    await (supabase)
       .from("hms_prescription_items")
       .update({ is_dispensed: true })
       .eq("prescription_id", prescriptionId);

@@ -120,7 +120,7 @@ const BucketList = () => {
     if (!session.session) { setLoading(false); return; }
     const userId = session.session.user.id;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("beyond_bucket_list_items")
       .select("*")
       .eq("user_id", userId)
@@ -162,7 +162,7 @@ const BucketList = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("beyond_bucket_list_items")
       .insert({
         user_id: session.session.user.id,
@@ -188,7 +188,7 @@ const BucketList = () => {
   const completeItem = async (item: BucketListItem) => {
     if (item.is_completed) return;
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("beyond_bucket_list_items")
       .update({ is_completed: true, completed_at: new Date().toISOString() })
       .eq("id", item.id);
@@ -217,7 +217,7 @@ const BucketList = () => {
     if (sagClaimed) { updates.sag_claimed = true; updates.sag_claimed_at = new Date().toISOString(); }
 
     if (Object.keys(updates).length > 0) {
-      await (supabase as any)
+      await (supabase)
         .from("beyond_bucket_list_items")
         .update(updates)
         .eq("id", celebratingItem.id);
@@ -230,7 +230,7 @@ const BucketList = () => {
     // Log celebration
     const { data: session } = await supabase.auth.getSession();
     if (session.session) {
-      await (supabase as any).from("beyond_celebration_log").insert({
+      await (supabase).from("beyond_celebration_log").insert({
         user_id: session.session.user.id,
         source_type: "bucket_list",
         source_id: celebratingItem.id,
@@ -247,7 +247,7 @@ const BucketList = () => {
 
   // ── Delete Item ──
   const deleteItem = async (id: string) => {
-    await (supabase as any).from("beyond_bucket_list_items").delete().eq("id", id);
+    await (supabase).from("beyond_bucket_list_items").delete().eq("id", id);
     setItems((prev) => prev.filter((i) => i.id !== id));
     toast.success("Item removed");
   };

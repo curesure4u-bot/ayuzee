@@ -46,13 +46,13 @@ const MasterPage = ({ title, entityName, initialItems = [], stockItemColumn, sto
     // Try to load from Supabase distinct values if stockItemColumn is specified
     if (stockItemColumn) {
       try {
-        const { data, error } = await (supabase as any)
+        const { data, error } = await (supabase)
           .from("hms_ward_stock_items")
           .select(stockItemColumn)
           .not(stockItemColumn, "is", null);
 
         if (!error && data && data.length > 0) {
-          const uniqueValues = [...new Set(data.map((d: any) => d[stockItemColumn]).filter(Boolean))];
+          const uniqueValues = [...new Set(data.map((d) => d[stockItemColumn]).filter(Boolean))];
           const supabaseItems: MasterItem[] = uniqueValues.map((val: any, idx: number) => ({
             id: `sb-${idx + 1}`,
             code: idx + 1,

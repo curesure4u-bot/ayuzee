@@ -82,12 +82,12 @@ const GuidedPathways = () => {
   const loadData = async () => {
     const { data: session } = await supabase.auth.getSession();
     const [pathRes, enrollRes, compRes] = await Promise.all([
-      (supabase as any).from("beyond_pathways").select("*").eq("is_published", true).order("title"),
+      (supabase).from("beyond_pathways").select("*").eq("is_published", true).order("title"),
       session.session
-        ? (supabase as any).from("beyond_pathway_enrollments").select("pathway_id, status, progress_pct").eq("user_id", session.session.user.id)
+        ? (supabase).from("beyond_pathway_enrollments").select("pathway_id, status, progress_pct").eq("user_id", session.session.user.id)
         : Promise.resolve({ data: [] }),
       session.session
-        ? (supabase as any).from("beyond_lesson_completions").select("lesson_id").eq("user_id", session.session.user.id)
+        ? (supabase).from("beyond_lesson_completions").select("lesson_id").eq("user_id", session.session.user.id)
         : Promise.resolve({ data: [] }),
     ]);
     setPathways(pathRes.data || []);
@@ -99,7 +99,7 @@ const GuidedPathways = () => {
   const enrollInPathway = async (pathwayId: string) => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { toast.error("Please sign in"); return; }
-    await (supabase as any).from("beyond_pathway_enrollments").upsert({
+    await (supabase).from("beyond_pathway_enrollments").upsert({
       user_id: session.session.user.id,
       pathway_id: pathwayId,
       status: "active",
@@ -111,7 +111,7 @@ const GuidedPathways = () => {
 
   const openPathway = async (pathway: Pathway) => {
     setActivePathway(pathway);
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_pathway_lessons")
       .select("*")
       .eq("pathway_id", pathway.id)
@@ -124,7 +124,7 @@ const GuidedPathways = () => {
     if (!session.session) return;
     const userId = session.session.user.id;
 
-    await (supabase as any).from("beyond_lesson_completions").upsert({
+    await (supabase).from("beyond_lesson_completions").upsert({
       user_id: userId,
       lesson_id: lessonId,
       action_done: true,
@@ -139,7 +139,7 @@ const GuidedPathways = () => {
     const newCompletedCount = completions.filter((c) => lessons.some((l) => l.id === c.lesson_id)).length + 1;
     const progressPct = Math.round((newCompletedCount / totalLessons) * 100);
 
-    await (supabase as any).from("beyond_pathway_enrollments").update({
+    await (supabase).from("beyond_pathway_enrollments").update({
       progress_pct: progressPct,
       status: progressPct >= 100 ? "completed" : "active",
       ...(progressPct >= 100 ? { completed_at: new Date().toISOString() } : {}),

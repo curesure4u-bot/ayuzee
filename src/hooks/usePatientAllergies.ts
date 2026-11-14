@@ -99,7 +99,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
 
     try {
       // Fetch allergies
-      const { data: allergies, error: allergyErr } = await (supabase as any)
+      const { data: allergies, error: allergyErr } = await (supabase)
         .from("patient_allergies")
         .select("*")
         .eq("patient_id", patientId)
@@ -107,7 +107,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
         .order("severity", { ascending: true });
 
       // Fetch critical conditions
-      const { data: conditions, error: condErr } = await (supabase as any)
+      const { data: conditions, error: condErr } = await (supabase)
         .from("patient_critical_conditions")
         .select("*")
         .eq("patient_id", patientId)
@@ -127,7 +127,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
       }
 
       // Map allergies
-      const mapped: PatientAllergy[] = (allergies || []).map((r: any) => ({
+      const mapped: PatientAllergy[] = (allergies || []).map((r) => ({
         id: r.id,
         allergyType: r.allergy_type as AllergyType,
         allergen: r.allergen,
@@ -145,7 +145,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
       const viruddhaAhara = mapped.filter((a) => a.allergyType === "viruddha_ahara");
       const severeCount = mapped.filter((a) => a.severity === "severe" || a.severity === "life_threatening").length;
 
-      const criticalConditions: CriticalCondition[] = (conditions || []).map((c: any) => ({
+      const criticalConditions: CriticalCondition[] = (conditions || []).map((c) => ({
         id: c.id,
         conditionName: c.condition_name,
         notes: c.notes || null,
@@ -177,7 +177,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
     if (!patientId) return false;
     const { data: sess } = await supabase.auth.getSession();
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("patient_allergies")
       .insert({
         patient_id: patientId,
@@ -197,7 +197,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
   };
 
   const removeAllergy = async (id: string): Promise<boolean> => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("patient_allergies")
       .update({ is_active: false, updated_at: new Date().toISOString() })
       .eq("id", id);
@@ -209,7 +209,7 @@ export const usePatientAllergies = (patientId?: string): PatientAllergiesData & 
   const addCondition = async (condition: Omit<CriticalCondition, "id">): Promise<boolean> => {
     if (!patientId) return false;
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("patient_critical_conditions")
       .insert({
         patient_id: patientId,

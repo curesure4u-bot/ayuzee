@@ -162,7 +162,7 @@ const HrmsEmployeeDetail = () => {
     const fetchEmployee = async () => {
       setLoading(true);
       try {
-        const { data, error: fetchErr } = await (supabase as any)
+        const { data, error: fetchErr } = await (supabase)
           .from("hms_staff")
           .select("*")
           .eq("id", employeeId)
@@ -222,14 +222,14 @@ const HrmsEmployeeDetail = () => {
         });
 
         // Fetch qualifications
-        const { data: quals } = await (supabase as any)
+        const { data: quals } = await (supabase)
           .from("hrms_employee_qualifications")
           .select("*")
           .eq("employee_id", employeeId)
           .order("is_primary", { ascending: false });
 
         if (quals && quals.length > 0) {
-          setQualifications(quals.map((q: any) => ({
+          setQualifications(quals.map((q) => ({
             id: q.id,
             qualification: q.qualification,
             institution: q.institution,
@@ -243,14 +243,14 @@ const HrmsEmployeeDetail = () => {
         }
 
         // Fetch documents
-        const { data: docs } = await (supabase as any)
+        const { data: docs } = await (supabase)
           .from("hrms_employee_documents")
           .select("id, document_type, document_name, is_verified, expiry_date, created_at")
           .eq("employee_id", employeeId)
           .order("created_at", { ascending: false });
 
         if (docs && docs.length > 0) {
-          setDocuments(docs.map((d: any) => ({
+          setDocuments(docs.map((d) => ({
             id: d.id,
             documentType: d.document_type,
             documentName: d.document_name,

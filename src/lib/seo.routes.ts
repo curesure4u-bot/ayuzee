@@ -1,3 +1,4 @@
+import { previewForPath } from './previewPolicy';
 import type { SEOOptions } from "@/lib/seo";
 
 export type RouteSEOEntry = {
@@ -105,11 +106,12 @@ const PREFIX_ROUTE_SEO: { prefix: string; entry: RouteSEOEntry }[] = [
 ];
 
 export const getRouteSEO = (pathname: string): RouteSEOEntry | null => {
+  if (previewForPath(pathname)) return { title: 'Ayuzee services preview', description: 'This service is being prepared. Actions are unavailable in this preview.', noIndex: true };
   if (PUBLIC_ROUTE_SEO[pathname]) return PUBLIC_ROUTE_SEO[pathname];
 
   for (const { prefix, entry } of PREFIX_ROUTE_SEO) {
     if (pathname.startsWith(prefix)) return entry;
   }
 
-  return null;
+  return { title: pathname.startsWith('/guides') ? 'Ayuzee guides' : 'Ayuzee', description: 'Information about Ayuzee and its services.', noIndex: !pathname.startsWith('/guides') && pathname !== '/' };
 };

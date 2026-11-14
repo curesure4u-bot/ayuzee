@@ -26,7 +26,7 @@ export default function CentralStore() {
   const loadStores = async () => {
     setLoading(true);
     try {
-      const { data: storeData, error } = await (supabase as any)
+      const { data: storeData, error } = await (supabase)
         .from("hms_ward_stores")
         .select("id, ward_name, department, store_code, store_type, is_active")
         .order("ward_name");
@@ -36,13 +36,13 @@ export default function CentralStore() {
       // For each store, get item count and value
       const enriched: StoreInfo[] = [];
       for (const store of (storeData || [])) {
-        const { data: items } = await (supabase as any)
+        const { data: items } = await (supabase)
           .from("hms_ward_stock_items")
           .select("quantity_available, cost_per_unit")
           .eq("ward_store_id", store.id);
 
         const itemCount = (items || []).length;
-        const totalValue = (items || []).reduce((s: number, i: any) => s + (i.quantity_available * i.cost_per_unit), 0);
+        const totalValue = (items || []).reduce((s: number, i) => s + (i.quantity_available * i.cost_per_unit), 0);
         enriched.push({ ...store, item_count: itemCount, total_value: totalValue });
       }
 

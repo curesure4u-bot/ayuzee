@@ -174,7 +174,7 @@ const Events = () => {
 
   const activeEventCountdown = useCountdown(activeEvent?.starts_at ?? new Date().toISOString());
 
-  const sb = supabase as any;
+  const sb = supabase;
 
   useEffect(() => { loadEvents(); }, []);
 

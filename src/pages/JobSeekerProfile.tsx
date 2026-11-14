@@ -116,7 +116,7 @@ const JobSeekerProfile = () => {
     const uid = session.session.user.id;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("job_seeker_profiles")
       .select("*")
       .eq("user_id", uid)
@@ -227,9 +227,9 @@ const JobSeekerProfile = () => {
 
     let error;
     if (isNew) {
-      ({ error } = await (supabase as any).from("job_seeker_profiles").insert(payload));
+      ({ error } = await (supabase).from("job_seeker_profiles").insert(payload));
     } else {
-      ({ error } = await (supabase as any).from("job_seeker_profiles").update(payload).eq("user_id", userId));
+      ({ error } = await (supabase).from("job_seeker_profiles").update(payload).eq("user_id", userId));
     }
 
     setSaving(false);

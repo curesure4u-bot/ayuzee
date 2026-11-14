@@ -7,6 +7,8 @@ import { chooseScenario, useAccountSession } from './accountService.fixture';
 import AccessibilityReport from './AccessibilityReport';
 import { PortalNav } from '../../../src/features/access/PortalNav';
 import { Footer } from '../../../src/components/site/Footer';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from '../../../src/lib/queryClient';
 import '../../../src/index.css';
 
 export function FixtureControls() {
@@ -31,9 +33,9 @@ export function FixtureAccount() {
     {grantedAccountRoles(state.account?.roles ?? []).map(role => <p key={role}><Link style={{ display: 'inline-flex', minHeight: 48, alignItems: 'center', textDecoration: 'underline' }} to={workspacePath(role)}>Open {roleLabels[role]} workspace</Link></p>)}
   </main>;
 }
-createRoot(document.getElementById('root')!).render(<BrowserRouter><FixtureControls /><Routes>
+createRoot(document.getElementById('root')!).render(<QueryClientProvider client={queryClient}><BrowserRouter><FixtureControls /><Routes>
   <Route path="/workspace/*" element={<Workspace />} />
   <Route path="/account" element={<FixtureAccount />} />
   <Route path="/navigation" element={<div className="navigation-review"><PortalNav/><main id="main-content" className="container py-16"><h1 className="text-3xl font-semibold">Your care and community</h1><p className="mt-4 text-lg">Navigation review with a synthetic account. Service actions remain previews.</p></main><Footer appLevel/></div>} />
   <Route path="*" element={<main style={{ padding: 32 }}><h1>Local review</h1><Link to="/workspace/patient">Return to the workspace review</Link></main>} />
-</Routes><AccessibilityReport /></BrowserRouter>);
+</Routes><AccessibilityReport /></BrowserRouter></QueryClientProvider>);

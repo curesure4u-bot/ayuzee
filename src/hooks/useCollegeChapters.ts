@@ -55,7 +55,7 @@ export function useCollegeChapters() {
     setUserId(uid);
 
     // Fetch all chapters
-    const { data: chaptersData } = await (supabase as any)
+    const { data: chaptersData } = await (supabase)
       .from("college_chapters")
       .select("*")
       .order("member_count", { ascending: false });
@@ -64,12 +64,12 @@ export function useCollegeChapters() {
 
     // Fetch user's memberships
     if (uid) {
-      const { data: memberships } = await (supabase as any)
+      const { data: memberships } = await (supabase)
         .from("chapter_members")
         .select("chapter_id")
         .eq("user_id", uid);
 
-      setMyChapterIds((memberships || []).map((m: any) => m.chapter_id));
+      setMyChapterIds((memberships || []).map((m) => m.chapter_id));
     }
 
     setLoading(false);
@@ -83,7 +83,7 @@ export function useCollegeChapters() {
     async (collegeName: string, description: string, state: string, course: string) => {
       if (!userId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("college_chapters")
         .insert({
           college_name: collegeName,
@@ -98,7 +98,7 @@ export function useCollegeChapters() {
       if (error) return { error: error.message };
 
       // Auto-join creator
-      await (supabase as any).from("chapter_members").insert({
+      await (supabase).from("chapter_members").insert({
         chapter_id: data.id,
         user_id: userId,
       });
@@ -113,7 +113,7 @@ export function useCollegeChapters() {
     async (chapterId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("chapter_members")
         .insert({ chapter_id: chapterId, user_id: userId });
 
@@ -133,7 +133,7 @@ export function useCollegeChapters() {
     async (chapterId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("chapter_members")
         .delete()
         .eq("chapter_id", chapterId)
@@ -170,7 +170,7 @@ export function useChapterPosts(chapterId: string | undefined) {
     const { data: session } = await supabase.auth.getSession();
     setUserId(session.session?.user.id ?? null);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("chapter_posts")
       .select("*")
       .eq("chapter_id", chapterId)
@@ -181,13 +181,13 @@ export function useChapterPosts(chapterId: string | undefined) {
     // Enrich with author names
     const userIds = [...new Set(posts.map((p) => p.user_id))];
     if (userIds.length > 0) {
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("student_profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
 
       const nameMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
+      (profiles || []).forEach((p) => {
         nameMap[p.user_id] = p.full_name;
       });
 
@@ -208,7 +208,7 @@ export function useChapterPosts(chapterId: string | undefined) {
     async (title: string, content: string) => {
       if (!userId || !chapterId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("chapter_posts")
         .insert({ chapter_id: chapterId, user_id: userId, title, content })
         .select()
@@ -225,7 +225,7 @@ export function useChapterPosts(chapterId: string | undefined) {
 
   const deletePost = useCallback(
     async (postId: string) => {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("chapter_posts")
         .delete()
         .eq("id", postId)
@@ -257,7 +257,7 @@ export function useChapterReplies(postId: string | undefined) {
     const { data: session } = await supabase.auth.getSession();
     setUserId(session.session?.user.id ?? null);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("chapter_replies")
       .select("*")
       .eq("post_id", postId)
@@ -268,13 +268,13 @@ export function useChapterReplies(postId: string | undefined) {
     // Enrich with author names
     const userIds = [...new Set(replies.map((r) => r.user_id))];
     if (userIds.length > 0) {
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("student_profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
 
       const nameMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
+      (profiles || []).forEach((p) => {
         nameMap[p.user_id] = p.full_name;
       });
 
@@ -295,7 +295,7 @@ export function useChapterReplies(postId: string | undefined) {
     async (content: string) => {
       if (!userId || !postId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("chapter_replies")
         .insert({ post_id: postId, user_id: userId, content })
         .select()
@@ -312,7 +312,7 @@ export function useChapterReplies(postId: string | undefined) {
 
   const deleteReply = useCallback(
     async (replyId: string) => {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("chapter_replies")
         .delete()
         .eq("id", replyId)

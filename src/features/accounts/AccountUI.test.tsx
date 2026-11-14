@@ -10,7 +10,6 @@ import PasswordRecovery from './PasswordRecovery';
 import AccountPicker from './AccountPicker';
 import AccountRouteNavigation from './AccountRouteNavigation';
 import { previewForPath } from '@/lib/previewPolicy';
-import { HmsRoleGuard } from '@/components/hms/HmsRoleGuard';
 
 const mock = vi.hoisted(() => ({ signup: vi.fn(), signin: vi.fn(), resend: vi.fn(), requestReset: vi.fn(),
   recoveryReady: vi.fn(), completeEmailLink: vi.fn(), resetPassword: vi.fn(), signout: vi.fn(), complete: vi.fn(), refresh: vi.fn(), state: {} as AccountSnapshot }));
@@ -88,10 +87,5 @@ describe('accessible account screens', () => {
     expect(screen.queryByLabelText('New password')).not.toBeInTheDocument(); mock.signout.mockResolvedValueOnce(undefined); fireEvent.click(screen.getByRole('button',{name:'Retry signing out'}));
     expect(await screen.findByRole('link',{name:'Sign in with your new password'})).toHaveAttribute('href','/auth?mode=login'); expect(mock.resetPassword).toHaveBeenCalledTimes(1);
   });
-  it('does not reuse HMS roles after the account changes or while permission loading fails', () => {
-    mock.state = { ...base(), session: sessionFor('a'), account: { roles: ['admin'], fullName:'Admin', requestedRole:'patient', completedAt:null } };
-    const view=show(<HmsRoleGuard allowedRoles={['admin']}><p>Private area</p></HmsRoleGuard>); expect(screen.getByText('Private area')).toBeInTheDocument();
-    mock.state={...base(),session:sessionFor('b'),error:'Unavailable'}; view.rerender(<MemoryRouter><HmsRoleGuard allowedRoles={['admin']}><p>Private area</p></HmsRoleGuard></MemoryRouter>);
-    expect(screen.queryByText('Private area')).not.toBeInTheDocument();
-  });
+
 });

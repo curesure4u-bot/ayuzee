@@ -26,7 +26,7 @@ const DrugSchedule = () => {
   const loadItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, is_critical, quantity_available")
         .gt("quantity_available", 0)

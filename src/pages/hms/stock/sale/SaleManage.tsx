@@ -36,7 +36,7 @@ const SaleManage = () => {
   const loadSales = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .eq("consumption_type", "patient_use")
@@ -44,7 +44,7 @@ const SaleManage = () => {
 
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         store_name: row.hms_ward_stores?.ward_name || "—",
         product_name: row.hms_ward_stock_items?.product_name || "—",
@@ -59,7 +59,7 @@ const SaleManage = () => {
   const handleFilter = async () => {
     setLoading(true);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .eq("consumption_type", "patient_use")
@@ -75,7 +75,7 @@ const SaleManage = () => {
       const { data, error } = await query;
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         store_name: row.hms_ward_stores?.ward_name || "—",
         product_name: row.hms_ward_stock_items?.product_name || "—",

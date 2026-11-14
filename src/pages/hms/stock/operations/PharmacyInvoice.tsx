@@ -31,7 +31,7 @@ const PharmacyInvoice = () => {
   }, []);
 
   const loadStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -42,7 +42,7 @@ const PharmacyInvoice = () => {
   const handleGenerate = async () => {
     setLoading(true);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .eq("consumption_type", "patient_use")
@@ -56,7 +56,7 @@ const PharmacyInvoice = () => {
       const { data, error } = await query;
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         product_name: row.hms_ward_stock_items?.product_name || "—",
         store_name: row.hms_ward_stores?.ward_name || "—",

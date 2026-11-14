@@ -31,7 +31,7 @@ export const useAccessControl = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_access_roles")
         .select("*")
         .order("role_name");

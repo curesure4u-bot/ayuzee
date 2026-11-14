@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-07T07:59:56.111Z",
+  "target": "Existing local Auth/PostgREST/PostgreSQL",
+  "candidateFingerprint": "930c2543b658948ca427c0be114498175b73fbbce84486d99fd847bc27d10482",
+  "passed": 6,
+  "scenarios": [
+    "Disabled by default and no browser reward administration",
+    "No money/coin substitution or browser-selected redemption amount",
+    "Ten exact retries produce one balanced debit, one stock effect and one entitlement",
+    "Six contenders cannot spend the remaining five coins or claim foreign history",
+    "Ten reversal retries return coins once, restore stock once and revoke access",
+    "Different request keys still serialize the authoritative balance and stock"
+  ],
+  "syntheticUsersCleaned": 2,
+  "policiesDisabled": true,
+  "hostedChanges": false,
+  "providerRequests": 0,
+  "paidResources": false
+}

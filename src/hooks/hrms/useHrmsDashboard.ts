@@ -106,7 +106,7 @@ export const useHrmsDashboard = (): HrmsDashboardData & { refetch: () => void } 
 
     try {
       // Fetch all active employees
-      const { data: employees, error: empError } = await (supabase as any)
+      const { data: employees, error: empError } = await (supabase)
         .from("hms_staff")
         .select("id, name, role, department, employee_status, today_attendance, join_date, employment_type")
         .eq("is_active", true)
@@ -129,20 +129,20 @@ export const useHrmsDashboard = (): HrmsDashboardData & { refetch: () => void } 
 
       const workforce: WorkforceStats = {
         totalEmployees: employees.length,
-        activeEmployees: employees.filter((e: any) => e.employee_status === "active" || !e.employee_status).length,
-        onProbation: employees.filter((e: any) => e.employee_status === "probation" || e.employment_type === "probation").length,
-        onNoticePeriod: employees.filter((e: any) => e.employee_status === "notice_period").length,
-        newJoiners: employees.filter((e: any) => e.join_date && new Date(e.join_date) >= thirtyDaysAgo).length,
-        relievedThisMonth: employees.filter((e: any) => e.employee_status === "relieved").length,
+        activeEmployees: employees.filter((e) => e.employee_status === "active" || !e.employee_status).length,
+        onProbation: employees.filter((e) => e.employee_status === "probation" || e.employment_type === "probation").length,
+        onNoticePeriod: employees.filter((e) => e.employee_status === "notice_period").length,
+        newJoiners: employees.filter((e) => e.join_date && new Date(e.join_date) >= thirtyDaysAgo).length,
+        relievedThisMonth: employees.filter((e) => e.employee_status === "relieved").length,
       };
 
       // Calculate attendance stats
       const attendance: AttendanceStats = {
-        present: employees.filter((e: any) => e.today_attendance === "present").length,
-        absent: employees.filter((e: any) => e.today_attendance === "absent").length,
-        onLeave: employees.filter((e: any) => e.today_attendance === "leave").length,
-        halfDay: employees.filter((e: any) => e.today_attendance === "half_day").length,
-        weeklyOff: employees.filter((e: any) => e.today_attendance === "holiday").length,
+        present: employees.filter((e) => e.today_attendance === "present").length,
+        absent: employees.filter((e) => e.today_attendance === "absent").length,
+        onLeave: employees.filter((e) => e.today_attendance === "leave").length,
+        halfDay: employees.filter((e) => e.today_attendance === "half_day").length,
+        weeklyOff: employees.filter((e) => e.today_attendance === "holiday").length,
         attendancePercentage: 0,
       };
       const workingStaff = workforce.activeEmployees - attendance.weeklyOff;
@@ -152,7 +152,7 @@ export const useHrmsDashboard = (): HrmsDashboardData & { refetch: () => void } 
 
       // Department breakdown
       const deptMap = new Map<string, number>();
-      employees.forEach((e: any) => {
+      employees.forEach((e) => {
         const dept = e.department || "Unassigned";
         deptMap.set(dept, (deptMap.get(dept) || 0) + 1);
       });
@@ -163,8 +163,8 @@ export const useHrmsDashboard = (): HrmsDashboardData & { refetch: () => void } 
       // Recent joiners (last 60 days)
       const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
       const recentJoiners = employees
-        .filter((e: any) => e.join_date && new Date(e.join_date) >= sixtyDaysAgo)
-        .map((e: any) => ({
+        .filter((e) => e.join_date && new Date(e.join_date) >= sixtyDaysAgo)
+        .map((e) => ({
           id: e.id,
           name: e.name,
           role: e.role,

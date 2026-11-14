@@ -79,7 +79,7 @@ export const usePatientTimeline = (patientId?: string, filterType?: TimelineEven
     setData((prev) => ({ ...prev, loading: true, error: null }));
 
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("patient_timeline_events")
         .select("*")
         .eq("patient_id", patientId)
@@ -104,7 +104,7 @@ export const usePatientTimeline = (patientId?: string, filterType?: TimelineEven
         return;
       }
 
-      const events: TimelineEvent[] = rows.map((r: any) => ({
+      const events: TimelineEvent[] = rows.map((r) => ({
         id: r.id,
         date: r.event_date,
         time: r.event_time || "",
@@ -130,7 +130,7 @@ export const usePatientTimeline = (patientId?: string, filterType?: TimelineEven
     if (!patientId) return false;
 
     const { data: sess } = await supabase.auth.getSession();
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("patient_timeline_events")
       .insert({
         patient_id: patientId,

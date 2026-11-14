@@ -95,10 +95,10 @@ export default function AdminRolePermissions() {
   const fetchData = async () => {
     setLoading(true);
     const [rolesRes, modulesRes, permsRes, assignRes] = await Promise.all([
-      (supabase as any).from("platform_roles").select("*").order("tier_level"),
-      (supabase as any).from("platform_modules").select("*").order("sort_order"),
-      (supabase as any).from("platform_role_permissions").select("*"),
-      (supabase as any).from("platform_user_roles").select("*").order("is_active", { ascending: false }),
+      (supabase).from("platform_roles").select("*").order("tier_level"),
+      (supabase).from("platform_modules").select("*").order("sort_order"),
+      (supabase).from("platform_role_permissions").select("*"),
+      (supabase).from("platform_user_roles").select("*").order("is_active", { ascending: false }),
     ]);
 
     if (rolesRes.error) toast.error("Failed to load roles: " + rolesRes.error.message);
@@ -162,9 +162,9 @@ export default function AdminRolePermissions() {
       };
 
       if (perm.id.startsWith("temp-")) {
-        await (supabase as any).from("platform_role_permissions").insert(payload);
+        await (supabase).from("platform_role_permissions").insert(payload);
       } else {
-        await (supabase as any)
+        await (supabase)
           .from("platform_role_permissions")
           .update(payload)
           .eq("id", perm.id);
@@ -180,7 +180,7 @@ export default function AdminRolePermissions() {
       toast.error("Role name and display name are required");
       return;
     }
-    const { error } = await (supabase as any).from("platform_roles").insert({
+    const { error } = await (supabase).from("platform_roles").insert({
       role_name: newRoleName,
       display_name: newRoleDisplayName,
       description: newRoleDescription || null,
@@ -201,7 +201,7 @@ export default function AdminRolePermissions() {
   };
 
   const deleteRole = async (roleId: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("platform_roles")
       .delete()
       .eq("id", roleId);
@@ -218,7 +218,7 @@ export default function AdminRolePermissions() {
       toast.error("Email and role are required");
       return;
     }
-    const { error } = await (supabase as any).from("platform_user_roles").insert({
+    const { error } = await (supabase).from("platform_user_roles").insert({
       user_id: assignEmail,
       role_id: assignRoleId,
       scope_type: assignScopeType || null,
@@ -239,7 +239,7 @@ export default function AdminRolePermissions() {
   };
 
   const revokeAssignment = async (id: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("platform_user_roles")
       .update({ is_active: false })
       .eq("id", id);

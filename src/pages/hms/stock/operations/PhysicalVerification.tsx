@@ -28,7 +28,7 @@ const PhysicalVerification = () => {
   const loadStockItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, quantity_available")
         .gt("quantity_available", 0)
@@ -36,7 +36,7 @@ const PhysicalVerification = () => {
 
       if (error) throw error;
 
-      setItems((data || []).map((item: any) => ({
+      setItems((data || []).map((item) => ({
         ...item,
         physicalQty: item.quantity_available, // Default physical = system
         difference: 0,
@@ -77,7 +77,7 @@ const PhysicalVerification = () => {
 
       for (const item of mismatches) {
         // Update stock quantity
-        await (supabase as any)
+        await (supabase)
           .from("hms_ward_stock_items")
           .update({
             quantity_available: item.physicalQty,
@@ -86,10 +86,10 @@ const PhysicalVerification = () => {
           .eq("id", item.id);
 
         // Log adjustment
-        await (supabase as any)
+        await (supabase)
           .from("hms_ward_consumption_log")
           .insert({
-            ward_store_id: (await (supabase as any).from("hms_ward_stock_items").select("ward_store_id").eq("id", item.id).single()).data?.ward_store_id,
+            ward_store_id: (await (supabase).from("hms_ward_stock_items").select("ward_store_id").eq("id", item.id).single()).data?.ward_store_id,
             ward_stock_item_id: item.id,
             quantity_consumed: Math.abs(item.difference),
             consumption_type: item.difference < 0 ? "wastage" : "returned",

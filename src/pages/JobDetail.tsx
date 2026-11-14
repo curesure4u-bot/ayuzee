@@ -79,7 +79,7 @@ const JobDetail = () => {
 
   const loadJob = async (jobId: string) => {
     setLoading(true);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("job_listings")
       .select("*")
       .eq("id", jobId)
@@ -95,7 +95,7 @@ const JobDetail = () => {
   };
 
   const loadRelated = async (currentJob: JobFull) => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("job_listings")
       .select("id, job_title, organization_name, location_state, job_type, salary_min, salary_max")
       .eq("is_active", true)

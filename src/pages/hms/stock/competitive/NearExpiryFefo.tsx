@@ -29,7 +29,7 @@ export default function NearExpiryFefo() {
   const loadItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, batch_number, expiry_date, quantity_available, cost_per_unit")
         .not("expiry_date", "is", null)
@@ -40,7 +40,7 @@ export default function NearExpiryFefo() {
 
       const now = new Date();
       const mapped: ExpiryItem[] = (data || [])
-        .map((item: any) => {
+        .map((item) => {
           const exp = new Date(item.expiry_date);
           const daysLeft = Math.floor((exp.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
           let zone: "red" | "amber" | "yellow" | "green" = "green";

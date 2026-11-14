@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { useAccountSession } from "@/features/accounts/accountService";
+import { useHospitalMembership } from "@/features/access/useHospitalMembership";
 import { Shield, Loader2 } from "lucide-react";
 
 /**
@@ -20,20 +20,23 @@ interface HmsRoleGuardProps {
   fallback?: ReactNode;
 }
 
-const knownRoles: HmsRole[] = ["admin", "doctor", "receptionist", "pharmacist", "lab_tech", "therapist", "nurse", "accountant", "hr", "manager"];
+// Old labels are explicit navigation aliases, never global account roles. HR,
+// accountant and manager are unmapped until their scoped module is implemented.
+const legacyRoles: Partial<Record<ReturnType<typeof useHospitalMembership>['memberships'][number]['role'], HmsRole>> = {
+  owner: 'admin', branch_admin: 'admin', branch_doctor: 'doctor', franchise_doctor: 'doctor', camp_doctor: 'doctor',
+  therapist: 'therapist', pharmacist: 'pharmacist', lab_tech: 'lab_tech', receptionist: 'receptionist', nurse: 'nurse',
+};
 export const useHmsRole = () => {
-  const account = useAccountSession();
-  const uid = account.session?.user.id;
-  const assigned = account.account?.roles ?? [];
-  const roles = account.loading || account.error || !uid ? [] : knownRoles.filter(role =>
-    assigned.includes(role) || (role === "admin" && assigned.includes("super_admin")));
-  const hasRole = (role: HmsRole) => roles.includes(role) || roles.includes("admin");
+  const { selected, loading, error } = useHospitalMembership();
+  const role = selected && !loading && !error ? legacyRoles[selected.role] : undefined;
+  const roles: HmsRole[] = role ? [role] : [];
+  const hasRole = (requested: HmsRole) => roles.includes(requested);
   const hasAnyRole = (checkRoles: HmsRole[]) => checkRoles.some(hasRole);
-  return { roles, loading: account.loading, hasRole, hasAnyRole };
+  return { roles, loading, hasRole, hasAnyRole };
 };
 
 export const HmsRoleGuard = ({ allowedRoles, children, fallback }: HmsRoleGuardProps) => {
-  const { roles, loading, hasAnyRole } = useHmsRole();
+  const { loading, hasAnyRole } = useHmsRole();
 
   if (loading) {
     return (

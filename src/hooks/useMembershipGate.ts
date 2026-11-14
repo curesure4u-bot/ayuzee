@@ -56,7 +56,7 @@ export function useMembershipGate() {
       return;
     }
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_membership_subscriptions")
       .select("plan_slug, status, billing_cycle, expires_at")
       .eq("user_id", session.session.user.id)

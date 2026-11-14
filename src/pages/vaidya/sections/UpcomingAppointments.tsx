@@ -22,11 +22,11 @@ const UpcomingAppointments = () => {
         .gte("appointment_date", today)
         .order("appointment_date", { ascending: true });
       setItems(data ?? []);
-      const ids = Array.from(new Set((data ?? []).map((a: any) => a.user_id)));
+      const ids = Array.from(new Set((data ?? []).map((a) => a.user_id)));
       if (ids.length) {
         const { data: profs } = await supabase.from("profiles").select("user_id, full_name, phone").in("user_id", ids);
         const map: Record<string, any> = {};
-        (profs ?? []).forEach((p: any) => (map[p.user_id] = p));
+        (profs ?? []).forEach((p) => (map[p.user_id] = p));
         setProfiles(map);
       }
     })();

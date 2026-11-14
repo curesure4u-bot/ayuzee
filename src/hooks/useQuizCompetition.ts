@@ -70,7 +70,7 @@ export function useQuizCompetitions() {
 
     // Get user's college
     if (uid) {
-      const { data: profile } = await (supabase as any)
+      const { data: profile } = await (supabase)
         .from("student_profiles")
         .select("college_name")
         .eq("user_id", uid)
@@ -79,7 +79,7 @@ export function useQuizCompetitions() {
     }
 
     // Fetch all competitions (without questions for listing)
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("quiz_competitions")
       .select("id, title, description, subject, difficulty, status, time_limit_seconds, max_participants, starts_at, ends_at, created_by, created_at")
       .order("starts_at", { ascending: false });
@@ -89,13 +89,13 @@ export function useQuizCompetitions() {
     // Get participant counts
     if (comps.length > 0) {
       const compIds = comps.map((c) => c.id);
-      const { data: participants } = await (supabase as any)
+      const { data: participants } = await (supabase)
         .from("competition_participants")
         .select("competition_id")
         .in("competition_id", compIds);
 
       const countMap: Record<string, number> = {};
-      (participants || []).forEach((p: any) => {
+      (participants || []).forEach((p) => {
         countMap[p.competition_id] = (countMap[p.competition_id] || 0) + 1;
       });
       comps.forEach((c) => {
@@ -107,11 +107,11 @@ export function useQuizCompetitions() {
 
     // Fetch user's joined competitions
     if (uid) {
-      const { data: joined } = await (supabase as any)
+      const { data: joined } = await (supabase)
         .from("competition_participants")
         .select("competition_id")
         .eq("user_id", uid);
-      setJoinedIds((joined || []).map((j: any) => j.competition_id));
+      setJoinedIds((joined || []).map((j) => j.competition_id));
     }
 
     setLoading(false);
@@ -125,7 +125,7 @@ export function useQuizCompetitions() {
     async (competitionId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("competition_participants")
         .insert({ competition_id: competitionId, user_id: userId, college_name: collegeName });
 
@@ -158,7 +158,7 @@ export function useQuizCompetitions() {
     }) => {
       if (!userId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("quiz_competitions")
         .insert({ ...comp, created_by: userId, status: "upcoming" })
         .select()
@@ -202,7 +202,7 @@ export function useCompetitionArena(competitionId: string | undefined) {
       setUserId(uid);
 
       if (uid) {
-        const { data: profile } = await (supabase as any)
+        const { data: profile } = await (supabase)
           .from("student_profiles")
           .select("college_name")
           .eq("user_id", uid)
@@ -210,7 +210,7 @@ export function useCompetitionArena(competitionId: string | undefined) {
         setCollegeName(profile?.college_name ?? null);
 
         // Check if already submitted
-        const { data: existing } = await (supabase as any)
+        const { data: existing } = await (supabase)
           .from("competition_scores")
           .select("id")
           .eq("competition_id", competitionId)
@@ -220,7 +220,7 @@ export function useCompetitionArena(competitionId: string | undefined) {
       }
 
       // Fetch full competition with questions
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("quiz_competitions")
         .select("*")
         .eq("id", competitionId)
@@ -246,7 +246,7 @@ export function useCompetitionArena(competitionId: string | undefined) {
       const timeBonus = Math.max(0, Math.floor((600 - timeTakenSeconds) / 10));
       const finalScore = baseScore + timeBonus;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("competition_scores")
         .insert({
           competition_id: competitionId,
@@ -284,7 +284,7 @@ export function useCompetitionLeaderboard(competitionId: string | undefined) {
       setLoading(true);
 
       // Individual scores
-      const { data: scoreData } = await (supabase as any)
+      const { data: scoreData } = await (supabase)
         .from("competition_scores")
         .select("*")
         .eq("competition_id", competitionId)
@@ -296,13 +296,13 @@ export function useCompetitionLeaderboard(competitionId: string | undefined) {
       // Enrich with names
       const userIds = [...new Set(scoreList.map((s) => s.user_id))];
       if (userIds.length > 0) {
-        const { data: profiles } = await (supabase as any)
+        const { data: profiles } = await (supabase)
           .from("student_profiles")
           .select("user_id, full_name")
           .in("user_id", userIds);
 
         const nameMap: Record<string, string> = {};
-        (profiles || []).forEach((p: any) => {
+        (profiles || []).forEach((p) => {
           nameMap[p.user_id] = p.full_name;
         });
         scoreList.forEach((s) => {

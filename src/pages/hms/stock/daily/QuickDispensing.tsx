@@ -33,8 +33,8 @@ export default function QuickDispensing() {
 
   const loadData = async () => {
     const [{ data: stores }, { data: items }] = await Promise.all([
-      (supabase as any).from("hms_ward_stores").select("id, ward_name").eq("is_active", true),
-      (supabase as any).from("hms_ward_stock_items").select("id, product_name, batch_number, cost_per_unit, quantity_available, ward_store_id").gt("quantity_available", 0).order("product_name"),
+      (supabase).from("hms_ward_stores").select("id, ward_name").eq("is_active", true),
+      (supabase).from("hms_ward_stock_items").select("id, product_name, batch_number, cost_per_unit, quantity_available, ward_store_id").gt("quantity_available", 0).order("product_name"),
     ]);
     setWardStores(stores || []);
     setStockItems(items || []);
@@ -102,7 +102,7 @@ export default function QuickDispensing() {
         notes: `Quick Dispensing (POS). Patient: ${patientName || "Walk-in"}. Doctor: ${doctorName || "N/A"}. Product: ${item.product_name}`,
       }));
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_consumption_log")
         .insert(insertRows);
 
@@ -110,7 +110,7 @@ export default function QuickDispensing() {
 
       // Update stock quantities
       for (const item of cart) {
-        await (supabase as any)
+        await (supabase)
           .from("hms_ward_stock_items")
           .update({ last_consumed_at: new Date().toISOString() })
           .eq("id", item.stock_item_id);

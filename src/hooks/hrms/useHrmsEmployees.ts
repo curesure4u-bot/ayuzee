@@ -87,7 +87,7 @@ export const useHrmsEmployees = (filters: EmployeeFilters) => {
     setError(null);
 
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_staff")
         .select("*")
         .eq("is_active", true)
@@ -126,7 +126,7 @@ export const useHrmsEmployees = (filters: EmployeeFilters) => {
       }
 
       // Map DB rows to interface
-      let mapped: HrmsEmployee[] = rows.map((r: any) => ({
+      let mapped: HrmsEmployee[] = rows.map((r) => ({
         id: r.id,
         employeeCode: r.employee_code || `EMP-${r.id.slice(0, 4)}`,
         name: r.name,
@@ -169,7 +169,7 @@ export const useHrmsEmployees = (filters: EmployeeFilters) => {
       }
 
       // Extract unique departments
-      const depts = [...new Set(rows.map((r: any) => r.department).filter(Boolean))].sort() as string[];
+      const depts = [...new Set(rows.map((r) => r.department).filter(Boolean))].sort() as string[];
       setDepartments(depts);
       setEmployees(mapped);
       setTotalCount(mapped.length);
@@ -216,7 +216,7 @@ export const useHrmsEmployees = (filters: EmployeeFilters) => {
 
   const addEmployee = async (input: CreateEmployeeInput): Promise<boolean> => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_staff")
         .insert({
           name: input.name,
@@ -255,7 +255,7 @@ export const useHrmsEmployees = (filters: EmployeeFilters) => {
 
   const updateEmployeeStatus = async (id: string, status: string): Promise<boolean> => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_staff")
         .update({ employee_status: status, updated_at: new Date().toISOString() })
         .eq("id", id);

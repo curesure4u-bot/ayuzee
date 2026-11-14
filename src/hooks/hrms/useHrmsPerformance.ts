@@ -113,7 +113,7 @@ export const useHrmsPerformance = (month?: number, year?: number) => {
 
     try {
       // 1. KPI Templates
-      const { data: tpls, error: tplErr } = await (supabase as any)
+      const { data: tpls, error: tplErr } = await (supabase)
         .from("hrms_kpi_templates")
         .select("*")
         .eq("is_active", true)
@@ -122,7 +122,7 @@ export const useHrmsPerformance = (month?: number, year?: number) => {
       if (tplErr) { setError(tplErr.message); setLoading(false); return; }
 
       if (tpls && tpls.length > 0) {
-        setTemplates(tpls.map((t: any) => ({
+        setTemplates(tpls.map((t) => ({
           id: t.id, name: t.name, code: t.code, category: t.category,
           applicableRoles: t.applicable_roles || [], metricType: t.metric_type,
           unit: t.unit, targetValue: Number(t.target_value), weightage: Number(t.weightage),
@@ -131,14 +131,14 @@ export const useHrmsPerformance = (month?: number, year?: number) => {
       }
 
       // 2. Employee KPIs for period
-      const { data: kpis } = await (supabase as any)
+      const { data: kpis } = await (supabase)
         .from("hrms_employee_kpis")
         .select("*, hms_staff(name, employee_code, department), hrms_kpi_templates(name, code, category)")
         .eq("month", m).eq("year", y)
         .order("employee_id");
 
       if (kpis && kpis.length > 0) {
-        setEmployeeKpis(kpis.map((k: any) => ({
+        setEmployeeKpis(kpis.map((k) => ({
           id: k.id, employeeId: k.employee_id,
           employeeName: k.hms_staff?.name || "Unknown",
           employeeCode: k.hms_staff?.employee_code || "",
@@ -155,14 +155,14 @@ export const useHrmsPerformance = (month?: number, year?: number) => {
       }
 
       // 3. Performance reviews
-      const { data: revs } = await (supabase as any)
+      const { data: revs } = await (supabase)
         .from("hrms_performance_reviews")
         .select("*, hms_staff(name, employee_code, department)")
         .order("created_at", { ascending: false })
         .limit(20);
 
       if (revs && revs.length > 0) {
-        setReviews(revs.map((r: any) => ({
+        setReviews(revs.map((r) => ({
           id: r.id, employeeId: r.employee_id,
           employeeName: r.hms_staff?.name || "Unknown",
           employeeCode: r.hms_staff?.employee_code || "",

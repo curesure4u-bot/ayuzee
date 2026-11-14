@@ -25,14 +25,14 @@ export default function PurchaseReturn() {
   const loadReturns = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name)")
         .ilike("transfer_reason", "%Return%")
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      setReturns((data || []).map((row: any) => ({ ...row, to_store_name: row.to_store?.ward_name || "—" })));
+      setReturns((data || []).map((row) => ({ ...row, to_store_name: row.to_store?.ward_name || "—" })));
     } catch (err: any) {
       toast.error("Failed to load returns");
       console.error(err);

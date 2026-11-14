@@ -15,8 +15,8 @@ export function schemaNames(text){
  return {relations:new Set([...members('Tables'),...members('Views')]),functions:members('Functions')};
 }
 function uncast(node){while(ts.isAsExpression(node)||ts.isParenthesizedExpression(node)||ts.isTypeAssertionExpression(node)||ts.isNonNullExpression(node))node=node.expression;return node;}
-export function inspectSource(text,path,schema){
- const absolute=resolve(root,path),file=parse(text,absolute),aliases=new Set(),declarations=[],issues=[],dynamic=[];
+export function inspectSource(text,path,schema,candidates=[]){
+ const absolute=resolve(root,path),file=parse(text,absolute),aliases=new Set(),declarations=[],issues=[],dynamic=[],candidateReferences=[];
  // Binding identifiers needs no imported types or semantic diagnostics. Use a
  // one-file program so a shadowed parameter/local cannot be mistaken for the
  // real client, and never instantiate the large SDK query-result types here.
@@ -40,12 +40,16 @@ export function inspectSource(text,path,schema){
     const location={file:path,line:position.line+1,column:position.character+1,method};
     if(argument&&(ts.isStringLiteral(argument)||ts.isNoSubstitutionTemplateLiteral(argument))){
      const known=method==='from'?schema.relations:schema.functions;
-     if(!known.has(argument.text))issues.push({...location,object:argument.text,kind:method==='from'?'missing-relation':'missing-rpc'});
+     if(!known.has(argument.text)){
+      const candidate=method==='rpc'&&node.arguments.length===1&&candidates.find(entry=>entry.file===path&&entry.object===argument.text);
+      if(candidate)candidateReferences.push({...location,object:argument.text,candidate:candidate.sql});
+      else issues.push({...location,object:argument.text,kind:method==='from'?'missing-relation':'missing-rpc'});
+     }
     }else dynamic.push({...location,kind:'dynamic-reference-needs-review'});
    }
   }
   ts.forEachChild(node,visit);
- };visit(file);return {issues,dynamic};
+ };visit(file);return {issues,dynamic,candidateReferences};
 }
 // Developer machines usually have ripgrep. Minimal CI runners may not. Keep the
 // same source boundary without making an optional system binary a release gate.
@@ -67,10 +71,16 @@ export function listSourceFiles(directory,run=execFileSync){
 export function collectSchemaContracts(){
  const schema=schemaNames(readFileSync(resolve(root,'src/integrations/supabase/types.ts'),'utf8'));
  const files=listSourceFiles(resolve(root,'src')).map(file=>'src/'+file);
- const issues=[],dynamic=[];
- for(const file of files){const result=inspectSource(readFileSync(resolve(root,file),'utf8'),file,schema);issues.push(...result.issues);dynamic.push(...result.dynamic);}
+ // Keep the forward contract separate from the generated hosted schema.
+ const candidates=[{file:'src/features/accounts/accountService.ts',object:'account_effective_roles',sql:'supabase/review-candidates/phase1-effective-account.sql'}];
+ for(const candidate of candidates){
+  const sql=readFileSync(resolve(root,candidate.sql),'utf8');
+  if(!sql.includes(`CREATE FUNCTION public.${candidate.object}()`))throw Error(`Reviewed candidate missing RPC ${candidate.object}`);
+ }
+ const issues=[],dynamic=[],candidateReferences=[];
+ for(const file of files){const result=inspectSource(readFileSync(resolve(root,file),'utf8'),file,schema,candidates);issues.push(...result.issues);dynamic.push(...result.dynamic);candidateReferences.push(...result.candidateReferences);}
  issues.sort((a,b)=>a.file.localeCompare(b.file)||a.line-b.line);
- return {scope:'Source AST compared with generated live public schema; no environment files, network, queries or provider calls',checkedFiles:files.length,knownRelations:schema.relations.size,knownFunctions:schema.functions.size,missingObjects:[...new Set(issues.map(i=>i.object))].sort(),issues,dynamicReferences:dynamic};
+ return {scope:'Source AST compared with generated live public schema and separately reviewed forward candidates; no environment files, network, queries or provider calls',checkedFiles:files.length,knownRelations:schema.relations.size,knownFunctions:schema.functions.size,missingObjects:[...new Set(issues.map(i=>i.object))].sort(),issues,dynamicReferences:dynamic,candidateReferences};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const report=collectSchemaContracts(),target=process.argv.indexOf('--write');

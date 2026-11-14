@@ -124,7 +124,7 @@ export const useHrmsPayroll = (selectedMonth?: number, selectedYear?: number) =>
 
     try {
       // 1. Fetch payroll runs
-      const { data: runs, error: runsErr } = await (supabase as any)
+      const { data: runs, error: runsErr } = await (supabase)
         .from("hrms_payroll_runs")
         .select("*")
         .order("year", { ascending: false })
@@ -163,7 +163,7 @@ export const useHrmsPayroll = (selectedMonth?: number, selectedYear?: number) =>
       // 2. Fetch payroll items for the current run
       const targetRun = payrollRuns.find((r) => r.month === month && r.year === year);
       if (targetRun) {
-        const { data: items } = await (supabase as any)
+        const { data: items } = await (supabase)
           .from("hrms_payroll_items")
           .select("*, hms_staff(name, employee_code, department)")
           .eq("payroll_run_id", targetRun.id)
@@ -208,7 +208,7 @@ export const useHrmsPayroll = (selectedMonth?: number, selectedYear?: number) =>
       }
 
       // 3. Fetch salary register
-      const { data: salaries } = await (supabase as any)
+      const { data: salaries } = await (supabase)
         .from("hrms_employee_salary")
         .select("*, hms_staff(name, employee_code, department, role)")
         .eq("is_active", true)
@@ -251,7 +251,7 @@ export const useHrmsPayroll = (selectedMonth?: number, selectedYear?: number) =>
       const { data: session } = await supabase.auth.getSession();
       const uid = session.session?.user?.id;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_payroll_runs")
         .upsert({
           month: m,
@@ -281,7 +281,7 @@ export const useHrmsPayroll = (selectedMonth?: number, selectedYear?: number) =>
       const { data: session } = await supabase.auth.getSession();
       const uid = session.session?.user?.id;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_payroll_runs")
         .update({
           status: "approved",
@@ -306,7 +306,7 @@ export const useHrmsPayroll = (selectedMonth?: number, selectedYear?: number) =>
       const { data: session } = await supabase.auth.getSession();
       const uid = session.session?.user?.id;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_payroll_runs")
         .update({
           status: "locked",

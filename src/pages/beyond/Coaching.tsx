@@ -62,7 +62,7 @@ const Coaching = () => {
   const [submissionText, setSubmissionText] = useState("");
   const [activeHomeworkId, setActiveHomeworkId] = useState<string | null>(null);
 
-  const sb = supabase as any;
+  const sb = supabase;
 
   useEffect(() => { loadCohorts(); }, []);
 

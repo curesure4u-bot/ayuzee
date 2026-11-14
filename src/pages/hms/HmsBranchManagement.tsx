@@ -74,7 +74,7 @@ const HmsBranchManagement = () => {
   // Load real branches
   const loadBranches = async () => {
     setBranchLoading(true);
-    const { data } = await (supabase as any).from("hms_branches").select("*").order("created_at", { ascending: true });
+    const { data } = await (supabase).from("hms_branches").select("*").order("created_at", { ascending: true });
     setBranches(data || []);
     setBranchLoading(false);
   };
@@ -85,7 +85,7 @@ const HmsBranchManagement = () => {
     if (!newBranch.branch_name.trim()) return toast.error("Branch name is required");
     if (!newBranch.branch_code.trim()) return toast.error("Branch code is required");
     setSavingBranch(true);
-    const { error } = await (supabase as any).from("hms_branches").insert({
+    const { error } = await (supabase).from("hms_branches").insert({
       branch_name: newBranch.branch_name.trim(),
       branch_code: newBranch.branch_code.trim().toUpperCase(),
       branch_type: newBranch.branch_type,
@@ -131,7 +131,7 @@ const HmsBranchManagement = () => {
 
   // Toggle branch active/inactive
   const toggleBranch = async (id: string, isActive: boolean) => {
-    await (supabase as any).from("hms_branches").update({ is_active: !isActive }).eq("id", id);
+    await (supabase).from("hms_branches").update({ is_active: !isActive }).eq("id", id);
     toast.success(isActive ? "Branch deactivated" : "Branch activated");
     loadBranches();
   };

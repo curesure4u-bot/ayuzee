@@ -63,7 +63,7 @@ export const useLabDashboard = (location?: string): LabDashboardData & { refetch
       const today = new Date().toISOString().split("T")[0];
 
       // Fetch today's lab orders
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_lab_orders")
         .select("id, status, net_amount, paid_amount, payment_status, patient_id, completed_at, created_at, discount_amount")
         .eq("order_date", today);
@@ -87,25 +87,25 @@ export const useLabDashboard = (location?: string): LabDashboardData & { refetch
 
       // Calculate stats
       const totalOrdersToday = orders.length;
-      const completedToday = orders.filter((o: any) => ["Completed", "Validated", "Dispatched"].includes(o.status)).length;
-      const pendingToday = orders.filter((o: any) => ["Ordered", "Sample Collected"].includes(o.status)).length;
-      const inProgressToday = orders.filter((o: any) => o.status === "In Progress").length;
-      const cancelledToday = orders.filter((o: any) => o.status === "Cancelled").length;
-      const discountedToday = orders.filter((o: any) => Number(o.discount_amount) > 0).length;
+      const completedToday = orders.filter((o) => ["Completed", "Validated", "Dispatched"].includes(o.status)).length;
+      const pendingToday = orders.filter((o) => ["Ordered", "Sample Collected"].includes(o.status)).length;
+      const inProgressToday = orders.filter((o) => o.status === "In Progress").length;
+      const cancelledToday = orders.filter((o) => o.status === "Cancelled").length;
+      const discountedToday = orders.filter((o) => Number(o.discount_amount) > 0).length;
 
       // Pending amount
       const pendingAmount = orders
-        .filter((o: any) => o.payment_status === "Pending" || o.payment_status === "Partial")
-        .reduce((s: number, o: any) => s + (Number(o.net_amount) - Number(o.paid_amount)), 0);
+        .filter((o) => o.payment_status === "Pending" || o.payment_status === "Partial")
+        .reduce((s: number, o) => s + (Number(o.net_amount) - Number(o.paid_amount)), 0);
 
       // Revenue today
-      const totalRevenueToday = orders.reduce((s: number, o: any) => s + (Number(o.paid_amount) || 0), 0);
+      const totalRevenueToday = orders.reduce((s: number, o) => s + (Number(o.paid_amount) || 0), 0);
 
       // Average TAT (for completed orders)
-      const completedOrders = orders.filter((o: any) => o.completed_at && o.created_at);
+      const completedOrders = orders.filter((o) => o.completed_at && o.created_at);
       let avgTATMinutes = 0;
       if (completedOrders.length > 0) {
-        const totalMinutes = completedOrders.reduce((s: number, o: any) => {
+        const totalMinutes = completedOrders.reduce((s: number, o) => {
           return s + (new Date(o.completed_at).getTime() - new Date(o.created_at).getTime()) / 60000;
         }, 0);
         avgTATMinutes = totalMinutes / completedOrders.length;
@@ -115,22 +115,22 @@ export const useLabDashboard = (location?: string): LabDashboardData & { refetch
         : "—";
 
       // Unique patients (new vs returning — simplified)
-      const uniquePatients = new Set(orders.map((o: any) => o.patient_id)).size;
+      const uniquePatients = new Set(orders.map((o) => o.patient_id)).size;
 
       // Critical alerts
-      const { count: criticalCount } = await (supabase as any)
+      const { count: criticalCount } = await (supabase)
         .from("hms_lab_results")
         .select("id", { count: "exact", head: true })
         .eq("is_critical", true)
-        .in("order_id", orders.map((o: any) => o.id));
+        .in("order_id", orders.map((o) => o.id));
 
       // Outsource pending
-      const { count: outsourceCount } = await (supabase as any)
+      const { count: outsourceCount } = await (supabase)
         .from("hms_lab_order_tests")
         .select("id", { count: "exact", head: true })
         .eq("is_outsourced", true)
         .in("status", ["Ordered", "In Progress"])
-        .in("order_id", orders.map((o: any) => o.id));
+        .in("order_id", orders.map((o) => o.id));
 
       const stats: LabDashboardStats = {
         newPatients: Math.round(uniquePatients * 0.6), // Approximation
@@ -163,7 +163,7 @@ export const useLabDashboard = (location?: string): LabDashboardData & { refetch
 
   // Real-time subscription
   useEffect(() => {
-    const channel = (supabase as any)
+    const channel = (supabase)
       .channel("lab-orders-realtime")
       .on("postgres_changes", { event: "*", schema: "public", table: "hms_lab_orders" }, () => { fetchStats(); })
       .subscribe();

@@ -25,7 +25,7 @@ const AbcAnalysis = () => {
   const loadAnalysis = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("product_name, quantity_available, cost_per_unit")
         .gt("quantity_available", 0)
@@ -33,11 +33,11 @@ const AbcAnalysis = () => {
 
       if (error) throw error;
 
-      const totalValue = (data || []).reduce((s: number, d: any) => s + (d.quantity_available * d.cost_per_unit), 0);
+      const totalValue = (data || []).reduce((s: number, d) => s + (d.quantity_available * d.cost_per_unit), 0);
 
       // Classify: top 20% value = A, next 30% = B, rest = C
       let cumulative = 0;
-      const classified: AnalysisItem[] = (data || []).map((d: any) => {
+      const classified: AnalysisItem[] = (data || []).map((d) => {
         const value = d.quantity_available * d.cost_per_unit;
         cumulative += value;
         const pct = totalValue > 0 ? (value / totalValue) * 100 : 0;

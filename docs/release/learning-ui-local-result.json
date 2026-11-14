@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-08",
+  "environment": "Fictional visual fixture, not hosted or native API evidence",
+  "audits": [
+    {
+      "view": "course-author-expanded",
+      "report": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 20,
+        "overflow": false
+      }
+    },
+    {
+      "view": "course-learner-completed",
+      "report": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 21,
+        "overflow": false
+      },
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "view": "course-review-expanded",
+      "report": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 19,
+        "overflow": false
+      },
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "view": "course-author-expanded-final",
+      "report": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 19,
+        "overflow": false
+      },
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    }
+  ],
+  "journeys": [
+    "Draft edit saved to revision 2",
+    "Independent publication updated recorded state",
+    "Lesson acknowledgement, assessment and completion record confirmed by fictional adapter"
+  ],
+  "manualFixes": [
+    "Text fields stack below persistent labels",
+    "Checkboxes retain 22px controls with generous labels",
+    "Markdown headings normalized to surrounding lesson hierarchy",
+    "Draft selection discarded on owner/reviewer context changes"
+  ]
+}

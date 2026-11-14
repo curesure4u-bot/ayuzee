@@ -25,7 +25,7 @@ export default function ManufacturingBatch() {
   const loadBatches = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, batch_number, quantity_available, cost_per_unit, expiry_date, created_at, hms_ward_stores(ward_name)")
         .not("batch_number", "is", null)
@@ -33,7 +33,7 @@ export default function ManufacturingBatch() {
 
       if (error) throw error;
 
-      setBatches((data || []).map((item: any) => ({
+      setBatches((data || []).map((item) => ({
         ...item,
         store_name: item.hms_ward_stores?.ward_name || "—",
       })));

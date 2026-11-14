@@ -30,7 +30,7 @@ const BatchTracking = () => {
   const loadBatches = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("*, hms_ward_stores(ward_name)")
         .order("product_name", { ascending: true });
@@ -40,7 +40,7 @@ const BatchTracking = () => {
       const now = new Date();
       const in90 = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
 
-      setBatches((data || []).map((item: any) => {
+      setBatches((data || []).map((item) => {
         let status: "Active" | "Near Expiry" | "Expired" = "Active";
         if (item.expiry_date) {
           const exp = new Date(item.expiry_date);

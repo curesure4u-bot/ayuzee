@@ -38,7 +38,7 @@ export default function SeasonalDemandAI() {
   const loadStock = async () => {
     setLoading(true);
     try {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_ward_stock_items")
         .select("product_name, quantity_available, min_stock_level")
         .order("product_name");

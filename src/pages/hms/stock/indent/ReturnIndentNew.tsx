@@ -31,7 +31,7 @@ const ReturnIndentNew = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -52,7 +52,7 @@ const ReturnIndentNew = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error("You must be logged in"); setSaving(false); return; }
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .insert({
           from_store_id: fromStore,

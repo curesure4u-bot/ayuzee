@@ -149,7 +149,7 @@ export const useLabMISReports = (dateRange: string = "this-month"): LabMISReport
       }
 
       // Fetch orders for the period
-      const { data: orders, error } = await (supabase as any)
+      const { data: orders, error } = await (supabase)
         .from("hms_lab_orders")
         .select("id, patient_id, net_amount, paid_amount, status, referred_by_name, location, department, completed_at, created_at")
         .gte("order_date", fromDate)
@@ -168,8 +168,8 @@ export const useLabMISReports = (dateRange: string = "this-month"): LabMISReport
       }
 
       // Fetch order tests
-      const orderIds = orders.map((o: any) => o.id);
-      const { data: orderTests } = await (supabase as any)
+      const orderIds = orders.map((o) => o.id);
+      const { data: orderTests } = await (supabase)
         .from("hms_lab_order_tests")
         .select("id, order_id, test_name, department, price, status, completed_at")
         .in("order_id", orderIds.slice(0, 200));
@@ -178,17 +178,17 @@ export const useLabMISReports = (dateRange: string = "this-month"): LabMISReport
 
       // ─── Calculate Metrics ─────────────────────────────────────────
 
-      const totalRevenue = orders.reduce((s: number, o: any) => s + (Number(o.paid_amount) || 0), 0);
+      const totalRevenue = orders.reduce((s: number, o) => s + (Number(o.paid_amount) || 0), 0);
       const totalTests = tests.length;
-      const uniquePatients = new Set(orders.map((o: any) => o.patient_id)).size;
+      const uniquePatients = new Set(orders.map((o) => o.patient_id)).size;
       const avgBillValue = orders.length > 0 ? Math.round(totalRevenue / orders.length) : 0;
-      const paidOrders = orders.filter((o: any) => Number(o.paid_amount) > 0).length;
+      const paidOrders = orders.filter((o) => Number(o.paid_amount) > 0).length;
       const collectionRate = orders.length > 0 ? Math.round((paidOrders / orders.length) * 100 * 10) / 10 : 0;
 
       // TAT compliance (completed within target — assume 180 min target)
-      const completedTests = tests.filter((t: any) => t.completed_at);
-      const withinTAT = completedTests.filter((t: any) => {
-        const order = orders.find((o: any) => o.id === t.order_id);
+      const completedTests = tests.filter((t) => t.completed_at);
+      const withinTAT = completedTests.filter((t) => {
+        const order = orders.find((o) => o.id === t.order_id);
         if (!order || !order.created_at) return false;
         const tat = (new Date(t.completed_at).getTime() - new Date(order.created_at).getTime()) / 60000;
         return tat <= 180;
@@ -256,7 +256,7 @@ export const useLabMISReports = (dateRange: string = "this-month"): LabMISReport
         entry.revenue += Number(t.price) || 0;
         if (t.status === "Completed" || t.status === "Validated") entry.completed += 1;
         if (t.completed_at) {
-          const order = orders.find((o: any) => o.id === t.order_id);
+          const order = orders.find((o) => o.id === t.order_id);
           if (order?.created_at) {
             entry.tatSum += (new Date(t.completed_at).getTime() - new Date(order.created_at).getTime()) / 60000;
             entry.tatCount += 1;
@@ -290,7 +290,7 @@ export const useLabMISReports = (dateRange: string = "this-month"): LabMISReport
       }
       // Add test counts per location
       for (const t of tests) {
-        const order = orders.find((o: any) => o.id === t.order_id);
+        const order = orders.find((o) => o.id === t.order_id);
         if (order) {
           const loc = order.location || "Main";
           const entry = locMap.get(loc);

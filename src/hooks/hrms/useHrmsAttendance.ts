@@ -115,7 +115,7 @@ export const useHrmsAttendance = (selectedDate: string, departmentFilter?: strin
 
     try {
       // First get all active staff
-      let staffQuery = (supabase as any)
+      let staffQuery = (supabase)
         .from("hms_staff")
         .select("id, name, employee_code, department, role")
         .eq("is_active", true)
@@ -145,15 +145,15 @@ export const useHrmsAttendance = (selectedDate: string, departmentFilter?: strin
       }
 
       // Fetch attendance for the date
-      const { data: attRows, error: attErr } = await (supabase as any)
+      const { data: attRows, error: attErr } = await (supabase)
         .from("hrms_attendance")
         .select("*")
         .eq("attendance_date", selectedDate)
-        .in("employee_id", staff.map((s: any) => s.id));
+        .in("employee_id", staff.map((s) => s.id));
 
       if (attErr) {
         // Fallback: use hms_staff.today_attendance if hrms_attendance table doesn't exist yet
-        const mapped: AttendanceRecord[] = staff.map((s: any) => ({
+        const mapped: AttendanceRecord[] = staff.map((s) => ({
           id: `staff-${s.id}`,
           employeeId: s.id,
           employeeName: s.name,
@@ -181,9 +181,9 @@ export const useHrmsAttendance = (selectedDate: string, departmentFilter?: strin
 
       // Merge staff + attendance
       const attMap = new Map<string, any>();
-      (attRows || []).forEach((a: any) => attMap.set(a.employee_id, a));
+      (attRows || []).forEach((a) => attMap.set(a.employee_id, a));
 
-      const merged: AttendanceRecord[] = staff.map((s: any) => {
+      const merged: AttendanceRecord[] = staff.map((s) => {
         const att = attMap.get(s.id);
         if (att) {
           return {
@@ -268,7 +268,7 @@ export const useHrmsAttendance = (selectedDate: string, departmentFilter?: strin
   ): Promise<boolean> => {
     try {
       const now = new Date().toISOString();
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_attendance")
         .upsert(
           {
@@ -323,7 +323,7 @@ export const useHrmsAttendance = (selectedDate: string, departmentFilter?: strin
         updated_at: now,
       }));
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hrms_attendance")
         .upsert(rows, { onConflict: "employee_id,attendance_date" });
 

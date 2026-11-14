@@ -31,7 +31,7 @@ const GRNNew = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -50,7 +50,7 @@ const GRNNew = () => {
       if (!user) { toast.error("You must be logged in"); setSaving(false); return; }
 
       // 1. Insert stock item into hms_ward_stock_items
-      const { data: stockItem, error: stockError } = await (supabase as any)
+      const { data: stockItem, error: stockError } = await (supabase)
         .from("hms_ward_stock_items")
         .insert({
           ward_store_id: store,
@@ -72,7 +72,7 @@ const GRNNew = () => {
       if (stockError) throw stockError;
 
       // 2. Log the receipt in consumption log as 'transfer' type
-      const { error: logError } = await (supabase as any)
+      const { error: logError } = await (supabase)
         .from("hms_ward_consumption_log")
         .insert({
           ward_store_id: store,

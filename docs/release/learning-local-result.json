@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-05T18:40:21.511Z",
+  "target": "Existing local Auth/PostgREST/PostgreSQL",
+  "passed": 5,
+  "scenarios": [
+    "Disabled by default; no browser question-authoring authority",
+    "Ten concurrent native starts select one daily attempt, with answer-key projection denied",
+    "Ten duplicate native submissions produce one balanced journal and one progression effect",
+    "Real bearer ownership, strict payloads, immutable score and authoritative reward amount",
+    "Native Auth signout denies the still-signed quiz token"
+  ],
+  "candidateFingerprint": "643d4dded160327d1a4e8443073a9d0d3daa23167897cc79fdab481aa07373c5",
+  "syntheticAccountsCleaned": 2,
+  "syntheticQuestionsCleaned": 4,
+  "policiesDisabled": true,
+  "hostedChanges": false,
+  "providerRequests": 0,
+  "paidResources": false
+}

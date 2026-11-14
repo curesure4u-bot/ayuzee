@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-08",
+  "environment": "Loopback production bundle with fictional review adapter; no hosted writes or real identities",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "loading": [
+    {
+      "lcpMs": 92,
+      "fcpMs": 92,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "resourceCount": 3,
+      "environment": "Local production bundle; unthrottled desktop engine; current viewport shown; not hosted/mobile-network acceptance"
+    },
+    {
+      "lcpMs": 84,
+      "fcpMs": 84,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "resourceCount": 3,
+      "environment": "Local production bundle; unthrottled desktop engine; current viewport shown; not hosted/mobile-network acceptance"
+    },
+    {
+      "lcpMs": 80,
+      "fcpMs": 80,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "resourceCount": 3,
+      "environment": "Local production bundle; unthrottled desktop engine; current viewport shown; not hosted/mobile-network acceptance"
+    },
+    {
+      "lcpMs": 184,
+      "fcpMs": 184,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "resourceCount": 3,
+      "environment": "Local production bundle; unthrottled desktop engine; current viewport shown; not hosted/mobile-network acceptance"
+    }
+  ],
+  "feedAudit": {
+    "violations": [],
+    "passes": 26,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "output[aria-label=\"Local loading measurements\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  "manualReview": {
+    "metricsOverlayContrast": {
+      "background": "rgb(255, 255, 255)",
+      "fontSize": "12px",
+      "foreground": "rgb(0, 0, 0)",
+      "ratio": 21,
+      "accepted": true
+    },
+    "composerLabels": true,
+    "escapeRestoresComposerFocus": true,
+    "fictionalPostVisibleAfterReload": true,
+    "patientCannotChooseDoctorAudience": true,
+    "doctorAudienceControlVisible": true,
+    "moderatorNavigationVisible": true,
+    "failedRefreshHidesComposerAndIdentity": true
+  },
+  "limitations": [
+    "Unthrottled desktop engine at mobile dimensions; not mobile hardware/network or hosted acceptance",
+    "Browser fixture persistence is localStorage, native database/auth evidence is separate",
+    "One axe incomplete result is the instrumentation overlay; inspected black-on-white at 21:1"
+  ]
+}

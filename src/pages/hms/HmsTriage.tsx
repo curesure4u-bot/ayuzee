@@ -63,7 +63,7 @@ const HmsTriage = () => {
   const loadRecords = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_triage_records")
         .select("*")
         .order("created_at", { ascending: false })
@@ -113,7 +113,7 @@ const HmsTriage = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error("Login required"); setSaving(false); return; }
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_triage_records")
         .insert({
           patient_id: user.id,

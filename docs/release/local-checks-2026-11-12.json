@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-12",
+  "branch": "Sai-Branch",
+  "environment": "Existing local Supabase and isolated PGlite fixtures",
+  "roleTests": {
+    "isolated": 9,
+    "adapter": 4,
+    "native": 6,
+    "accountRoles": 17,
+    "hospitalRoles": 12,
+    "actualMfa": true
+  },
+  "baseline": {
+    "deterministicReplays": 2,
+    "forwardRollbackScenarios": 1,
+    "checksPassed": 2
+  },
+  "community": {
+    "sourceTestsPassed": 40,
+    "nativeTestsPassed": 8,
+    "pageSizes": [
+      50,
+      7
+    ],
+    "lists": [
+      "comments",
+      "moderation reports",
+      "notifications"
+    ]
+  },
+  "schema": {
+    "unresolvedLiteralCalls": 0,
+    "reviewedForwardCalls": 1,
+    "dynamicCallsNeedingReview": 53
+  },
+  "fullLint": {
+    "previousErrors": 1304,
+    "measuredErrors": 1084,
+    "filesWithErrors": 338,
+    "contextualAnnotationsRemoved": 220
+  },
+  "commands": [
+    "node --test scripts/r1-r3-baseline.test.mjs",
+    "npm run typecheck",
+    "npx tsc -p tsconfig.local-verification.json --noEmit",
+    "node_modules/.bin/vitest run --config vitest.effective-account-native.config.ts",
+    "node_modules/.bin/vitest run --config vitest.community-native.config.ts",
+    "npm run test:phase0"
+  ],
+  "installedLocalFingerprints": {
+    "role_vocabulary_install": {
+      "file": "supabase/review-candidates/phase1-role-vocabulary.sql",
+      "sha256": "825b81065bd6f896232df2124ded8cb5fca23085d63a4536bb3c1ff1ff26b824"
+    },
+    "effective_account_install": {
+      "file": "supabase/review-candidates/phase1-effective-account.sql",
+      "sha256": "773182df54d326e12c126da795cf6e484924d6df8976c3061ef2e1127a10b5bc"
+    },
+    "community_pagination_install": {
+      "file": "supabase/review-candidates/phase2-community-pagination.sql",
+      "sha256": "24c02da9b2f8d9b31ee28b3a8020af86c5c3f1b3d4f5bda43b3436718f3b6937"
+    }
+  }
+}

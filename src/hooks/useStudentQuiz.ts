@@ -21,7 +21,7 @@ export type SubmitQuizParams = {
 
 export function useStudentQuiz() {
   const getDailyQuestions = async (count = 5) => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_quiz_questions")
       .select("*")
       .eq("is_active", true)
@@ -34,7 +34,7 @@ export function useStudentQuiz() {
   };
 
   const getQuestionsBySubject = async (subject: string, count = 10, difficulty?: string) => {
-    let query = (supabase as any)
+    let query = (supabase)
       .from("hms_quiz_questions")
       .select("*")
       .eq("is_active", true)
@@ -59,7 +59,7 @@ export function useStudentQuiz() {
     const coinsEarned = correctCount * 2; // 2 coins per correct answer
 
     // Save attempt
-    const { data: attempt, error: attemptError } = await (supabase as any)
+    const { data: attempt, error: attemptError } = await (supabase)
       .from("hms_quiz_attempts")
       .insert({
         user_id: uid,
@@ -80,7 +80,7 @@ export function useStudentQuiz() {
     if (attemptError) throw attemptError;
 
     // Update progress
-    const { data: progress } = await (supabase as any)
+    const { data: progress } = await (supabase)
       .from("hms_student_progress")
       .select("*")
       .eq("user_id", uid)
@@ -92,7 +92,7 @@ export function useStudentQuiz() {
       const isNewDay = progress.last_quiz_date !== today;
       const newStreak = isNewDay ? (progress.current_streak || 0) + 1 : progress.current_streak;
 
-      await (supabase as any)
+      await (supabase)
         .from("hms_student_progress")
         .update({
           total_coins: (progress.total_coins || 0) + coinsEarned,
@@ -105,7 +105,7 @@ export function useStudentQuiz() {
         })
         .eq("user_id", uid);
     } else {
-      await (supabase as any)
+      await (supabase)
         .from("hms_student_progress")
         .insert({
           user_id: uid,
@@ -126,7 +126,7 @@ export function useStudentQuiz() {
     const uid = session.session?.user?.id;
     if (!uid) return null;
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_student_progress")
       .select("*")
       .eq("user_id", uid)
@@ -140,7 +140,7 @@ export function useStudentQuiz() {
     const uid = session.session?.user?.id;
     if (!uid) return [];
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_quiz_attempts")
       .select("*")
       .eq("user_id", uid)
@@ -152,13 +152,13 @@ export function useStudentQuiz() {
   };
 
   const getSubjects = async () => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_quiz_questions")
       .select("subject")
       .eq("is_active", true);
 
     if (error) throw error;
-    const unique = [...new Set((data || []).map((d: any) => d.subject))];
+    const unique = [...new Set((data || []).map((d) => d.subject))];
     return unique as string[];
   };
 

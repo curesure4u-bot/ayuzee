@@ -88,7 +88,7 @@ const WheelOfLife = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_wheel_assessments")
       .select("*")
       .eq("user_id", session.session.user.id)
@@ -108,7 +108,7 @@ const WheelOfLife = () => {
       return;
     }
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("beyond_wheel_assessments")
       .insert({
         user_id: session.session.user.id,
@@ -140,7 +140,7 @@ const WheelOfLife = () => {
       await updateStreak(userId, "reflection");
 
       // Count total assessments for badge logic
-      const { count } = await (supabase as any)
+      const { count } = await (supabase)
         .from("beyond_wheel_assessments")
         .select("id", { count: "exact", head: true })
         .eq("user_id", userId);

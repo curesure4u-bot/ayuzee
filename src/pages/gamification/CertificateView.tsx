@@ -23,7 +23,7 @@ const CertificateView = () => {
   });
 
   useEffect(() => {
-    supabase.from("gam_certificates_public" as any).select("*").eq("id", id).maybeSingle().then(({ data }: any) => {
+    supabase.from("gam_certificates_public" as any).select("*").eq("id", id).maybeSingle().then(({ data }) => {
       setCert(data);
       setLoading(false);
     });

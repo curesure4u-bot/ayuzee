@@ -11,7 +11,7 @@ export function useAiScribe() {
     const { data: session } = await supabase.auth.getSession();
     const uid = session.session?.user?.id;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_ai_scribe_sessions")
       .insert({
         visit_id: params.visit_id || null,
@@ -28,7 +28,7 @@ export function useAiScribe() {
   };
 
   const endRecording = async (sessionId: string, transcript: string, audioUrl?: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_ai_scribe_sessions")
       .update({
         session_end: new Date().toISOString(),
@@ -46,7 +46,7 @@ export function useAiScribe() {
     notes: { subjective: string; objective: string; assessment: string; plan: string },
     confidence?: number
   ) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_ai_scribe_sessions")
       .update({
         generated_subjective: notes.subjective,
@@ -62,7 +62,7 @@ export function useAiScribe() {
   };
 
   const acceptNotes = async (sessionId: string, finalNoteId?: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_ai_scribe_sessions")
       .update({
         doctor_accepted: true,
@@ -75,7 +75,7 @@ export function useAiScribe() {
   };
 
   const rejectNotes = async (sessionId: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_ai_scribe_sessions")
       .update({ status: "rejected" })
       .eq("id", sessionId);
@@ -87,7 +87,7 @@ export function useAiScribe() {
     const { data: session } = await supabase.auth.getSession();
     const uid = session.session?.user?.id;
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_ai_scribe_sessions")
       .select("*")
       .eq("doctor_user_id", uid)

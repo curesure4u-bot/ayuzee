@@ -29,7 +29,7 @@ const ProductFlowAnalysis = () => {
   }, []);
 
   const loadStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -42,13 +42,13 @@ const ProductFlowAnalysis = () => {
     setLoading(true);
     try {
       // Fetch stock items for this store
-      const { data: stockItems } = await (supabase as any)
+      const { data: stockItems } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, quantity_available")
         .eq("ward_store_id", selectedStore);
 
       // Fetch consumption log for this store
-      const { data: logs } = await (supabase as any)
+      const { data: logs } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("ward_stock_item_id, quantity_consumed, consumption_type")
         .eq("ward_store_id", selectedStore);
@@ -56,7 +56,7 @@ const ProductFlowAnalysis = () => {
       // Build flow per product
       const flowMap: Record<string, FlowItem> = {};
 
-      (stockItems || []).forEach((item: any) => {
+      (stockItems || []).forEach((item) => {
         flowMap[item.id] = {
           product_name: item.product_name,
           opening: item.quantity_available,
@@ -68,7 +68,7 @@ const ProductFlowAnalysis = () => {
         };
       });
 
-      (logs || []).forEach((log: any) => {
+      (logs || []).forEach((log) => {
         const id = log.ward_stock_item_id;
         if (!flowMap[id]) return;
 

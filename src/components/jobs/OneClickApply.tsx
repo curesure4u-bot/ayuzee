@@ -51,7 +51,7 @@ export const OneClickApply = ({ jobId, jobTitle, organizationName, disabled, onA
     setUserId(uid);
 
     // Check if already applied
-    const { data: existingApp } = await (supabase as any)
+    const { data: existingApp } = await (supabase)
       .from("job_applications")
       .select("id")
       .eq("user_id", uid)
@@ -61,7 +61,7 @@ export const OneClickApply = ({ jobId, jobTitle, organizationName, disabled, onA
     if (existingApp) { setApplied(true); setLoading(false); return; }
 
     // Load seeker profile
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("job_seeker_profiles")
       .select("id, full_name, email, phone, department, experience_years, resume_url, profile_completeness")
       .eq("user_id", uid)
@@ -89,7 +89,7 @@ export const OneClickApply = ({ jobId, jobTitle, organizationName, disabled, onA
 
     // One-click apply
     setApplying(true);
-    const { error } = await (supabase as any).from("job_applications").insert({
+    const { error } = await (supabase).from("job_applications").insert({
       user_id: userId,
       job_listing_id: jobId,
       seeker_profile_id: profile.id,

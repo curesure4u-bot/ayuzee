@@ -34,7 +34,7 @@ const IssueNew = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -43,7 +43,7 @@ const IssueNew = () => {
   };
 
   const loadStockItems = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stock_items")
       .select("id, product_name, ward_store_id")
       .gt("quantity_available", 0)
@@ -82,7 +82,7 @@ const IssueNew = () => {
         };
       });
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_consumption_log")
         .insert(insertRows);
 

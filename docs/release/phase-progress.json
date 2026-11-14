@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-05",
+  "updated": "2026-11-14",
   "branch": "Sai-Branch",
-  "hostedAccess": "Supabase access and the scoped live view repair are verified: 23 advisor ERROR findings are now zero; 19 local PostgreSQL tests, 70 local integration checks (69 HTTP plus FK cleanup) and read-only live permission assertions passed. Existing records/admin assignments were preserved. Additive onboarding backend is now applied and seven local Auth/email/PKCE scenarios pass; hosted delivery remains pending. Staging is local as Sai requested. Publishing controls and SMTP acceptance, broader APIs/storage and complete community workflows still prevent phase closure. Phase 2 community source workflows and a local-only database candidate are now implemented and tested; no community migration or frontend deployment has been applied live. Public Netlify hosting is now confirmed by live response headers; its deployed branch and publishing controls remain unverified. Phase 3.1\u20133.8 now meet all eight local commerce criteria, including fictional-provider fulfilment/refunds and bounded capacity. Hosted commerce acceptance remains 0/8. No commerce candidate was applied hosted and no real provider action or paid resource was used. Latest source repair: full active-app compilation and clean dependency audit pass; 351 historical modules are retained as 310 explicit previews for Sai\u2019s business review. Hosted acceptance is unchanged.",
+  "hostedAccess": "The original production access and onboarding repairs are verified. The Netlify site is a CLI deploy without a linked Git repository or source commit. The isolated Free Supabase project Ayuzee Staging now has the account, community, catalog and checkout candidates. Staging account isolation, sessions, community isolation, interactions, moderation, in-app notifications and unpaid orders passed hosted checks. Provider acceptance and the hosted browser release remain open.",
   "countingRule": "Counts are equally counted checklist criteria, not effort estimates or a claim of production readiness. Local source/fixture verification and hosted acceptance are counted separately. A phase closes only when every criterion and its exit condition is verified.",
   "phases": [
     {
@@ -24,8 +24,8 @@
               "id": "hosted-environment",
               "kind": "hosted",
               "done": false,
-              "detail": "Netlify serving ayuzee.com is verified from live HTTP headers on 4 November. Deployed branch/commit and Lovable-to-Netlify publishing workflow still need dashboard verification; Supabase project is verified.",
-              "evidence": "docs/release/public-site-inspection-2026-11-04.json"
+              "detail": "Netlify project access, the current production deploy and the live Supabase project are verified. Netlify is unlinked from Git and auto publishing is on. The production deploy has no commit reference, and Lovable publishing remains unverified.",
+              "evidence": "docs/release/hosting-checkpoint-2026-11-13.md"
             }
           ]
         },
@@ -131,7 +131,7 @@
               "id": "hosting-gate",
               "kind": "hosted",
               "done": false,
-              "detail": "Verify Netlify/Lovable publishing controls, actual CI gating and protected release flow. Netlify serving the public domain is now confirmed; dashboard settings and deployed commit remain unavailable.",
+              "detail": "The signed-in Netlify dashboard confirms an unlinked, CLI-deployed project with auto publishing on. Verify Lovable publishing controls and actual CI gating on a commit-traceable staging deploy.",
               "evidence": null
             },
             {
@@ -164,9 +164,9 @@
             {
               "id": "effective-policy-verification",
               "kind": "hosted",
-              "done": false,
-              "detail": "Reconcile actual schema/RPCs and verify direct account/profile/doctor API denial in staging.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging denied anonymous account and professional RPC access, cross-account profile reads, patient review access and unrelated writes to a synthetic doctor record.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             },
             {
               "id": "live-view-authority-boundary",
@@ -199,7 +199,7 @@
               "id": "email-delivery",
               "kind": "hosted",
               "done": false,
-              "detail": "Live dashboard verified custom SMTP and email confirmation are disabled. Site URL/redirect origin match ayuzee.com. Existing company SMTP sender plus coordinated real confirmation/recovery delivery are required; local Mailpit passes do not close this check.",
+              "detail": "The 4 November dashboard review found custom SMTP and email confirmation disabled. Verify current Auth settings before acceptance. Site URL/redirect origin match ayuzee.com. Existing company SMTP sender plus coordinated real confirmation/recovery delivery are required; local Mailpit passes do not close this check.",
               "evidence": "docs/release/auth-dashboard-2026-11-04.json"
             },
             {
@@ -225,9 +225,9 @@
             {
               "id": "hosted-session",
               "kind": "hosted",
-              "done": false,
-              "detail": "Verify real login, refresh, logout and role removal with actual Auth/database policies.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging verified password sign-in, refresh, logout, old-token denial and the removal of a role within the same active session.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             }
           ]
         },
@@ -280,22 +280,22 @@
               "id": "hospital-scope-contract",
               "kind": "local",
               "done": true,
-              "detail": "All 12 source hospital role contracts require actor/org/branch/module/status/expiry; clinical contracts also require assignment. No membership API is connected.",
+              "detail": "All 12 hospital roles now use current authoritative membership/module/credential/expiry contracts, with case assignment and explicit branch selection; no global administrator bypass.",
               "evidence": "src/features/access/policy.test.ts"
             },
             {
               "id": "legacy-route-coverage",
               "kind": "local",
-              "done": false,
-              "detail": "Inventory and connect all legacy menus/routes/search/notifications/action entrypoints to reviewed capability policies; current preview containment remains.",
-              "evidence": null
+              "done": true,
+              "detail": "Global guard inventories all 1,168 registered route patterns and denies unknown/cross-role entry before private children mount. Shared search/navigation/notifications follow explicit workspace policy; unready R4 screens remain contained.",
+              "evidence": "src/features/access/routePolicy.test.ts"
             },
             {
               "id": "operation-adapters",
               "kind": "local",
-              "done": false,
-              "detail": "Implement authoritative scoped membership adapters and reviewed write/approve/export/sign/dispense/settle contracts. Current portals display read previews only.",
-              "evidence": null
+              "done": true,
+              "detail": "Authoritative scoped memberships, case/module/credential/MFA checks and transactional assertions cover write/approve/export/sign/dispense/settle contracts. Real local Auth/Storage/PostgREST tests pass; owning later clinical commands remain separate.",
+              "evidence": "docs/domains/professional-access.md"
             },
             {
               "id": "effective-role-reconciliation",
@@ -354,9 +354,9 @@
             {
               "id": "profile-source",
               "kind": "local",
-              "done": false,
-              "detail": "Finish profile editing, credential-review UI and explicit public-field projection.",
-              "evidence": null
+              "done": true,
+              "detail": "Own profile editing, six-category applications, private upload/download, delegated MFA reviewer UI, pending activation and public-field projection are implemented. Isolated, native local and mobile UI checks pass.",
+              "evidence": "docs/domains/professional-access.md"
             },
             {
               "id": "profile-api",
@@ -401,9 +401,9 @@
             {
               "id": "post-isolation",
               "kind": "hosted",
-              "done": false,
-              "detail": "Prove ownership, doctor-only and public audience rules through direct APIs.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging verified audience and post ownership boundaries against direct Auth and PostgREST requests.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             }
           ]
         },
@@ -421,9 +421,9 @@
             {
               "id": "interaction-api",
               "kind": "hosted",
-              "done": false,
-              "detail": "Prove duplicate-action prevention and unauthorized comment/like mutation denial.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging verified duplicate likes and replies persist once, changed reply retries fail, and unauthorized comment/like mutations are denied.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             }
           ]
         },
@@ -441,9 +441,9 @@
             {
               "id": "moderation-api",
               "kind": "hosted",
-              "done": false,
-              "detail": "Verify one vote per account, report ownership and moderator permissions.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging verified one poll choice per account, report ownership and deduplication, actual TOTP, scoped moderation and one persisted audit record.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             }
           ]
         },
@@ -461,9 +461,9 @@
             {
               "id": "notification-api",
               "kind": "hosted",
-              "done": false,
-              "detail": "Verify recipient isolation, delivery persistence and authenticated provider boundaries without paid integrations.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging verified persisted in-app delivery, recipient-only read and dismiss, and browser denial of privileged delivery routes.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             }
           ]
         },
@@ -474,9 +474,9 @@
             {
               "id": "community-ui",
               "kind": "local",
-              "done": false,
-              "detail": "Responsive feed/editor and desktop/mobile role views reviewed; the 390px patient feed passes 26 axe checks with zero violations/incomplete checks and no horizontal overflow. Complete remaining metadata/crawler and loading measurements before closing this criterion.",
-              "evidence": "docs/domains/community-portal.md"
+              "done": true,
+              "detail": "390px production-bundle feed/editor, role navigation, failure/retry and Escape/focus reviewed; four local FCP/LCP samples 80\u2013184ms. Zero axe violations; instrumentation-only incomplete contrast manually verified at 21:1. Metadata/crawler source tests pass. Workstation evidence does not imply device/network/hosted acceptance.",
+              "evidence": "docs/release/community-ui-local-result.json"
             },
             {
               "id": "community-release",
@@ -494,9 +494,9 @@
             {
               "id": "workload-contract",
               "kind": "local",
-              "done": false,
-              "detail": "Define a representative synthetic 1,000-user community workload and pass free local acceptance; do not infer live capacity from it.",
-              "evidence": null
+              "done": true,
+              "detail": "10,000 synthetic accounts/100,000 posts; one hour at 1,000 scheduled virtual users and 50 SQL actions/sec: 180,001 requests, zero failures, read p95 6ms/write p95 4ms. Corrected pacing ramps repeated and verified. SQL-only evidence does not establish native HTTP/Auth or production concurrency.",
+              "evidence": "docs/release/community-local-capacity.json"
             },
             {
               "id": "capacity-acceptance",
@@ -568,9 +568,9 @@
             {
               "id": "orders-hosted",
               "kind": "hosted",
-              "done": false,
-              "detail": "Verify native/hosted transaction retries and competing requests for the last item; read/write fences alone do not implement checkout.",
-              "evidence": null
+              "done": true,
+              "detail": "Hosted staging verified competing requests for the last item create one unpaid order, exact retries recover it, foreign access is denied and owner release works.",
+              "evidence": "docs/release/hosted-staging-2026-11-14.md"
             }
           ]
         },
@@ -688,8 +688,8 @@
             {
               "id": "wallet-source",
               "kind": "local",
-              "done": false,
-              "detail": "Traceable private ledger foundation passes 20 isolated and six native local checks. Shared-session wallet UI, legacy writer reconciliation/containment and final source integration remain pending.",
+              "done": true,
+              "detail": "All-role own-wallet UI, exact units/paise, stale/failed request denial, native gateway bridge and legacy financial writer/handler containment pass local checks. Prior balances are preserved and not imported; finance policy disabled after cleanup.",
               "evidence": "docs/domains/wallet-ledger.md"
             },
             {
@@ -708,9 +708,9 @@
             {
               "id": "rewards-source",
               "kind": "local",
-              "done": false,
-              "detail": "Derive eligibility, amounts, stock and entitlements on the server; verify duplicate-credit and concurrent-spend denial.",
-              "evidence": null
+              "done": true,
+              "detail": "Server-priced COIN redemption, current eligibility, atomic stock/journal/access changes, exact retries, active-access duplication denial and compensating reversals pass isolated/UI tests and six native local scenarios. All policies disabled after synthetic cleanup; final browser acceptance remains separate.",
+              "evidence": "docs/domains/learning.md"
             },
             {
               "id": "rewards-hosted",
@@ -728,9 +728,9 @@
             {
               "id": "payouts-source",
               "kind": "local",
-              "done": false,
-              "detail": "Prepare durable claims, provider-bound outcomes and uncertain/partial-failure recovery with fictional adapters; no real payout.",
-              "evidence": null
+              "done": true,
+              "detail": "Exact-money reservation, masked verified destinations, scoped independent MFA review, durable leases, provider-bound outcomes, cancellation, compensating returns and uncertain-response reconciliation pass 22 isolated/UI/processor checks and eight native local scenarios. Fictional provider only; final browser acceptance remains separate.",
+              "evidence": "docs/domains/wallet-ledger.md"
             },
             {
               "id": "payouts-hosted",
@@ -748,9 +748,9 @@
             {
               "id": "entitlements-source",
               "kind": "local",
-              "done": false,
-              "detail": "Bind activation to verified purchase, enforce expiry and authorize digital downloads; no browser-authored activation.",
-              "evidence": null
+              "done": true,
+              "detail": "Verified-capture jobs activate fixed-expiry access once; digital-only delivery is recorded without a shipment. Owner-only library/private byte proxy, genuine pending refunds, expiry and revoked sessions pass 16 isolated/UI/processor checks and six native local scenarios. Hosted adoption and final browser acceptance remain separate.",
+              "evidence": "docs/domains/learning.md"
             },
             {
               "id": "entitlements-hosted",
@@ -768,9 +768,9 @@
             {
               "id": "quiz-source",
               "kind": "local",
-              "done": false,
-              "detail": "Keep answer validation and reward issuance server-side; test daily selection and consecutive-day streaks.",
-              "evidence": null
+              "done": true,
+              "detail": "Server-owned daily selection, private answer keys, exact-retry scoring/reward journals, role-switch farming denial and streak rules pass 19 isolated/UI tests and five native Auth/PostgREST scenarios, including ten simultaneous starts/submissions. Mobile result accessibility passes; hosted release remains disabled.",
+              "evidence": "docs/domains/learning.md"
             },
             {
               "id": "quiz-hosted",
@@ -788,9 +788,9 @@
             {
               "id": "learning-source",
               "kind": "local",
-              "done": false,
-              "detail": "Verify persistence, role/ownership access and safe rendering for the released learning workflows.",
-              "evidence": null
+              "done": true,
+              "detail": "Versioned course authoring, explicit independent MFA review, pinned free/paid enrolment, safe Markdown, saved acknowledgements, server assessment and bounded attempts, exact retry recovery and learning completion records pass 19 isolated/UI checks and six native scenarios, including purchase/capture/refund access. Final browser/hosted acceptance is separate.",
+              "evidence": "docs/domains/learning.md"
             },
             {
               "id": "learning-hosted",
@@ -826,5 +826,28 @@
       "status": "Pending; whole-system role and capacity acceptance is not inferred from local tests."
     }
   ],
-  "executionStatus": "Phase 3 local scope (8/8, hosted 0/8) was committed/pushed as 067367b on Sai-Branch; main unchanged. Follow-up CI portability fix 39e1d4d is also pushed. GitHub verified six passing jobs; two fail for the missing-ripgrep setup assumption (now fixed) and dependency audit (51 reported). Real full-app schema/type debt stays open. Phase 4 began locally: private disabled wallet ledger/read-only contract passes 20 isolated and six native tests. P4.1 remains open until wallet UI and legacy integration are verified; all six Phase 4 local/hosted checks remain open. No real provider action, paid resource or hosted change."
+  "executionStatus": "The expanded local plan has **15 of 29 work packages verified**. R1 is **4/10**, R2 is **3/9** and R3 is **8/10**. The original local checklist is **44/44**.\n\nThe combined database baseline replayed twice with matching schema, constraints, indexes, policies and functions. The rollback rehearsal preserved synthetic records when an incompatible relation blocked the forward change. Native Auth tests covered all 17 account roles and 12 hospital roles. Community replies, moderation reports and notifications now support pages beyond the first 50 records.\n\nWorkspace navigation now checks the signed-in account\u2019s current effective roles. Older backend guards still need to apply the same expiry and suspension rules. Lint fell from 1,304 to **1,084 errors** after removing 220 annotations where TypeScript could infer a concrete type. The detailed checklist below lists the remaining work.\n\nHosted acceptance is **9/36**, including seven checks passed in Ayuzee Staging. R4 starts after the remaining local R1\u2013R3 checks pass.",
+  "productionPlan": "PRODUCTION_PLAN.md",
+  "checkpointEvidence": [
+    {
+      "label": "Local verification results",
+      "path": "docs/release/local-checks-2026-11-12.json"
+    },
+    {
+      "label": "Native community tests",
+      "path": "docs/release/community-native-result.json"
+    },
+    {
+      "label": "Combined baseline replay",
+      "path": "scripts/r1-r3-baseline.test.mjs"
+    },
+    {
+      "label": "Netlify and Supabase hosting verification",
+      "path": "docs/release/hosting-checkpoint-2026-11-13.md"
+    },
+    {
+      "label": "Hosted staging verification",
+      "path": "docs/release/hosted-staging-2026-11-14.md"
+    }
+  ]
 }

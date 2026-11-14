@@ -1,6 +1,9 @@
 import { grantedAccountRoles, isAccountRole, isHospitalRole, type AccountRole, type HospitalRole } from './roles';
 
 export const features = {
+  'account.learning': { title: 'My learning and quizzes', description: 'Your eligible learning, quizzes and recorded progress.', scope: 'self' },
+  'account.profile': { title: 'My profile and access', description: 'Your profile and professional access applications.', scope: 'self' },
+  'account.wallet': { title: 'My wallet', description: 'Your own recorded money and coin activity.', scope: 'self' },
   'patient.appointments': { title: 'My appointments', description: 'Your bookings and upcoming care.', scope: 'self' },
   'patient.records': { title: 'My health records', description: 'Your personal health information.', scope: 'self' },
   'doctor.cases': { title: 'Assigned patients', description: 'Care for patients assigned to you.', scope: 'assigned' },
@@ -30,14 +33,14 @@ export type FeatureId = keyof typeof features;
 // These are portal/read contracts. No write/approve/export capability is
 // implied by a card, an administrator title or permission to enter a workspace.
 export const roleFeatures: Record<AccountRole, readonly FeatureId[]> = {
-  patient: ['patient.appointments', 'patient.records'],
-  doctor: ['doctor.cases', 'doctor.schedule'], student: ['student.learning', 'student.community'],
-  therapist: ['therapist.sessions', 'therapist.schedule'], provider: ['provider.services', 'provider.requests'],
-  venue_owner: ['venue.spaces', 'venue.requests'], manufacturer: ['manufacturer.catalog', 'manufacturer.requests'],
-  admin: ['admin.operations'], super_admin: ['admin.operations', 'admin.access'],
-  product_admin: ['admin.products'], blog_admin: ['admin.blogs'], content_admin: ['admin.content'],
-  orders_admin: ['admin.orders'], accounts_admin: ['admin.accounts'], doctor_admin: ['admin.doctors'],
-  ayush_admin: ['admin.ayush'], support_admin: ['admin.support'],
+  patient: ['patient.appointments', 'patient.records', 'account.wallet', 'account.profile', 'account.learning'],
+  doctor: ['doctor.cases', 'doctor.schedule', 'account.wallet', 'account.profile', 'account.learning'], student: ['student.learning', 'student.community', 'account.wallet', 'account.profile', 'account.learning'],
+  therapist: ['therapist.sessions', 'therapist.schedule', 'account.wallet', 'account.profile', 'account.learning'], provider: ['provider.services', 'provider.requests', 'account.wallet', 'account.profile', 'account.learning'],
+  venue_owner: ['venue.spaces', 'venue.requests', 'account.wallet', 'account.profile', 'account.learning'], manufacturer: ['manufacturer.catalog', 'manufacturer.requests', 'account.wallet', 'account.profile', 'account.learning'],
+  admin: ['admin.operations', 'account.wallet', 'account.profile', 'account.learning'], super_admin: ['admin.operations', 'admin.access', 'account.wallet', 'account.profile', 'account.learning'],
+  product_admin: ['admin.products', 'account.wallet', 'account.profile', 'account.learning'], blog_admin: ['admin.blogs', 'account.wallet', 'account.profile', 'account.learning'], content_admin: ['admin.content', 'account.wallet', 'account.profile', 'account.learning'],
+  orders_admin: ['admin.orders', 'account.wallet', 'account.profile', 'account.learning'], accounts_admin: ['admin.accounts', 'account.wallet', 'account.profile', 'account.learning'], doctor_admin: ['admin.doctors', 'account.wallet', 'account.profile', 'account.learning'],
+  ayush_admin: ['admin.ayush', 'account.wallet', 'account.profile', 'account.learning'], support_admin: ['admin.support', 'account.wallet', 'account.profile', 'account.learning'],
 };
 export const isFeatureId = (value: unknown): value is FeatureId =>
   typeof value === 'string' && Object.prototype.hasOwnProperty.call(features, value);

@@ -35,7 +35,7 @@ const JobSalaryInsights = () => {
   const [groupBy, setGroupBy] = useState<"department" | "state" | "job_type" | "experience">("department");
 
   useEffect(() => {
-    (supabase as any)
+    (supabase)
       .from("job_listings")
       .select("department, job_type, location_state, salary_min, salary_max, experience_years_min")
       .eq("is_active", true)

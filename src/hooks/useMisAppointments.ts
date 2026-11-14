@@ -196,7 +196,7 @@ export const useMisAppointments = (filters: MisAppointmentFilters): MisAppointme
       // ─── Recent Patients (from profiles if available) ──────────────
 
       // Try to fetch recent patient registrations from profiles table
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("profiles")
         .select("user_id, full_name, gender, date_of_birth, phone, blood_group, city, created_at")
         .gte("created_at", filters.dateFrom)
@@ -206,7 +206,7 @@ export const useMisAppointments = (filters: MisAppointmentFilters): MisAppointme
 
       let recentPatients: PatientRegistration[] = MOCK_PATIENTS;
       if (profiles && profiles.length > 0) {
-        recentPatients = profiles.map((p: any, idx: number) => {
+        recentPatients = profiles.map((p, idx: number) => {
           const dob = p.date_of_birth ? new Date(p.date_of_birth) : null;
           const age = dob ? Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 60 * 60 * 1000)) : 0;
           return {

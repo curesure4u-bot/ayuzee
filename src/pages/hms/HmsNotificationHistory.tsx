@@ -70,7 +70,7 @@ const HmsNotificationHistory = () => {
   const loadNotifications = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_notification_log")
         .select("*")
         .order("created_at", { ascending: false })

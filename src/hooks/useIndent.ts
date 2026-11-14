@@ -31,7 +31,7 @@ export const useIndent = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_indents")
         .select("*")
         .order("date", { ascending: false })
@@ -55,7 +55,7 @@ export const useIndent = () => {
   useEffect(() => { fetchIndents(); }, [fetchIndents]);
 
   const updateStatus = async (id: string, status: IndentStatus): Promise<boolean> => {
-    const { error: updateErr } = await (supabase as any).from("hms_indents").update({ status }).eq("id", id);
+    const { error: updateErr } = await (supabase).from("hms_indents").update({ status }).eq("id", id);
     if (updateErr) {
       setIndents(prev => prev.map(i => i.id === id ? { ...i, status } : i));
       return true;
@@ -70,7 +70,7 @@ export const useIndent = () => {
       department: indent.department, raised_by: indent.raisedBy,
       items_count: indent.items, urgency: indent.urgency, status: "pending",
     };
-    const { error: insertErr } = await (supabase as any).from("hms_indents").insert(payload);
+    const { error: insertErr } = await (supabase).from("hms_indents").insert(payload);
     if (insertErr) {
       setIndents(prev => [{ ...indent, id: `IN-${Date.now()}`, indentNo: payload.indent_no, status: "pending" }, ...prev]);
       return true;

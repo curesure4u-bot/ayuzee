@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-07T08:14:50.914Z",
+  "target": "Existing local Auth/PostgREST/PostgreSQL with real local TOTP; fictional in-memory payout provider",
+  "candidateFingerprint": "c4989d423bb4b193888278c94917ab14478f46d10d2068177b843b12d9b0bd19",
+  "passed": 8,
+  "scenarios": [
+    "Default-disabled movement, verified owner and worker ACL",
+    "Ten native request retries reserve one balanced hold and allow pre-submit cancellation",
+    "Real local TOTP and scoped approval; ten processors produce one provider effect",
+    "Lost response reconciles the original reference without a second transfer",
+    "Definitive failure returns the hold once and retains both journals",
+    "Provider binding mismatch never falsely settles or returns uncertain funds",
+    "Native strict browser contracts for masked owner history and delegated scoped queue",
+    "Fresh revocation denies transfer; owner cancels an unsent reservation safely"
+  ],
+  "syntheticUsersCleaned": 3,
+  "policiesDisabled": true,
+  "providerApiRequests": 0,
+  "fictionalProviderCreates": 2,
+  "hostedChanges": false,
+  "paidResources": false
+}

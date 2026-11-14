@@ -35,7 +35,7 @@ const StockAdjustment = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -44,7 +44,7 @@ const StockAdjustment = () => {
   };
 
   const loadStockItems = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stock_items")
       .select("id, product_name, quantity_available, ward_store_id, batch_number")
       .order("product_name", { ascending: true });
@@ -92,7 +92,7 @@ const StockAdjustment = () => {
       if (matchedItemId) {
         // Update existing stock item quantity
         const newQty = parseFloat(currentStock) + adjustQty;
-        const { error: updateError } = await (supabase as any)
+        const { error: updateError } = await (supabase)
           .from("hms_ward_stock_items")
           .update({
             quantity_available: newQty >= 0 ? newQty : 0,
@@ -104,7 +104,7 @@ const StockAdjustment = () => {
         if (updateError) throw updateError;
 
         // Log the adjustment in consumption log
-        const { error: logError } = await (supabase as any)
+        const { error: logError } = await (supabase)
           .from("hms_ward_consumption_log")
           .insert({
             ward_store_id: store,
@@ -120,7 +120,7 @@ const StockAdjustment = () => {
         if (logError) throw logError;
       } else {
         // Create new stock item with this adjustment
-        const { data: newItem, error: insertError } = await (supabase as any)
+        const { data: newItem, error: insertError } = await (supabase)
           .from("hms_ward_stock_items")
           .insert({
             ward_store_id: store,
@@ -140,7 +140,7 @@ const StockAdjustment = () => {
         if (insertError) throw insertError;
 
         // Log
-        await (supabase as any)
+        await (supabase)
           .from("hms_ward_consumption_log")
           .insert({
             ward_store_id: store,

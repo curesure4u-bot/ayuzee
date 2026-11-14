@@ -60,7 +60,7 @@ export default function TherapistSupportPage() {
 
   const fetchTickets = async () => {
     setLoading(true);
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("therapist_support_tickets")
       .select("*")
       .eq("therapist_id", therapist.id)
@@ -76,7 +76,7 @@ export default function TherapistSupportPage() {
       return;
     }
     setSubmitting(true);
-    const { error } = await (supabase as any).from("therapist_support_tickets").insert({
+    const { error } = await (supabase).from("therapist_support_tickets").insert({
       therapist_id: therapist.id,
       category,
       subject,

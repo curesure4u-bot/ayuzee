@@ -78,7 +78,7 @@ export function useInternshipJournal() {
     setUserId(uid);
 
     if (uid) {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("internship_journal_entries")
         .select("*")
         .eq("user_id", uid)
@@ -100,7 +100,7 @@ export function useInternshipJournal() {
     async (entry: Omit<JournalEntry, "id" | "user_id" | "created_at" | "updated_at">) => {
       if (!userId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("internship_journal_entries")
         .insert({ ...entry, user_id: userId })
         .select()
@@ -121,7 +121,7 @@ export function useInternshipJournal() {
     async (entryId: string, updates: Partial<JournalEntry>) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("internship_journal_entries")
         .update({ ...updates, updated_at: new Date().toISOString() })
         .eq("id", entryId)
@@ -142,7 +142,7 @@ export function useInternshipJournal() {
     async (entryId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("internship_journal_entries")
         .delete()
         .eq("id", entryId)

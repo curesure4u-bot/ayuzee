@@ -53,7 +53,7 @@ export default function AdminBroadcast() {
 
     setSending(true);
     try {
-      await (supabase as any).from("platform_audit_log").insert({
+      await (supabase).from("platform_audit_log").insert({
         action_type: "broadcast",
         module: "notifications",
         description: subject,

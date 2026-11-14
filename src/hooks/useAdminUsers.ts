@@ -62,7 +62,7 @@ export const useAdminUsers = (params: UseAdminUsersParams) => {
         const from = (params.page - 1) * params.pageSize;
         const to = from + params.pageSize - 1;
 
-        let query = (supabase as any)
+        let query = (supabase)
           .from("profiles")
           .select("*", { count: "exact" })
           .order("created_at", { ascending: false });
@@ -81,21 +81,21 @@ export const useAdminUsers = (params: UseAdminUsersParams) => {
         const { data: profiles, count, error: pErr } = await query.range(from, to);
         if (pErr) throw pErr;
 
-        const userIds = (profiles ?? []).map((p: any) => p.user_id);
+        const userIds = (profiles ?? []).map((p) => p.user_id);
         let rolesMap = new Map<string, string[]>();
         if (userIds.length) {
-          const { data: roleRows } = await (supabase as any)
+          const { data: roleRows } = await (supabase)
             .from("user_roles")
             .select("user_id, role")
             .in("user_id", userIds);
-          (roleRows ?? []).forEach((r: any) => {
+          (roleRows ?? []).forEach((r) => {
             const arr = rolesMap.get(r.user_id) ?? [];
             arr.push(r.role);
             rolesMap.set(r.user_id, arr);
           });
         }
 
-        let merged: AdminUserRow[] = (profiles ?? []).map((p: any) => ({
+        let merged: AdminUserRow[] = (profiles ?? []).map((p) => ({
           id: p.id,
           user_id: p.user_id,
           full_name: p.full_name,

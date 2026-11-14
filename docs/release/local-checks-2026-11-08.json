@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-08",
+  "branch": "Sai-Branch",
+  "workingTreeUncommitted": true,
+  "unitTests": {
+    "passed": 750,
+    "files": 61,
+    "skipped": 0,
+    "failed": 0
+  },
+  "sourceContracts": {
+    "passed": 26,
+    "failed": 0
+  },
+  "seoSourceChecks": {
+    "passed": 3,
+    "failed": 0
+  },
+  "applicationTypecheck": "passed",
+  "configTypecheck": "passed",
+  "strictLocalVerificationTypecheck": "passed",
+  "productionBuild": {
+    "passed": true,
+    "seconds": 5.93,
+    "remainingWarning": "vendor-pdf chunk 631.37 kB exceeds 500 kB"
+  },
+  "fullLint": {
+    "passed": false,
+    "errors": 1304,
+    "filesWithErrors": 359,
+    "previousErrors": 1953,
+    "removedUnnecessarySdkCasts": 649,
+    "rulesSuppressed": false
+  },
+  "legacyReconciliation": {
+    "unitTestsPassed": 16,
+    "syntheticCliCasesPassed": 2,
+    "databaseOrProviderWrites": 0,
+    "importImplemented": false
+  },
+  "originalLocalCriteria": "44/44",
+  "expandedLocalWorkPackages": {
+    "R1": "2/10",
+    "R2": "2/9",
+    "R3": "8/10"
+  },
+  "hostedCriteriaUnchanged": "2/36",
+  "phaseExitsAccepted": false,
+  "releaseR4Started": false,
+  "sourceSha256": {
+    "src/features/learning/SafeLesson.tsx": "3d15be01d7f5ec269bf9e655771aa50856af9c2647b62b9ce1f7bf57a04de8f8",
+    "src/features/learning/CourseAuthoring.tsx": "45e8f3b8da29af8367277315475a1e1632327d0f90513907a4c9bb316172ad6b",
+    "src/features/learning/CoursePanel.tsx": "f4a69accac40b07721b17f131c56930ee00f6211d0a6cf14c04a7af494a499c7",
+    "src/features/learning/learning.css": "eee33b52d416096f4a606ffd751721489c7432b1c3931a547ea28f41496e41f6",
+    "src/features/learning/courseUI.test.tsx": "fb0f86585190df8813f1f320196fd1f274c3383d6bd828d155c700dbd4f949d9",
+    "src/features/wallet/legacyReconciliation.ts": "bfe673348c10100d33df2b6b3f865fe2187f19fbb6b7f734c2d249aa6f072979",
+    "src/features/wallet/legacyReconciliation.test.ts": "ee18470be8711eff97f7148a19123acf077951cf90a4edade6f9dab84ff10b7d",
+    "scripts/reconcile-legacy-funds.mjs": "f80732c1dc07b0bb658f21fbb3324005abdea7eea4a2f3bdc0a868c149835a84",
+    "scripts/phase-progress.mjs": "5bef5c7435ff82a59bb9a53187179d43d20406a659ffde49224ce81e7daec34b"
+  },
+  "limitations": [
+    "Local and fictional-provider acceptance only",
+    "Full lint and remaining expanded local gates are open",
+    "No commit/push, deployment, hosted change or paid resource used in this continuation"
+  ]
+}

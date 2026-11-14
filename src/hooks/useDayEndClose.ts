@@ -96,7 +96,7 @@ export const useDayEndClose = (date?: string): DayEndCloseData & {
     setData((prev) => ({ ...prev, loading: true, error: null }));
 
     try {
-      const { data: rows, error } = await (supabase as any)
+      const { data: rows, error } = await (supabase)
         .from("hms_shift_closings")
         .select("*")
         .eq("shift_date", targetDate)
@@ -113,7 +113,7 @@ export const useDayEndClose = (date?: string): DayEndCloseData & {
         return;
       }
 
-      const shifts: ShiftSummary[] = rows.map((r: any) => {
+      const shifts: ShiftSummary[] = rows.map((r) => {
         const collections: ShiftCollection[] = [
           { mode: "Cash", count: r.cash_count || 0, amount: Number(r.cash_amount) || 0 },
           { mode: "UPI", count: r.upi_count || 0, amount: Number(r.upi_amount) || 0 },
@@ -169,7 +169,7 @@ export const useDayEndClose = (date?: string): DayEndCloseData & {
     const difference = actualCash - shift.expectedCash;
     const status = Math.abs(difference) <= 5 ? "Closed" : "Discrepancy";
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_shift_closings")
       .update({
         actual_cash: actualCash,
@@ -191,7 +191,7 @@ export const useDayEndClose = (date?: string): DayEndCloseData & {
     if (openShifts.length > 0) return false; // Can't close day with open shifts
 
     // Mark all shifts as verified if no discrepancy
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_shift_closings")
       .update({ status: "Verified", updated_at: new Date().toISOString() })
       .eq("shift_date", targetDate)

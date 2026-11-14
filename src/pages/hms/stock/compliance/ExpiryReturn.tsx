@@ -28,7 +28,7 @@ export default function ExpiryReturn() {
   const loadExpired = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, batch_number, expiry_date, quantity_available, cost_per_unit")
         .not("expiry_date", "is", null)
@@ -39,8 +39,8 @@ export default function ExpiryReturn() {
 
       const now = new Date();
       const expiredItems: ExpiredItem[] = (data || [])
-        .filter((item: any) => new Date(item.expiry_date) <= now)
-        .map((item: any) => ({
+        .filter((item) => new Date(item.expiry_date) <= now)
+        .map((item) => ({
           ...item,
           value: item.quantity_available * item.cost_per_unit,
           daysExpired: Math.floor((now.getTime() - new Date(item.expiry_date).getTime()) / (1000 * 60 * 60 * 24)),
@@ -60,8 +60,8 @@ export default function ExpiryReturn() {
       if (!user) return;
 
       // Log as wastage in consumption log
-      const stores = await (supabase as any).from("hms_ward_stores").select("id").limit(1).single();
-      await (supabase as any).from("hms_ward_consumption_log").insert({
+      const stores = await (supabase).from("hms_ward_stores").select("id").limit(1).single();
+      await (supabase).from("hms_ward_consumption_log").insert({
         ward_store_id: stores.data?.id,
         ward_stock_item_id: item.id,
         quantity_consumed: item.quantity_available,

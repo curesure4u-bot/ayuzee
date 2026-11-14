@@ -31,7 +31,7 @@ const ManageDue = () => {
   const loadDueRecords = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .eq("billed_to_patient", true)
@@ -39,7 +39,7 @@ const ManageDue = () => {
 
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         store_name: row.hms_ward_stores?.ward_name || "—",
         product_name: row.hms_ward_stock_items?.product_name || "—",

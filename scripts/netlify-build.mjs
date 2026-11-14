@@ -40,7 +40,7 @@ export function validatePublicEnvironment(env) {
   }
   for (const [name, value] of Object.entries(env)) {
     if (!name.startsWith('VITE_')) continue;
-    if (/SECRET|PRIVATE|SERVICE_ROLE|BOT_TOKEN|OPENAI_API_KEY|WHATSAPP_API_KEY|TELEGRAM.*TOKEN/.test(name) ||
+    if (/SECRET|PRIVATE|SERVICE_ROLE|BOT_TOKEN|(?:OPENAI|GEMINI|ANTHROPIC|LOVABLE|INTERAKT|SEMRUSH)_API_KEY|WHATSAPP_(?:API_KEY|(?:ACCESS_|VERIFY_)?TOKEN)|TELEGRAM.*TOKEN/.test(name) ||
         String(value).startsWith('sb_secret_')) {
       problems.push('A browser-prefixed variable contains a server-only credential; remove it from build configuration.');
     }
@@ -52,6 +52,40 @@ export function validatePublicEnvironment(env) {
   return [...new Set(problems)];
 }
 
+export function validateNetlifyContext(env) {
+  if (env.NETLIFY !== 'true') return [];
+  const productionRef = env.AYUZEE_PRODUCTION_SUPABASE_REF;
+  if (!/^[a-z0-9]+$/.test(productionRef ?? '')) {
+    return ['AYUZEE_PRODUCTION_SUPABASE_REF is required for a Netlify build.'];
+  }
+  if (env.CONTEXT === 'production') {
+    return matchesProjectOrigin(env.VITE_SUPABASE_URL, productionRef)
+      ? [] : ['Production must use the configured production Supabase project.'];
+  }
+  if (!['deploy-preview', 'branch-deploy', 'preview-server'].includes(env.CONTEXT)) {
+    return ['Netlify release builds require a recognized production or preview context.'];
+  }
+  const problems = [];
+  const stagingRef = env.AYUZEE_STAGING_SUPABASE_REF;
+  if (!/^[a-z0-9]+$/.test(stagingRef ?? '') || stagingRef === productionRef ||
+      !matchesProjectOrigin(env.VITE_SUPABASE_URL, stagingRef)) {
+    problems.push('Netlify previews require AYUZEE_STAGING_SUPABASE_REF and its matching non-production VITE_SUPABASE_URL.');
+  }
+  const runtimeCredentials = [
+    'SUPABASE_SERVICE_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'GEMINI_API_KEY',
+    'TELEGRAM_BOT_TOKEN', 'WHATSAPP_TOKEN', 'WHATSAPP_ACCESS_TOKEN',
+  ];
+  if (runtimeCredentials.some(name => env[name])) {
+    problems.push('Remove server-only provider credentials from the Netlify preview build environment.');
+  }
+  return problems;
+}
+
+function matchesProjectOrigin(url, ref) {
+  const origin = `https://${ref}.supabase.co`;
+  return url === origin || url === `${origin}/`;
+}
+
 export const checks = [
   'schema:check', 'test:hosting', 'test:phase0', 'check:functions', 'test:phase1', 'test',
   'lint:phase0', 'lint:phase1', 'lint:directory', 'lint:access', 'typecheck:preview', 'typecheck:accounts', 'typecheck:directory', 'typecheck:access', 'progress:check',
@@ -59,7 +93,7 @@ export const checks = [
 ];
 
 export function runBuild(env, run) {
-  const problems = validatePublicEnvironment(env);
+  const problems = [...validatePublicEnvironment(env), ...validateNetlifyContext(env)];
   if (problems.length) throw new Error(problems.join('\n'));
   for (const script of [...checks, 'build']) {
     const result = run(script);

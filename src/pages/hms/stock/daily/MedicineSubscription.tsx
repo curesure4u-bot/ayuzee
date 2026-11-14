@@ -29,7 +29,7 @@ export default function MedicineSubscription() {
     setLoading(true);
     try {
       // Use consumption log as subscription records (recurring patient_use entries)
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .eq("consumption_type", "patient_use")
@@ -39,7 +39,7 @@ export default function MedicineSubscription() {
 
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => {
+      setRecords((data || []).map((row) => {
         const patientMatch = (row.notes || "").match(/Patient:\s*([^.]+)/i);
         return {
           ...row,

@@ -90,7 +90,7 @@ export const useHrmsTraining = () => {
 
     try {
       // 1. Trainings
-      const { data: trns, error: tErr } = await (supabase as any)
+      const { data: trns, error: tErr } = await (supabase)
         .from("hrms_trainings")
         .select("*")
         .eq("is_active", true)
@@ -114,7 +114,7 @@ export const useHrmsTraining = () => {
       }
 
       // 2. Employee training records
-      const { data: recs } = await (supabase as any)
+      const { data: recs } = await (supabase)
         .from("hrms_employee_training")
         .select("*, hms_staff(name, employee_code, department), hrms_trainings(name, category)")
         .order("created_at", { ascending: false })

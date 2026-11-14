@@ -34,7 +34,7 @@ const OrderFulfillment = () => {
   const loadOrders = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name)")
         .order("created_at", { ascending: false })
@@ -42,7 +42,7 @@ const OrderFulfillment = () => {
 
       if (error) throw error;
 
-      setOrders((data || []).map((row: any) => ({
+      setOrders((data || []).map((row) => ({
         ...row,
         to_store_name: row.to_store?.ward_name || "—",
       })));
@@ -55,7 +55,7 @@ const OrderFulfillment = () => {
 
   const handleUpdateStatus = async (id: string, newStatus: string) => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .update({ status: newStatus })
         .eq("id", id);

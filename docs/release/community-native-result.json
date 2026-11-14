@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-12T04:19:01.319Z",
+  "target": "Existing loopback Auth/PostgREST/PostgreSQL/private Storage with real local TOTP",
+  "fingerprints": {
+    "fingerprint": "1032db5fea61a6f6e88382843d5cdb145cda7fec57973a05957527d9daf3b3d1",
+    "suspension": "f4a3d97004e57b59df7de12e63a22f1b2de8a91b49f703da6d3f6ca2b24d8ce5"
+  },
+  "passed": 8,
+  "scenarios": [
+    "Real private document, actual TOTP review, managed activation and anonymous opted-in directory",
+    "Native explicit workspace, direct-table and column-ACL fences",
+    "Ten duplicate native likes/votes persist once with authoritative counters",
+    "Explicit audience/MFA moderation, independent decision, six contenders one audit and immediate assignment revocation",
+    "Legacy suspension consistently removes directory, community, learning and payout eligibility",
+    "Managed suspension denies immediately and worker reconciliation removes only its managed role",
+    "Stable native pagination of 57 replies, assigned reports and recipient notifications",
+    "Recipient-owned in-app events and current native Auth session enforcement"
+  ],
+  "syntheticUsersCleaned": 3,
+  "syntheticObjectsCleaned": 1,
+  "policiesDisabled": true,
+  "hostedChanges": false,
+  "providerRequests": 0,
+  "paidResources": false
+}

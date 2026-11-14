@@ -47,7 +47,7 @@ export default function StockAuditTrail() {
   const loadAuditTrail = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stock_items(product_name)")
         .order("created_at", { ascending: false })
@@ -55,7 +55,7 @@ export default function StockAuditTrail() {
 
       if (error) throw error;
 
-      setEntries((data || []).map((row: any) => ({
+      setEntries((data || []).map((row) => ({
         id: row.id,
         timestamp: row.created_at,
         product_name: row.hms_ward_stock_items?.product_name || "—",

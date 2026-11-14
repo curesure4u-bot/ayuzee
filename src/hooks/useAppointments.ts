@@ -19,7 +19,7 @@ export type BookAppointmentParams = {
 
 export function useAppointments() {
   const checkAvailability = async (doctorName: string, date: string, startTime: string, branch = "Main Branch") => {
-    const { data } = await (supabase as any).rpc("check_slot_available", {
+    const { data } = await (supabase).rpc("check_slot_available", {
       p_doctor_name: doctorName,
       p_date: date,
       p_start_time: startTime,
@@ -37,7 +37,7 @@ export function useAppointments() {
     const available = await checkAvailability(params.doctor_name, params.appointment_date, params.start_time, branch);
     if (!available) throw new Error("This slot is already booked. Please choose another time.");
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_appointment_bookings")
       .insert({
         patient_id: params.patient_id || null,
@@ -65,7 +65,7 @@ export function useAppointments() {
   };
 
   const getAppointments = async (date: string, branch = "Main Branch", doctorName?: string) => {
-    let query = (supabase as any)
+    let query = (supabase)
       .from("hms_appointment_bookings")
       .select("*")
       .eq("appointment_date", date)
@@ -81,7 +81,7 @@ export function useAppointments() {
   };
 
   const cancelAppointment = async (appointmentId: string, reason: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_appointment_bookings")
       .update({ status: "cancelled", cancel_reason: reason, updated_at: new Date().toISOString() })
       .eq("id", appointmentId);
@@ -89,7 +89,7 @@ export function useAppointments() {
   };
 
   const checkInAppointment = async (appointmentId: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_appointment_bookings")
       .update({ status: "checked_in", updated_at: new Date().toISOString() })
       .eq("id", appointmentId);

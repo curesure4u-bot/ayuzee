@@ -126,7 +126,7 @@ export const useMisCollection = (filters: MisCollectionFilters): MisCollectionDa
 
     try {
       // Build query for daily collection rows
-      let query = (supabase as any)
+      let query = (supabase)
         .from("mis_daily_collection")
         .select("collected_by_name, department, payment_mode, amount, bill_count, created_at")
         .gte("collection_date", filters.dateFrom)
@@ -251,7 +251,7 @@ export const useMisCollection = (filters: MisCollectionFilters): MisCollectionDa
 
   // Real-time subscription for live collection updates
   useEffect(() => {
-    const channel = (supabase as any)
+    const channel = (supabase)
       .channel("mis-collection-realtime")
       .on(
         "postgres_changes",

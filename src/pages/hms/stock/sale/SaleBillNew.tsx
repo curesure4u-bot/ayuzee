@@ -63,7 +63,7 @@ const SaleBillNew = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -72,7 +72,7 @@ const SaleBillNew = () => {
   };
 
   const loadStockItems = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stock_items")
       .select("id, product_name, batch_number, cost_per_unit, ward_store_id")
       .gt("quantity_available", 0)
@@ -140,7 +140,7 @@ const SaleBillNew = () => {
         };
       });
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_consumption_log")
         .insert(insertRows);
 
@@ -152,10 +152,10 @@ const SaleBillNew = () => {
           s.product_name.toLowerCase() === item.productName.toLowerCase()
         );
         if (matchedStock) {
-          await (supabase as any)
+          await (supabase)
             .from("hms_ward_stock_items")
             .update({
-              quantity_available: (supabase as any).rpc ? undefined : undefined, // fallback below
+              quantity_available: (supabase).rpc ? undefined : undefined, // fallback below
               last_consumed_at: new Date().toISOString(),
             })
             .eq("id", matchedStock.id);

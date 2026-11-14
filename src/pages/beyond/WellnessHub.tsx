@@ -84,7 +84,7 @@ function BreathingTimer() {
     if (totalElapsed >= 60) {
       const { data: session } = await supabase.auth.getSession();
       if (session.session) {
-        await (supabase as any).from("beyond_breathing_sessions").insert({
+        await (supabase).from("beyond_breathing_sessions").insert({
           user_id: session.session.user.id,
           type: pattern.id,
           duration_seconds: totalElapsed,
@@ -193,7 +193,7 @@ function MoodTracker() {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
     const today = new Date().toISOString().split("T")[0];
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_mood_logs")
       .select("id")
       .eq("user_id", session.session.user.id)
@@ -211,7 +211,7 @@ function MoodTracker() {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setSaving(false); return; }
 
-    await (supabase as any).from("beyond_mood_logs").upsert({
+    await (supabase).from("beyond_mood_logs").upsert({
       user_id: session.session.user.id,
       mood, energy, stress,
       tags: selectedTags,
@@ -326,7 +326,7 @@ function GratitudeJournal() {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
     const today = new Date().toISOString().split("T")[0];
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_gratitude_entries")
       .select("id, entry_1, entry_2, entry_3, patient_win")
       .eq("user_id", session.session.user.id)
@@ -347,7 +347,7 @@ function GratitudeJournal() {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setSaving(false); return; }
 
-    await (supabase as any).from("beyond_gratitude_entries").upsert({
+    await (supabase).from("beyond_gratitude_entries").upsert({
       user_id: session.session.user.id,
       entry_1: entry1,
       entry_2: entry2 || null,
@@ -414,7 +414,7 @@ function BurnoutQuiz() {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setSaving(false); return; }
 
-    await (supabase as any).from("beyond_burnout_assessments").insert({
+    await (supabase).from("beyond_burnout_assessments").insert({
       user_id: session.session.user.id,
       exhaustion_score: exhaustion,
       cynicism_score: cynicism,

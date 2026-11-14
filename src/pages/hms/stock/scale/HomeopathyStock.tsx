@@ -27,7 +27,7 @@ export default function HomeopathyStock() {
     setLoading(true);
     try {
       // Fetch items that might be homeopathy (by category or name)
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, batch_number, quantity_available, cost_per_unit, expiry_date")
         .gt("quantity_available", 0)
@@ -36,7 +36,7 @@ export default function HomeopathyStock() {
       if (error) throw error;
 
       // Filter for homeopathy items (category contains 'homeo' or 'capsule' as proxy)
-      const homeoItems = (data || []).filter((item: any) => {
+      const homeoItems = (data || []).filter((item) => {
         const cat = (item.product_category || "").toLowerCase();
         const name = item.product_name.toLowerCase();
         return cat.includes("homeo") || cat.includes("capsule") || name.includes("homeo") || name.includes("dilution") || name.includes("globule");

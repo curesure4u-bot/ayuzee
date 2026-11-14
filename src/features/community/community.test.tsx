@@ -65,6 +65,46 @@ describe('community workflows', () => {
   expect(await within(article).findByText('A helpful general reply.')).toBeInTheDocument();expect(state.notes[0].userId).toBe(reviewViewers.doctor.id);
   await userEvent.click(within(article).getByRole('button',{name:'Delete your comment'}));await waitFor(()=>expect(within(article).queryByText('A helpful general reply.')).not.toBeInTheDocument());
  });
+ it('retries a reply with the same request key after an uncertain response', async () => {
+  const source = createReviewSource(reviewViewers.patient);
+  const requests: unknown[] = [];
+  mount({ request: (action, payload, signal) => {
+    if (action !== 'comment') return source.request(action, payload, signal);
+    requests.push(payload?.request_key);
+    if (requests.length === 1) return Promise.reject(new Error('Connection lost'));
+    return source.request(action, payload, signal);
+  } });
+  const heading = await loaded();
+  const article = within(heading.closest('article')!);
+  await userEvent.click(article.getByRole('button', { name: '0 comments' }));
+  await article.findByText(/No replies yet/);
+  await userEvent.type(article.getByLabelText('Write a reply'), 'A reply to retry.');
+  const submit = article.getByRole('button', { name: 'Post reply' });
+  await userEvent.click(submit);
+  await waitFor(() => expect(submit).toBeEnabled());
+  expect(article.getByLabelText('Write a reply')).toHaveValue('A reply to retry.');
+  await userEvent.click(submit);
+  expect(await article.findByText('A reply to retry.')).toBeInTheDocument();
+  expect(requests[0]).toEqual(expect.any(String));
+  expect(requests).toEqual([requests[0], requests[0]]);
+ });
+ it('loads the next report page and returns keyboard focus to moderation', async () => {
+  const state = seedCommunity();
+  state.reports = Array.from({ length: 57 }, (_, index) => ({
+    id: '50000000-0000-4000-8000-' + String(index + 1).padStart(12, '0'),
+    postId: state.posts[0].id, title: `Synthetic report ${index + 1}`,
+    reason: 'Synthetic review reason for this page.', createdAt: '2026-11-12T00:00:00Z',
+  }));
+  mount(createReviewSource(reviewViewers.content_admin, { state }), '/feed?panel=moderation');
+  await screen.findByRole('heading', { name: 'Synthetic report 1' });
+  await userEvent.click(screen.getByRole('button', { name: 'Next reports' }));
+  expect(await screen.findByRole('heading', { name: 'Synthetic report 57' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Synthetic report 1' })).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Community moderation' })).toHaveFocus();
+  expect(screen.getByRole('button', { name: 'Next reports' })).toBeDisabled();
+  await userEvent.click(screen.getByRole('button', { name: 'Previous reports' }));
+  expect(await screen.findByRole('heading', { name: 'Synthetic report 1' })).toBeInTheDocument();
+ });
  it('failed like does not alter the visible count', async()=>{
   const base=createReviewSource(reviewViewers.patient);mount({request:(action,...args)=>action==='like'?Promise.reject(new Error('Denied')):base.request(action,...args)});await loaded();
   const button=screen.getByRole('button',{name:'Like Small routines can make a meaningful difference'});await userEvent.click(button);

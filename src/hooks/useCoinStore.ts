@@ -5,7 +5,7 @@
  * Persists to Supabase tables: coin_store_items, coin_redemptions, student_quiz_progress, student_coin_transactions
  */
 import { useState, useEffect, useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { legacyFinanceClient as supabase } from "@/features/wallet/legacyFinance";
 
 // ---------- Types ----------
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { legacyFinanceClient as supabase } from "@/features/wallet/legacyFinance";
 import { toast } from "sonner";
 import {
   getBadgesForRole, getCoinRulesForRole, getRank, getNextRank,

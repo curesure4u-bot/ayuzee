@@ -1,16 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 async function loadTs(path) {
-  const output = ts.transpileModule(read(path), {
+  let source = read(path);
+  const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
+  // data: modules have no relative base. Inline the actual JSON dependency,
+  // preserving the production registry as the single authority for this test.
+  for (const statement of file.statements.filter(ts.isImportDeclaration)) {
+    if (!ts.isStringLiteral(statement.moduleSpecifier) || !statement.moduleSpecifier.text.endsWith('.json')) continue;
+    assert.ok(statement.importClause?.name && statement.moduleSpecifier.text.startsWith('.'));
+    const value = JSON.parse(readFileSync(new URL(statement.moduleSpecifier.text, new URL(path, root)), 'utf8'));
+    source = source.replace(statement.getText(file), `const ${statement.importClause.name.text} = ${JSON.stringify(value)};`);
+  }
+  const output = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   return import('data:text/javascript;base64,' + Buffer.from(output).toString('base64'));
@@ -27,7 +36,9 @@ test('application-project invocation exposes errors that an empty root project h
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.scripts['typecheck:app'], 'tsc -p tsconfig.app.json --noEmit');
   assert.equal(pkg.scripts['typecheck:config'], 'tsc -p tsconfig.node.json --noEmit');
-  const folder = mkdtempSync(join(tmpdir(), 'ayuzee-typecheck-'));
+  const cache = fileURLToPath(new URL('node_modules/.cache/typecheck-tests/', root));
+  mkdirSync(cache, { recursive: true });
+  const folder = mkdtempSync(join(cache, 'ayuzee-typecheck-'));
   try {
     writeFileSync(join(folder, 'tsconfig.json'), '{"files":[],"references":[{"path":"./tsconfig.app.json"}]}');
     writeFileSync(join(folder, 'tsconfig.app.json'), '{"compilerOptions":{"skipLibCheck":true,"types":[]},"files":["application.ts"]}');

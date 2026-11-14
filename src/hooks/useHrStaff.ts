@@ -63,7 +63,7 @@ export const useHrStaff = (search?: string): HrStaffData & {
     setData((prev) => ({ ...prev, loading: true, error: null }));
 
     try {
-      const { data: rows, error } = await (supabase as any)
+      const { data: rows, error } = await (supabase)
         .from("hms_staff")
         .select("*")
         .eq("is_active", true)
@@ -80,7 +80,7 @@ export const useHrStaff = (search?: string): HrStaffData & {
         return;
       }
 
-      let staff: StaffMember[] = rows.map((r: any) => ({
+      let staff: StaffMember[] = rows.map((r) => ({
         id: r.id,
         name: r.name,
         role: r.role,
@@ -122,7 +122,7 @@ export const useHrStaff = (search?: string): HrStaffData & {
   useEffect(() => { fetchStaff(); }, [fetchStaff]);
 
   const addStaff = async (staff: Omit<StaffMember, "id" | "productivity">): Promise<boolean> => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_staff")
       .insert({
         name: staff.name,
@@ -140,7 +140,7 @@ export const useHrStaff = (search?: string): HrStaffData & {
   };
 
   const updateAttendance = async (id: string, attendance: string): Promise<boolean> => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_staff")
       .update({ today_attendance: attendance, updated_at: new Date().toISOString() })
       .eq("id", id);

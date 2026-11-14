@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-08",
+  "environment": "Fictional in-memory adapter; native provider/Auth/MFA checks are separate",
+  "viewport": {
+    "height": 844,
+    "width": 390
+  },
+  "audits": [
+    {
+      "view": "request-recorded",
+      "report": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 22,
+        "overflow": false
+      }
+    },
+    {
+      "view": "finance-scope-and-decision",
+      "report": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 19,
+        "overflow": false
+      }
+    }
+  ],
+  "checks": {
+    "exactAmountRequest": "27.50 INR -> pending approval",
+    "multipleScopesRequireExplicitSelection": true,
+    "reasonRequiredBeforeDecision": true,
+    "approvalShowsApprovedNotPaid": true,
+    "accountSecurityLinkPresent": true
+  },
+  "externalProviderRequests": 0
+}

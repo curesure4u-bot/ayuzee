@@ -25,7 +25,7 @@ export default function PurchaseRateCompare() {
     setLoading(true);
     try {
       // Fetch transfers that are POs (supplier-related)
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("product_name, quantity, transfer_reason, created_at, status")
         .ilike("transfer_reason", "%supplier%")
@@ -35,16 +35,16 @@ export default function PurchaseRateCompare() {
       if (error) throw error;
 
       // Also fetch cost_per_unit from stock items
-      const { data: stockItems } = await (supabase as any)
+      const { data: stockItems } = await (supabase)
         .from("hms_ward_stock_items")
         .select("product_name, cost_per_unit");
 
       const costMap: Record<string, number> = {};
-      (stockItems || []).forEach((s: any) => { costMap[s.product_name] = s.cost_per_unit; });
+      (stockItems || []).forEach((s) => { costMap[s.product_name] = s.cost_per_unit; });
 
       // Group by product
       const productMap: Record<string, { suppliers: { supplier: string; date: string; qty: number }[] }> = {};
-      (data || []).forEach((t: any) => {
+      (data || []).forEach((t) => {
         const name = t.product_name;
         const match = (t.transfer_reason || "").match(/supplier:\s*(\w+)/i);
         const supplier = match ? match[1].toUpperCase() : "UNKNOWN";

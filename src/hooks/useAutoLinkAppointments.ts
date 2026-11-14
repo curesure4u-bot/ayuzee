@@ -23,7 +23,7 @@ export function useAutoLinkAppointments() {
         if (!userId) return;
 
         // Subscribe to new appointments for this doctor
-        subscription = (supabase as any)
+        subscription = (supabase)
           .channel("auto-link-appointments")
           .on(
             "postgres_changes",
@@ -43,7 +43,7 @@ export function useAutoLinkAppointments() {
 
               // Create a task in task_tracker_tasks
               try {
-                await (supabase as any)
+                await (supabase)
                   .from("task_tracker_tasks")
                   .insert({
                     user_id: userId,
@@ -67,7 +67,7 @@ export function useAutoLinkAppointments() {
 
               // Also create a notification
               try {
-                await (supabase as any)
+                await (supabase)
                   .from("unified_notifications")
                   .insert({
                     user_id: userId,
@@ -91,7 +91,7 @@ export function useAutoLinkAppointments() {
 
     return () => {
       if (subscription) {
-        (supabase as any).removeChannel(subscription);
+        (supabase).removeChannel(subscription);
       }
     };
   }, []);

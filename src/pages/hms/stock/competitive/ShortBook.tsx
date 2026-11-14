@@ -31,7 +31,7 @@ export default function ShortBook() {
     setLoading(true);
     try {
       // Short book = items that were requested but stock was low/zero (pending transfers)
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name)")
         .order("created_at", { ascending: false })
@@ -39,7 +39,7 @@ export default function ShortBook() {
 
       if (error) throw error;
 
-      setEntries((data || []).map((row: any) => ({
+      setEntries((data || []).map((row) => ({
         ...row,
         to_store_name: row.to_store?.ward_name || "—",
       })));
@@ -56,10 +56,10 @@ export default function ShortBook() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error("Login required"); return; }
 
-      const stores = await (supabase as any).from("hms_ward_stores").select("id").limit(1).single();
+      const stores = await (supabase).from("hms_ward_stores").select("id").limit(1).single();
       const storeId = stores.data?.id;
 
-      await (supabase as any).from("hms_ward_stock_transfers").insert({
+      await (supabase).from("hms_ward_stock_transfers").insert({
         from_store_id: storeId,
         to_store_id: storeId,
         product_name: newItem.trim(),

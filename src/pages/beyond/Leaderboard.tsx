@@ -56,7 +56,7 @@ const Leaderboard = () => {
     const weekStart = new Date(now.setDate(diff)).toISOString().split("T")[0];
 
     // Fetch leaderboard
-    const { data: leaderData } = await (supabase as any)
+    const { data: leaderData } = await (supabase)
       .from("beyond_leaderboard_weekly")
       .select("user_id, xp_this_week, rank, specialty, institution")
       .eq("week_start", weekStart)
@@ -75,7 +75,7 @@ const Leaderboard = () => {
       setMyWeeklyXP(myEntry?.xp_this_week || 0);
       setMyRank(myEntry?.rank || null);
 
-      const { data: xpData } = await (supabase as any)
+      const { data: xpData } = await (supabase)
         .from("beyond_user_xp")
         .select("total_xp, current_level, level_title")
         .eq("user_id", userId)

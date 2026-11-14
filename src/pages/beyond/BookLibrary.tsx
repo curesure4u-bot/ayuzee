@@ -95,9 +95,9 @@ const BookLibrary = () => {
   const loadData = async () => {
     const { data: session } = await supabase.auth.getSession();
     const [booksRes, logsRes] = await Promise.all([
-      (supabase as any).from("beyond_books").select("*").eq("is_published", true).order("category").order("title"),
+      (supabase).from("beyond_books").select("*").eq("is_published", true).order("category").order("title"),
       session.session
-        ? (supabase as any).from("beyond_reading_logs").select("book_id, status, apply_it_done, rating").eq("user_id", session.session.user.id)
+        ? (supabase).from("beyond_reading_logs").select("book_id, status, apply_it_done, rating").eq("user_id", session.session.user.id)
         : Promise.resolve({ data: [] }),
     ]);
     setBooks(booksRes.data || []);
@@ -123,7 +123,7 @@ const BookLibrary = () => {
     if (status === "reading" && !existing?.status) record.started_at = new Date().toISOString();
     if (status === "finished") record.finished_at = new Date().toISOString();
 
-    await (supabase as any)
+    await (supabase)
       .from("beyond_reading_logs")
       .upsert(record, { onConflict: "user_id,book_id" });
 
@@ -157,7 +157,7 @@ const BookLibrary = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
 
-    await (supabase as any)
+    await (supabase)
       .from("beyond_reading_logs")
       .update({ apply_it_done: true, apply_it_reflection: applyItText || null, updated_at: new Date().toISOString() })
       .eq("user_id", session.session.user.id)

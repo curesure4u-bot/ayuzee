@@ -14,7 +14,7 @@ export function useFollowUpEngine() {
     const today = new Date().toISOString().slice(0, 10);
 
     // Find prescriptions with follow_up_date <= today that haven't been followed up
-    const { data: duePrescriptions, error } = await (supabase as any)
+    const { data: duePrescriptions, error } = await (supabase)
       .from("hms_prescriptions")
       .select("id, patient_id, patient_display_id, patient_name, doctor_name, follow_up_date, diagnosis")
       .eq("branch", branch)
@@ -29,7 +29,7 @@ export function useFollowUpEngine() {
 
     for (const rx of (duePrescriptions || [])) {
       // Check if patient has visited on or after follow_up_date
-      const { count: visitCount } = await (supabase as any)
+      const { count: visitCount } = await (supabase)
         .from("hms_op_visits")
         .select("id", { count: "exact" })
         .eq("patient_id", rx.patient_id)
@@ -41,7 +41,7 @@ export function useFollowUpEngine() {
       }
 
       // Check if CRM task already exists for this prescription
-      const { count: taskCount } = await (supabase as any)
+      const { count: taskCount } = await (supabase)
         .from("hms_crm_tasks")
         .select("id", { count: "exact" })
         .eq("reference_id", rx.id)
@@ -54,7 +54,7 @@ export function useFollowUpEngine() {
       }
 
       // Create CRM task
-      await (supabase as any)
+      await (supabase)
         .from("hms_crm_tasks")
         .insert({
           patient_id: rx.patient_id,
@@ -83,7 +83,7 @@ export function useFollowUpEngine() {
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - daysInactive);
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_op_patients")
       .select("id, patient_id, first_name, last_name, mobile, last_visit_date")
       .eq("branch", branch)
@@ -106,7 +106,7 @@ export function useFollowUpEngine() {
 
     for (const patientId of patientIds) {
       // Get patient info
-      const { data: patient } = await (supabase as any)
+      const { data: patient } = await (supabase)
         .from("hms_op_patients")
         .select("first_name, last_name, mobile, patient_id, last_visit_date")
         .eq("id", patientId)
@@ -115,7 +115,7 @@ export function useFollowUpEngine() {
       if (!patient) continue;
 
       // Check if task already exists
-      const { count } = await (supabase as any)
+      const { count } = await (supabase)
         .from("hms_crm_tasks")
         .select("id", { count: "exact" })
         .eq("patient_id", patientId)
@@ -124,7 +124,7 @@ export function useFollowUpEngine() {
 
       if ((count || 0) > 0) continue;
 
-      await (supabase as any)
+      await (supabase)
         .from("hms_crm_tasks")
         .insert({
           patient_id: patientId,

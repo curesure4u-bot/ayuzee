@@ -33,7 +33,7 @@ export const usePatientAppointments = (patientId?: string) => {
     setLoading(true);
     setError(null);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_appointments")
         .select("*")
         .order("date", { ascending: false })
@@ -86,7 +86,7 @@ export const usePatientAppointments = (patientId?: string) => {
       status: "scheduled",
     };
 
-    const { error: insertErr } = await (supabase as any)
+    const { error: insertErr } = await (supabase)
       .from("hms_appointments")
       .insert(payload);
 

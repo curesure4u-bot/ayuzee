@@ -96,7 +96,7 @@ export function useQuestionBank() {
 
     if (uid) {
       // Check user's admin role
-      const { data: roleData } = await (supabase as any)
+      const { data: roleData } = await (supabase)
         .from("student_admin_roles")
         .select("role")
         .eq("user_id", uid)
@@ -108,7 +108,7 @@ export function useQuestionBank() {
       setUserRole(role);
 
       // Fetch questions based on role
-      let query = (supabase as any).from("question_bank").select("*");
+      let query = (supabase).from("question_bank").select("*");
 
       if (role === "mega_admin" || role === "quiz_master") {
         // See all questions
@@ -124,12 +124,12 @@ export function useQuestionBank() {
       // Enrich with creator names
       const creatorIds = [...new Set(qList.map((q) => q.created_by))];
       if (creatorIds.length > 0) {
-        const { data: profiles } = await (supabase as any)
+        const { data: profiles } = await (supabase)
           .from("student_profiles")
           .select("user_id, full_name")
           .in("user_id", creatorIds);
         const nameMap: Record<string, string> = {};
-        (profiles || []).forEach((p: any) => { nameMap[p.user_id] = p.full_name; });
+        (profiles || []).forEach((p) => { nameMap[p.user_id] = p.full_name; });
         qList.forEach((q) => { q.creator_name = nameMap[q.created_by] || "Unknown"; });
       }
 
@@ -145,7 +145,7 @@ export function useQuestionBank() {
   const createQuestion = useCallback(async (formData: QuestionFormData) => {
     if (!userId) return { success: false, error: "Not logged in" };
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("question_bank")
       .insert({
         ...formData,
@@ -176,7 +176,7 @@ export function useQuestionBank() {
       status: autoApprove ? "approved" : "pending",
     }));
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("question_bank")
       .insert(rows)
       .select();
@@ -189,7 +189,7 @@ export function useQuestionBank() {
   const updateQuestion = useCallback(async (questionId: string, updates: Partial<QuestionFormData>) => {
     if (!userId) return false;
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("question_bank")
       .update({ ...updates, updated_at: new Date().toISOString() })
       .eq("id", questionId);
@@ -201,7 +201,7 @@ export function useQuestionBank() {
   const approveQuestion = useCallback(async (questionId: string, note?: string) => {
     if (!userId) return false;
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("question_bank")
       .update({ status: "approved", reviewed_by: userId, review_note: note || null, updated_at: new Date().toISOString() })
       .eq("id", questionId);
@@ -213,7 +213,7 @@ export function useQuestionBank() {
   const rejectQuestion = useCallback(async (questionId: string, note: string) => {
     if (!userId) return false;
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("question_bank")
       .update({ status: "rejected", reviewed_by: userId, review_note: note, updated_at: new Date().toISOString() })
       .eq("id", questionId);
@@ -225,7 +225,7 @@ export function useQuestionBank() {
   const deleteQuestion = useCallback(async (questionId: string) => {
     if (!userId) return false;
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("question_bank")
       .delete()
       .eq("id", questionId);

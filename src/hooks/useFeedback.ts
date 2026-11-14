@@ -37,7 +37,7 @@ export const useFeedback = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_patient_feedback")
         .select("*")
         .order("date", { ascending: false })
@@ -71,7 +71,7 @@ export const useFeedback = () => {
   useEffect(() => { fetchFeedback(); }, [fetchFeedback]);
 
   const updateStatus = async (id: string, status: FeedbackStatus): Promise<boolean> => {
-    const { error: updateErr } = await (supabase as any)
+    const { error: updateErr } = await (supabase)
       .from("hms_patient_feedback")
       .update({ status })
       .eq("id", id);

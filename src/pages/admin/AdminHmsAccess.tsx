@@ -59,16 +59,16 @@ const AdminHmsAccess = () => {
 
   const load = async () => {
     const [d, r] = await Promise.all([
-      (supabase as any).from("doctors").select("id,user_id,full_name,phone,hms_access,hms_branch,hms_center_type,hms_access_granted_at"),
-      (supabase as any).from("hms_access_requests").select("*").order("created_at", { ascending: false }),
+      (supabase).from("doctors").select("id,user_id,full_name,phone,hms_access,hms_branch,hms_center_type,hms_access_granted_at"),
+      (supabase).from("hms_access_requests").select("*").order("created_at", { ascending: false }),
     ]);
     setDoctors((d.data ?? []) as Doctor[]);
     const reqs = (r.data ?? []) as Req[];
     // hydrate doctor names
     const ids = Array.from(new Set(reqs.map((q) => q.doctor_user_id)));
     if (ids.length) {
-      const { data: ds } = await (supabase as any).from("doctors").select("user_id,full_name,phone").in("user_id", ids);
-      const map = new Map((ds ?? []).map((x: any) => [x.user_id, x]));
+      const { data: ds } = await (supabase).from("doctors").select("user_id,full_name,phone").in("user_id", ids);
+      const map = new Map((ds ?? []).map((x) => [x.user_id, x]));
       reqs.forEach((q) => {
         const m: any = map.get(q.doctor_user_id);
         q.doctor_name = m?.full_name ?? "—";
@@ -87,7 +87,7 @@ const AdminHmsAccess = () => {
 
   const saveEdit = async () => {
     if (!editFor) return;
-    const { error } = await (supabase as any).from("doctors").update({
+    const { error } = await (supabase).from("doctors").update({
       hms_branch: editBranch || null,
       hms_center_type: editType || null,
     }).eq("id", editFor.id);
@@ -99,7 +99,7 @@ const AdminHmsAccess = () => {
 
   const revoke = async () => {
     if (!revokeFor) return;
-    const { error } = await (supabase as any).from("doctors").update({ hms_access: false }).eq("id", revokeFor.id);
+    const { error } = await (supabase).from("doctors").update({ hms_access: false }).eq("id", revokeFor.id);
     if (error) return toast.error(error.message);
     toast.success("Access revoked");
     setRevokeFor(null);
@@ -107,7 +107,7 @@ const AdminHmsAccess = () => {
   };
 
   const reactivate = async (d: Doctor) => {
-    const { error } = await (supabase as any).from("doctors").update({ hms_access: true }).eq("id", d.id);
+    const { error } = await (supabase).from("doctors").update({ hms_access: true }).eq("id", d.id);
     if (error) return toast.error(error.message);
     toast.success("Access reactivated");
     load();
@@ -116,7 +116,7 @@ const AdminHmsAccess = () => {
   const approve = async (r: Req) => {
     const { data: sess } = await supabase.auth.getSession();
     const adminId = sess.session?.user?.id;
-    const u1 = await (supabase as any).from("doctors").update({
+    const u1 = await (supabase).from("doctors").update({
       hms_access: true,
       hms_branch: r.center_name,
       hms_center_type: r.center_type,
@@ -124,7 +124,7 @@ const AdminHmsAccess = () => {
       hms_access_granted_by: adminId,
     }).eq("user_id", r.doctor_user_id);
     if (u1.error) return toast.error(u1.error.message);
-    await (supabase as any).from("hms_access_requests").update({
+    await (supabase).from("hms_access_requests").update({
       status: "approved",
       reviewed_at: new Date().toISOString(),
       reviewed_by: adminId,
@@ -144,7 +144,7 @@ const AdminHmsAccess = () => {
   const reject = async () => {
     if (!rejectFor) return;
     const { data: sess } = await supabase.auth.getSession();
-    const { error } = await (supabase as any).from("hms_access_requests").update({
+    const { error } = await (supabase).from("hms_access_requests").update({
       status: "rejected",
       rejection_reason: reason,
       reviewed_at: new Date().toISOString(),

@@ -37,7 +37,7 @@ const ProductList = () => {
 
   const loadProducts = async () => {
     setLoading(true);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_ward_stock_items")
       .select("*, hms_ward_stores(ward_name)")
       .order("product_name", { ascending: true });

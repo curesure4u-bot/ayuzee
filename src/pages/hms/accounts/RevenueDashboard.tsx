@@ -23,14 +23,14 @@ const RevenueDashboard = () => {
     setLoading(true);
     try {
       const [{ data: sales }, { data: advances }, { data: wastage }] = await Promise.all([
-        (supabase as any).from("hms_ward_consumption_log").select("bill_amount, ward_store_id, hms_ward_stores(ward_name)").eq("billed_to_patient", true),
-        (supabase as any).from("hms_patient_advances").select("amount, payment_mode"),
-        (supabase as any).from("hms_ward_consumption_log").select("bill_amount").in("consumption_type", ["wastage", "expired"]),
+        (supabase).from("hms_ward_consumption_log").select("bill_amount, ward_store_id, hms_ward_stores(ward_name)").eq("billed_to_patient", true),
+        (supabase).from("hms_patient_advances").select("amount, payment_mode"),
+        (supabase).from("hms_ward_consumption_log").select("bill_amount").in("consumption_type", ["wastage", "expired"]),
       ]);
 
-      const pharmacyTotal = (sales || []).reduce((s: number, r: any) => s + (r.bill_amount || 0), 0);
-      const advanceTotal = (advances || []).reduce((s: number, a: any) => s + (a.amount || 0), 0);
-      const wastageTotal = (wastage || []).reduce((s: number, w: any) => s + (w.bill_amount || 0), 0);
+      const pharmacyTotal = (sales || []).reduce((s: number, r) => s + (r.bill_amount || 0), 0);
+      const advanceTotal = (advances || []).reduce((s: number, a) => s + (a.amount || 0), 0);
+      const wastageTotal = (wastage || []).reduce((s: number, w) => s + (w.bill_amount || 0), 0);
 
       setRevenue({
         total: pharmacyTotal + advanceTotal,
@@ -42,7 +42,7 @@ const RevenueDashboard = () => {
 
       // Group by store
       const storeMap: Record<string, number> = {};
-      (sales || []).forEach((s: any) => {
+      (sales || []).forEach((s) => {
         const name = s.hms_ward_stores?.ward_name || "Unknown";
         storeMap[name] = (storeMap[name] || 0) + (s.bill_amount || 0);
       });

@@ -3,7 +3,7 @@
  * Persists to Supabase `student_quiz_progress` table
  */
 import { useEffect, useState, useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { legacyFinanceClient as supabase } from "@/features/wallet/legacyFinance";
 
 export type StudentProgress = {
   user_id: string;

@@ -57,6 +57,10 @@ export const AppRoutes = () => (
             <Route path="/login" element={withSuspense(<P.LoginPicker />)} />
             <Route path="/auth" element={withSuspense(<P.Auth />)} />
             <Route path="/auth/callback" element={withSuspense(<P.EmailCallback />)} />
+            <Route path="/learning/quizzes" element={withSuspense(<P.QuizPage />)} />
+            <Route path="/account/security" element={withSuspense(<P.SecurityPage />)} />
+            <Route path="/account/profile" element={withSuspense(<P.ProfilePage />)} />
+            <Route path="/wallet" element={withSuspense(<P.WalletPage />)} />
             <Route path="/account" element={withSuspense(<P.AccountHome />)} />
             <Route path="/workspace/*" element={withSuspense(<Workspace />)} />
             <Route path="/reset-password" element={withSuspense(<P.ResetPassword />)} />
@@ -66,13 +70,13 @@ export const AppRoutes = () => (
             <Route path="/student" element={withSuspense(<P.StudentLayout />)}>
               <Route index element={withSuspense(<P.StudentDashboard />)} />
               <Route path="dashboard" element={withSuspense(<P.StudentDashboard />)} />
-              <Route path="courses" element={withSuspense(<P.StudentCourses />)} />
+              <Route path="courses" element={withSuspense(<P.LearningCourses workspace="student" embedded />)} />
               <Route path="webinars" element={withSuspense(<P.StudentWebinars />)} />
               <Route path="jobs" element={withSuspense(<P.StudentJobs />)} />
               <Route path="research" element={withSuspense(<P.StudentResearch />)} />
               <Route path="certificates" element={withSuspense(<P.StudentCertificates />)} />
               <Route path="profile" element={withSuspense(<P.StudentProfilePage />)} />
-              <Route path="daily-quiz" element={withSuspense(<P.StudentDailyQuiz />)} />
+              <Route path="daily-quiz" element={withSuspense(<P.QuizPage workspace="student" />)} />
               <Route path="my-progress" element={withSuspense(<P.StudentGamification />)} />
               <Route path="subject-quiz" element={withSuspense(<P.StudentSubjectQuiz />)} />
               <Route path="colleges" element={withSuspense(<P.StudentCollegeDirectory />)} />
@@ -112,7 +116,7 @@ export const AppRoutes = () => (
               <Route path="orders" element={withSuspense(<P.MyOrders />)} />
               <Route path="medicine-diary" element={withSuspense(<P.MedicineAdherence />)} />
               <Route path="addresses" element={withSuspense(<P.PatientAddresses />)} />
-              <Route path="wallet" element={withSuspense(<P.PatientWallet />)} />
+              <Route path="wallet" element={withSuspense(<P.WalletPage workspace="patient" />)} />
               <Route path="bank" element={withSuspense(<P.PatientBank />)} />
               <Route path="help" element={withSuspense(<P.PatientHelp />)} />
               <Route path="guidance" element={withSuspense(<P.PatientGuidance />)} />
@@ -398,8 +402,8 @@ export const AppRoutes = () => (
             <Route path="/feed" element={withSuspense(<P.Feed />)} />
             <Route path="/feed/:id" element={withSuspense(<P.FeedPost />)} />
             <Route path="/learning" element={withSuspense(<P.LearningLayout />)}>
-              <Route index element={withSuspense(<P.Courses />)} />
-              <Route path="courses" element={withSuspense(<P.Courses />)} />
+              <Route index element={withSuspense(<P.LearningCourses embedded />)} />
+              <Route path="courses" element={withSuspense(<P.LearningCourses embedded />)} />
               <Route path="webinars" element={withSuspense(<P.Webinars />)} />
               <Route path="quiz" element={withSuspense(<P.Quizzes />)} />
               <Route path="blogs" element={withSuspense(<P.Blogs />)} />
@@ -407,11 +411,11 @@ export const AppRoutes = () => (
             </Route>
             <Route path="/library" element={withSuspense(<P.Library />)} />
             <Route path="/ebooks" element={withSuspense(<P.EBookLibrary />)} />
-            <Route path="/learning/courses/:slug" element={withSuspense(<P.CourseDetail />)} />
-            <Route path="/learning/courses/:slug/quiz" element={withSuspense(<P.CourseQuiz />)} />
+            <Route path="/learning/courses/:slug" element={withSuspense(<P.LearningCourses />)} />
+            <Route path="/learning/courses/:slug/quiz" element={withSuspense(<P.LearningCourses />)} />
             <Route path="/learning/blogs/:slug" element={withSuspense(<P.BlogDetail />)} />
             <Route path="/learning/certificates/:id" element={withSuspense(<P.Certificate />)} />
-            <Route path="/learning/daily-quiz" element={withSuspense(<P.StudentDailyQuiz />)} />
+            <Route path="/learning/daily-quiz" element={withSuspense(<P.QuizPage workspace="student" />)} />
             <Route path="/learning/my-progress" element={withSuspense(<P.StudentGamification />)} />
 
             {/* EdTech — P7 */}
@@ -1136,7 +1140,7 @@ export const AppRoutes = () => (
               <Route path="saved" element={withSuspense(<P.DoctorSavedPosts />)} />
               <Route path="feed" element={withSuspense(<P.DoctorFeed />)} />
               <Route path="blogs" element={withSuspense(<P.DoctorBlogs />)} />
-              <Route path="ayuzee-money" element={withSuspense(<P.AyuzeeMoney />)} />
+              <Route path="ayuzee-money" element={withSuspense(<P.WalletPage workspace="doctor" />)} />
               <Route path="addresses" element={withSuspense(<P.DoctorAddresses />)} />
               <Route path="bank" element={withSuspense(<P.DoctorBank />)} />
               <Route path="rewards" element={withSuspense(<P.DoctorRewards />)} />

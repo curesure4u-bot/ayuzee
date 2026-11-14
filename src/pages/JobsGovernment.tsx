@@ -69,7 +69,7 @@ const JobsGovernment = () => {
 
   useEffect(() => {
     const today = new Date().toISOString().slice(0, 10);
-    (supabase as any)
+    (supabase)
       .from("job_listings")
       .select("*")
       .eq("is_active", true)

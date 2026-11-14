@@ -41,7 +41,7 @@ export function useResearchCollaboration() {
     const uid = session.session?.user.id ?? null;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("research_projects")
       .select("*")
       .order("created_at", { ascending: false });
@@ -51,19 +51,19 @@ export function useResearchCollaboration() {
     // Enrich with names
     const userIds = [...new Set(pList.map((p) => p.user_id))];
     if (userIds.length > 0) {
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("student_profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
       const nameMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => { nameMap[p.user_id] = p.full_name; });
+      (profiles || []).forEach((p) => { nameMap[p.user_id] = p.full_name; });
       pList.forEach((p) => { p.author_name = nameMap[p.user_id] || "Researcher"; });
     }
 
     setProjects(pList);
 
     if (uid) {
-      const { data: reqs } = await (supabase as any)
+      const { data: reqs } = await (supabase)
         .from("research_collaboration_requests")
         .select("*")
         .eq("user_id", uid)
@@ -85,7 +85,7 @@ export function useResearchCollaboration() {
 
   const createProject = useCallback(async (project: { title: string; description: string; research_area: string; looking_for: string; skills_needed: string[] }) => {
     if (!userId) return null;
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("research_projects")
       .insert({ ...project, user_id: userId })
       .select().single();
@@ -95,7 +95,7 @@ export function useResearchCollaboration() {
 
   const sendRequest = useCallback(async (projectId: string, message: string) => {
     if (!userId) return { success: false, error: "Not logged in" };
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("research_collaboration_requests")
       .insert({ project_id: projectId, user_id: userId, message });
     if (error) {

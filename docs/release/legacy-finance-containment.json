@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-05",
+  "hostedChanges": false,
+  "retained": [
+    {
+      "endpoint": "credit-referral",
+      "retainedSource": "supabase/disabled-implementations/credit-referral.ts.disabled",
+      "sha256": "f5684f17765120fa6b33fa2a8178deb50a8928d391e834b84567f97f5d61acaa",
+      "status": "Local source entrypoint disabled; hosted deployment not checked or changed"
+    },
+    {
+      "endpoint": "process-payout",
+      "retainedSource": "supabase/disabled-implementations/process-payout.ts.disabled",
+      "sha256": "da5e78fd58b57bd27f95b64ba292c22f283970ad8fdfb707764864af242df8b4",
+      "status": "Local source entrypoint disabled; hosted deployment not checked or changed"
+    },
+    {
+      "endpoint": "settle-therapy-session",
+      "retainedSource": "supabase/disabled-implementations/settle-therapy-session.ts.disabled",
+      "sha256": "3864971869c7e7d35a86f94b26546ad70531f480b1b0a0956b667688ef73fc04",
+      "status": "Local source entrypoint disabled; hosted deployment not checked or changed"
+    }
+  ],
+  "browserCallers": [
+    {
+      "source": "src/hooks/useGamification.ts",
+      "retainedSource": "retained-previews/legacy-finance/src/hooks/useGamification.ts",
+      "sha256": "e387e3f33d94dacc95d47a65547c5be585beb999584bdef47dbfd4d8b778ebbe",
+      "status": "No legacy financial requests; shared session only; historical UI remains behind the release preview boundary"
+    },
+    {
+      "source": "src/hooks/useCoinStore.ts",
+      "retainedSource": "retained-previews/legacy-finance/src/hooks/useCoinStore.ts",
+      "sha256": "43e5a2d642d50d6f6a9135c7580e8d2f55c392f7541d22e36c0d81e953c09518",
+      "status": "No legacy financial requests; shared session only; historical UI remains behind the release preview boundary"
+    },
+    {
+      "source": "src/hooks/useStudentProgress.ts",
+      "retainedSource": "retained-previews/legacy-finance/src/hooks/useStudentProgress.ts",
+      "sha256": "d8dd1853826f674e22ec5844fd6d95b4360161928965b3de2bbe0a402eb7d9cf",
+      "status": "No legacy financial requests; shared session only; historical UI remains behind the release preview boundary"
+    },
+    {
+      "source": "src/hooks/useBeyondGamification.ts",
+      "retainedSource": "retained-previews/legacy-finance/src/hooks/useBeyondGamification.ts",
+      "sha256": "ce25e278a0e5cbe73a7c5c4f78c0abf162c4543317ceca725dac616fd119a8fe",
+      "status": "No legacy financial requests; shared session only; historical UI remains behind the release preview boundary"
+    },
+    {
+      "source": "src/services/beyondGamification.ts",
+      "retainedSource": "retained-previews/legacy-finance/src/services/beyondGamification.ts",
+      "sha256": "d9063f887768defd51a3de0f3fc349c70de07c1fd639a6733ae77e9ea20679bc",
+      "status": "No legacy financial requests; shared session only; historical UI remains behind the release preview boundary"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-08",
+  "task": "R3.4",
+  "mode": "offline planning only",
+  "syntheticOnly": true,
+  "unitScenariosPassed": 16,
+  "cliScenarios": [
+    {
+      "case": "valid",
+      "exitCode": 0,
+      "status": "review-required",
+      "snapshotSha256": "46f3042e38cad8292d5b00d0f57f15801d84dec4b225aa921c7abbca542c2b54",
+      "proposals": 1,
+      "executable": false
+    },
+    {
+      "case": "unknown-unit",
+      "exitCode": 2,
+      "status": "blocked",
+      "snapshotSha256": "fadca7aa79bbc1c6a64ac4234a8cd7c4a6e9460d7c0f5c33dfe9d9a2ce6694b3",
+      "proposals": 0,
+      "executable": false
+    }
+  ],
+  "databaseWrites": 0,
+  "externalProviderRequests": 0,
+  "liveFundsImported": false,
+  "limitations": [
+    "Evidence references are unverified claims, not authorization",
+    "No importer or rollback is implemented; finance ownership and an approved source snapshot remain required",
+    "A review proposal cannot be posted by the current fixture-only ledger event interface"
+  ]
+}

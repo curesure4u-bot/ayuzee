@@ -61,12 +61,12 @@ export const useMarketingLeads = (search?: string): MarketingData & {
   const fetchData = useCallback(async () => {
     setData((prev) => ({ ...prev, loading: true, error: null }));
     try {
-      const { data: leads, error: leadErr } = await (supabase as any)
+      const { data: leads, error: leadErr } = await (supabase)
         .from("hms_marketing_leads")
         .select("*")
         .order("created_at", { ascending: false });
 
-      const { data: followups, error: fuErr } = await (supabase as any)
+      const { data: followups, error: fuErr } = await (supabase)
         .from("hms_marketing_followups")
         .select("*")
         .eq("status", "Pending")
@@ -113,7 +113,7 @@ export const useMarketingLeads = (search?: string): MarketingData & {
 
   const createLead = async (lead: Omit<MarketingLead, "id" | "createdAt">): Promise<boolean> => {
     const { data: sess } = await supabase.auth.getSession();
-    const { error } = await (supabase as any).from("hms_marketing_leads").insert({
+    const { error } = await (supabase).from("hms_marketing_leads").insert({
       name: lead.name, contact: lead.contact, category: lead.category,
       purpose: lead.purpose, due_date: lead.dueDate, status: lead.status,
       assigned_to: lead.assignedTo, source: lead.source, notes: lead.notes,
@@ -124,7 +124,7 @@ export const useMarketingLeads = (search?: string): MarketingData & {
   };
 
   const updateLeadStatus = async (id: string, status: string): Promise<boolean> => {
-    const { error } = await (supabase as any).from("hms_marketing_leads")
+    const { error } = await (supabase).from("hms_marketing_leads")
       .update({ status, updated_at: new Date().toISOString() }).eq("id", id);
     if (!error) fetchData();
     return !error;

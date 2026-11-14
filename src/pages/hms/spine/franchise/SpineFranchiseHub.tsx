@@ -31,14 +31,14 @@ export default function SpineFranchiseHub() {
       try {
         const { data } = await supabase.from("spine_franchise_data").select("*").eq("is_active", true);
         if (data) {
-          const centers = data.filter((d: any) => d.record_type === "center");
-          const bookings = data.filter((d: any) => d.record_type === "booking");
-          const kitOrders = data.filter((d: any) => d.record_type === "kit_order");
+          const centers = data.filter((d) => d.record_type === "center");
+          const bookings = data.filter((d) => d.record_type === "booking");
+          const kitOrders = data.filter((d) => d.record_type === "kit_order");
           setStats({
             centers: centers.length,
-            patients: centers.reduce((s: number, c: any) => s + (c.patients || 0), 0),
-            revenue: centers.reduce((s: number, c: any) => s + (c.revenue || 0), 0),
-            packages: centers.reduce((s: number, c: any) => s + (c.packages || 0), 0),
+            patients: centers.reduce((s: number, c) => s + (c.patients || 0), 0),
+            revenue: centers.reduce((s: number, c) => s + (c.revenue || 0), 0),
+            packages: centers.reduce((s: number, c) => s + (c.packages || 0), 0),
             bookings: bookings.length,
             kitOrders: kitOrders.length,
             loaded: true,

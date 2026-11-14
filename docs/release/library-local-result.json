@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-07T07:50:54.455Z",
+  "target": "Existing loopback Auth/PostgREST/PostgreSQL/private Storage",
+  "candidateFingerprint": "a16dbc4bb79dd64d56201f18a8c6bc37c1d7fe4fe4833ec5edc2a01b91c9371a",
+  "passed": 6,
+  "scenarios": [
+    "No browser activation or direct Storage permission",
+    "Ten competing native workers grant once; retry preserves fixed purchase-based expiry",
+    "Native own-library projection and foreign-account denial",
+    "Verified Auth proxy; no bearer file link, foreign or forged-token download",
+    "Real local refund reservation blocks digital access before provider processing",
+    "Expiry, retirement and revoked native session prevent reuse"
+  ],
+  "syntheticUsersCleaned": 3,
+  "syntheticObjectsCleaned": 1,
+  "policiesDisabled": true,
+  "hostedChanges": false,
+  "providerRequests": 0,
+  "paidResources": false
+}

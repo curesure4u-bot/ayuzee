@@ -58,8 +58,8 @@ export default function TherapistEducation() {
   const fetchData = async () => {
     setLoading(true);
     const [contentRes, progressRes] = await Promise.all([
-      (supabase as any).from("therapist_learning_content").select("*").order("created_at", { ascending: false }),
-      (supabase as any).from("therapist_learning_progress").select("*").eq("therapist_id", therapist.id),
+      (supabase).from("therapist_learning_content").select("*").order("created_at", { ascending: false }),
+      (supabase).from("therapist_learning_progress").select("*").eq("therapist_id", therapist.id),
     ]);
 
     if (contentRes.data) setContent(contentRes.data);
@@ -74,7 +74,7 @@ export default function TherapistEducation() {
   const markCompleted = async (contentId: string) => {
     const existing = getProgressForContent(contentId);
     if (existing) {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("therapist_learning_progress")
         .update({ status: "completed", completed_at: new Date().toISOString() })
         .eq("id", existing.id);
@@ -83,7 +83,7 @@ export default function TherapistEducation() {
         return;
       }
     } else {
-      const { error } = await (supabase as any).from("therapist_learning_progress").insert({
+      const { error } = await (supabase).from("therapist_learning_progress").insert({
         therapist_id: therapist.id,
         content_id: contentId,
         status: "completed",

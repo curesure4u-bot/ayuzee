@@ -36,7 +36,7 @@ export default function NdpsRegister() {
     setLoading(true);
     try {
       // Fetch critical/controlled items
-      const { data: criticalItems } = await (supabase as any)
+      const { data: criticalItems } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, quantity_available, batch_number, cost_per_unit")
         .eq("is_critical", true)
@@ -46,15 +46,15 @@ export default function NdpsRegister() {
 
       // Fetch consumption logs for critical items
       if (criticalItems && criticalItems.length > 0) {
-        const itemIds = criticalItems.map((i: any) => i.id);
-        const { data: consumptionLogs } = await (supabase as any)
+        const itemIds = criticalItems.map((i) => i.id);
+        const { data: consumptionLogs } = await (supabase)
           .from("hms_ward_consumption_log")
           .select("*, hms_ward_stock_items(product_name)")
           .in("ward_stock_item_id", itemIds)
           .order("created_at", { ascending: false })
           .limit(20);
 
-        setLogs((consumptionLogs || []).map((l: any) => ({
+        setLogs((consumptionLogs || []).map((l) => ({
           ...l,
           product_name: l.hms_ward_stock_items?.product_name || "—",
         })));

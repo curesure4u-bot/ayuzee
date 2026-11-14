@@ -50,8 +50,8 @@ export const useAmbulance = () => {
     setError(null);
     try {
       const [{ data: vData, error: vErr }, { data: tData, error: tErr }] = await Promise.all([
-        (supabase as any).from("hms_ambulance_vehicles").select("*").eq("is_active", true),
-        (supabase as any).from("hms_ambulance_trips").select("*").order("dispatch_time", { ascending: false }).limit(20),
+        (supabase).from("hms_ambulance_vehicles").select("*").eq("is_active", true),
+        (supabase).from("hms_ambulance_trips").select("*").order("dispatch_time", { ascending: false }).limit(20),
       ]);
 
       if (vErr && tErr) { setError(vErr?.message); setLoading(false); return; }
@@ -94,7 +94,7 @@ export const useAmbulance = () => {
       dispatch_time: new Date().toISOString(),
     };
 
-    const { error: insertErr } = await (supabase as any).from("hms_ambulance_trips").insert(tripPayload);
+    const { error: insertErr } = await (supabase).from("hms_ambulance_trips").insert(tripPayload);
     if (insertErr) {
       // Fallback: update local state
       const newTrip: AmbulanceTrip = {

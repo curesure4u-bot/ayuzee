@@ -36,7 +36,7 @@ export const useReferral = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_referrals")
         .select("*")
         .order("date", { ascending: false })
@@ -79,7 +79,7 @@ export const useReferral = () => {
       notes: ref.notes,
       status: "pending",
     };
-    const { error: insertErr } = await (supabase as any).from("hms_referrals").insert(payload);
+    const { error: insertErr } = await (supabase).from("hms_referrals").insert(payload);
     if (insertErr) {
       setReferrals(prev => [{ ...ref, id: `RF-${Date.now()}`, status: "pending" }, ...prev]);
       return true;

@@ -81,7 +81,7 @@ const Community = () => {
   useEffect(() => { loadPosts(); }, []);
 
   const loadPosts = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_community_posts")
       .select("*")
       .order("is_pinned", { ascending: false })
@@ -97,13 +97,13 @@ const Community = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setPosting(false); return; }
 
-    const { data: profile } = await (supabase as any)
+    const { data: profile } = await (supabase)
       .from("beyond_profiles")
       .select("full_name")
       .eq("user_id", session.session.user.id)
       .maybeSingle();
 
-    await (supabase as any).from("beyond_community_posts").insert({
+    await (supabase).from("beyond_community_posts").insert({
       user_id: session.session.user.id,
       author_name: profile?.full_name || "Doctor",
       type: newType,
@@ -125,7 +125,7 @@ const Community = () => {
 
   const openPost = async (post: Post) => {
     setActivePost(post);
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("beyond_community_replies")
       .select("*")
       .eq("post_id", post.id)
@@ -138,13 +138,13 @@ const Community = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) return;
 
-    const { data: profile } = await (supabase as any)
+    const { data: profile } = await (supabase)
       .from("beyond_profiles")
       .select("full_name")
       .eq("user_id", session.session.user.id)
       .maybeSingle();
 
-    await (supabase as any).from("beyond_community_replies").insert({
+    await (supabase).from("beyond_community_replies").insert({
       post_id: activePost.id,
       user_id: session.session.user.id,
       author_name: profile?.full_name || "Doctor",
@@ -152,7 +152,7 @@ const Community = () => {
     });
 
     // Update reply count
-    await (supabase as any).from("beyond_community_posts").update({ reply_count: activePost.reply_count + 1 }).eq("id", activePost.id);
+    await (supabase).from("beyond_community_posts").update({ reply_count: activePost.reply_count + 1 }).eq("id", activePost.id);
 
     await addXP(15, "community_reply", "Helped in community");
     setReplies((prev) => [...prev, { id: crypto.randomUUID(), author_name: profile?.full_name || "Doctor", content: replyText, upvotes: 0, created_at: new Date().toISOString() }]);

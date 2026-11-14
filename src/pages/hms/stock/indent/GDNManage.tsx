@@ -35,7 +35,7 @@ const GDNManage = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -45,7 +45,7 @@ const GDNManage = () => {
   const loadGDNRecords = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name), from_store:hms_ward_stores!hms_ward_stock_transfers_from_store_id_fkey(ward_name)")
         .ilike("transfer_reason", "%GDN%")
@@ -53,7 +53,7 @@ const GDNManage = () => {
 
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         to_store_name: row.to_store?.ward_name || "—",
         from_store_name: row.from_store?.ward_name || "—",
@@ -68,7 +68,7 @@ const GDNManage = () => {
   const handleFilter = async () => {
     setLoading(true);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name), from_store:hms_ward_stores!hms_ward_stock_transfers_from_store_id_fkey(ward_name)")
         .ilike("transfer_reason", "%GDN%")
@@ -82,7 +82,7 @@ const GDNManage = () => {
       const { data, error } = await query;
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         to_store_name: row.to_store?.ward_name || "—",
         from_store_name: row.from_store?.ward_name || "—",

@@ -73,7 +73,7 @@ export default function AdminDoctorSignoffQueue() {
 
   const fetchSignoffs = async () => {
     setLoading(true);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("therapist_session_signoffs")
       .select("*")
       .order("submitted_at", { ascending: false });
@@ -88,7 +88,7 @@ export default function AdminDoctorSignoffQueue() {
     const therapistIds = [...new Set((data || []).map((s: any) => s.therapist_id))];
     let therapistMap: Record<string, string> = {};
     if (therapistIds.length > 0) {
-      const { data: therapists } = await (supabase as any)
+      const { data: therapists } = await (supabase)
         .from("therapists")
         .select("id, name")
         .in("id", therapistIds);
@@ -142,7 +142,7 @@ export default function AdminDoctorSignoffQueue() {
   }, []);
 
   const handleApprove = async (id: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("therapist_session_signoffs")
       .update({
         status: "approved",
@@ -163,7 +163,7 @@ export default function AdminDoctorSignoffQueue() {
       toast.error("Please provide a reason");
       return;
     }
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("therapist_session_signoffs")
       .update({
         status: "rejected",
@@ -186,7 +186,7 @@ export default function AdminDoctorSignoffQueue() {
       toast.error("Please provide a reason");
       return;
     }
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("therapist_session_signoffs")
       .update({
         status: "revision_requested",
@@ -224,7 +224,7 @@ export default function AdminDoctorSignoffQueue() {
     }
 
     const ids = items.map((s) => s.id);
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("therapist_session_signoffs")
       .update({
         status: "approved",

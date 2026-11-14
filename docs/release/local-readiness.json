@@ -1,0 +1,351 @@
+{
+  "updated": "2026-11-12",
+  "branch": "Sai-Branch",
+  "scope": "Expanded PRODUCTION_PLAN.md R1\u2013R3 local engineering gates. Hosted/provider/business acceptance stays separate.",
+  "countingRule": "A work package is verified only when localRemaining is empty and cited evidence exists. Counts are not effort estimates or production readiness. Original P0\u2013P4 source criteria are narrower and counted separately.",
+  "releaseR4Started": false,
+  "tasks": [
+    {
+      "id": "R1.1",
+      "name": "Environment and deployment authority",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "scripts/netlify-build.test.mjs"
+      ],
+      "externalAcceptance": "Hosting account, deployed branch and publishing controls"
+    },
+    {
+      "id": "R1.2",
+      "name": "Database baseline",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/scoped-access-local-result.json",
+        "docs/release/local-checks-2026-11-12.json",
+        "scripts/r1-r3-baseline.test.mjs"
+      ],
+      "externalAcceptance": "Effective hosted schema and migration history"
+    },
+    {
+      "id": "R1.3",
+      "name": "Release checks",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Resolve the remaining 1,084 full-lint errors without suppressions",
+        "Review 53 dynamic API references and refresh release E2E specifications"
+      ],
+      "evidence": [
+        "docs/release/ci-repair-2026-11-05.md",
+        "docs/release/local-checks-2026-11-12.json"
+      ],
+      "externalAcceptance": "Required GitHub checks on the exact release commit"
+    },
+    {
+      "id": "R1.4",
+      "name": "Actual backend containment",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Finish source classification and direct denial for remaining privileged handlers and scheduled jobs"
+      ],
+      "evidence": [
+        "docs/release/legacy-finance-containment.json"
+      ],
+      "externalAcceptance": "Deployed endpoints, grants, secrets and subscriptions"
+    },
+    {
+      "id": "R1.5",
+      "name": "Patient accounts",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Finish local account deletion/recovery policy and journeys"
+      ],
+      "evidence": [
+        "docs/release/onboarding-local-result.json"
+      ],
+      "externalAcceptance": "Real confirmation/reset delivery and redirect configuration"
+    },
+    {
+      "id": "R1.6",
+      "name": "Professional applications",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/professional-local-result.json"
+      ],
+      "externalAcceptance": "Real credential verification and hosted private application acceptance"
+    },
+    {
+      "id": "R1.7",
+      "name": "Roles and staff onboarding",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/domains/role-based-access-control.md",
+        "docs/release/local-checks-2026-11-12.json",
+        "tests/database/effective-account.native.test.ts"
+      ],
+      "externalAcceptance": "Actual staff assignments and hosted role migration"
+    },
+    {
+      "id": "R1.8",
+      "name": "Complete RBAC integration",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Apply effective assignment expiry and suspension checks to the remaining backend guards",
+        "Finish shared operation adapters and cache/scope checks across retained entrypoints"
+      ],
+      "evidence": [
+        "docs/domains/role-based-access-control.md",
+        "docs/release/local-checks-2026-11-12.json",
+        "src/features/accounts/effectiveRoles.test.ts"
+      ],
+      "externalAcceptance": "Deployed all-role and cross-tenant direct denial"
+    },
+    {
+      "id": "R1.9",
+      "name": "Privileged sessions and abuse",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Implement and exercise server abuse limits, privileged recovery and suspicious-access handling"
+      ],
+      "evidence": [
+        "docs/domains/professional-access.md"
+      ],
+      "externalAcceptance": "Approved MFA/recovery policy and hosted Auth controls"
+    },
+    {
+      "id": "R1.10",
+      "name": "Private data and support",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Implement policy-driven private-file orphan cleanup and retention/deletion dry run",
+        "Review private projections and sensitive handler logs"
+      ],
+      "evidence": [
+        "docs/domains/professional-access.md"
+      ],
+      "externalAcceptance": "Approved retention, consent, support and hosted Storage enforcement"
+    },
+    {
+      "id": "R2.1",
+      "name": "Site navigation and content",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Finish public/help/legal destination and copy review across retained release pages"
+      ],
+      "evidence": [
+        "docs/domains/community-portal.md"
+      ],
+      "externalAcceptance": "Content approval and deployed links"
+    },
+    {
+      "id": "R2.2",
+      "name": "Profile and doctor approval",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/professional-local-result.json",
+        "docs/release/community-native-result.json"
+      ],
+      "externalAcceptance": "Hosted profile approval, suspension and public projection"
+    },
+    {
+      "id": "R2.3",
+      "name": "Discovery",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/domains/professional-access.md"
+      ],
+      "externalAcceptance": "Hosted anonymous discovery and eligibility changes"
+    },
+    {
+      "id": "R2.4",
+      "name": "Posts and audiences",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Persist create identity across uncertain responses",
+        "Add edit revision checks and scoped draft recovery across reload"
+      ],
+      "evidence": [
+        "docs/release/community-native-result.json"
+      ],
+      "externalAcceptance": "Hosted audience, ownership and content acceptance"
+    },
+    {
+      "id": "R2.5",
+      "name": "Interactions",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Persist comment request identity against lost-response duplication"
+      ],
+      "evidence": [
+        "docs/release/community-native-result.json",
+        "docs/release/local-checks-2026-11-12.json"
+      ],
+      "externalAcceptance": "Hosted interaction concurrency and recipient acceptance"
+    },
+    {
+      "id": "R2.6",
+      "name": "Moderation",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/community-native-result.json",
+        "docs/release/local-checks-2026-11-12.json",
+        "docs/release/community-native-result.json"
+      ],
+      "externalAcceptance": "Approved moderation policy and hosted decisions/audit"
+    },
+    {
+      "id": "R2.7",
+      "name": "Notifications",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Finish retained outgoing-event/webhook contracts with fictional transports"
+      ],
+      "evidence": [
+        "docs/domains/community-portal.md",
+        "docs/release/local-checks-2026-11-12.json"
+      ],
+      "externalAcceptance": "Decide optional channels; real transactional email remains required"
+    },
+    {
+      "id": "R2.8",
+      "name": "Accessibility, search and loading",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Finish responsive/accessibility and public search checks across retained release pages"
+      ],
+      "evidence": [
+        "docs/release/community-ui-local-result.json",
+        "scripts/seo-policy.test.mjs"
+      ],
+      "externalAcceptance": "Actual device/network and deployed crawler acceptance"
+    },
+    {
+      "id": "R2.9",
+      "name": "Community capacity",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Run bounded native Auth/HTTP reconnect and sustained workload on the new lifecycle candidate"
+      ],
+      "evidence": [
+        "docs/release/community-local-capacity.json"
+      ],
+      "externalAcceptance": "Agreed target and hosted capacity within no-spend constraints"
+    },
+    {
+      "id": "R3.1",
+      "name": "Product catalogue",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/catalog-local-result.json"
+      ],
+      "externalAcceptance": "Approved real catalogue rules and hosted APIs"
+    },
+    {
+      "id": "R3.2",
+      "name": "Purchase lifecycle",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/checkout-local-result.json",
+        "docs/release/payments-local-result.json",
+        "docs/release/fulfilment-local-result.json",
+        "docs/release/refunds-local-result.json"
+      ],
+      "externalAcceptance": "Tax/coupon/shipping/refund policy and hosted providers"
+    },
+    {
+      "id": "R3.3",
+      "name": "Wallet ledger and UI",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/wallet-local-result.json"
+      ],
+      "externalAcceptance": "Every hosted legacy writer and own-wallet route"
+    },
+    {
+      "id": "R3.4",
+      "name": "Legacy funds transition",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Rehearse a separately reviewed opening-journal importer and compensating rollback; current tool is offline planning only",
+        "Reconcile old/new funds, liabilities and retention against an approved immutable snapshot"
+      ],
+      "evidence": [
+        "src/features/wallet/legacyReconciliation.test.ts"
+      ],
+      "externalAcceptance": "Finance owner verifies units, balances and liabilities; no live import authorized"
+    },
+    {
+      "id": "R3.5",
+      "name": "Rewards and redemption",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/rewards-local-result.json"
+      ],
+      "externalAcceptance": "Approved earning/redemption policy and hosted reversals/stock"
+    },
+    {
+      "id": "R3.6",
+      "name": "Payouts",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/payouts-local-result.json",
+        "docs/release/payouts-ui-local-result.json"
+      ],
+      "externalAcceptance": "Approved beneficiaries/fees/ownership and provider sandbox"
+    },
+    {
+      "id": "R3.7",
+      "name": "Membership and digital access",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/library-local-result.json"
+      ],
+      "externalAcceptance": "Approved offers/expiry and hosted private downloads"
+    },
+    {
+      "id": "R3.8",
+      "name": "Quizzes and progression",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/learning-local-result.json"
+      ],
+      "externalAcceptance": "Approved reward/attempt/timezone rules and hosted assessment"
+    },
+    {
+      "id": "R3.9",
+      "name": "Learning/content",
+      "localStatus": "verified",
+      "localRemaining": [],
+      "evidence": [
+        "docs/release/courses-local-result.json",
+        "docs/release/learning-ui-local-result.json"
+      ],
+      "externalAcceptance": "Content owner approval and hosted publishing/completion"
+    },
+    {
+      "id": "R3.10",
+      "name": "Operational acceptance",
+      "localStatus": "partial",
+      "localRemaining": [
+        "Rehearse reconciliation/exception queues and combined finance capacity",
+        "Review CSP/origin requirements against retained provider contracts"
+      ],
+      "evidence": [
+        "docs/release/commerce-capacity-result.json"
+      ],
+      "externalAcceptance": "Provider sandbox, hosted jobs/origins and operations sign-off"
+    }
+  ]
+}

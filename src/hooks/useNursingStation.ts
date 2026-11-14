@@ -46,7 +46,7 @@ export const useNursingStation = (ward?: string): NursingData & {
   const fetchData = useCallback(async () => {
     setData((prev) => ({ ...prev, loading: true, error: null }));
     try {
-      let query = (supabase as any).from("hms_nursing_tasks").select("*")
+      let query = (supabase).from("hms_nursing_tasks").select("*")
         .in("status", ["pending", "in_progress", "overdue"])
         .order("scheduled_time", { ascending: true });
 
@@ -79,7 +79,7 @@ export const useNursingStation = (ward?: string): NursingData & {
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const completeTask = async (id: string): Promise<boolean> => {
-    const { error } = await (supabase as any).from("hms_nursing_tasks")
+    const { error } = await (supabase).from("hms_nursing_tasks")
       .update({ status: "completed", completed_time: new Date().toISOString() }).eq("id", id);
     if (!error) setData((prev) => ({ ...prev, tasks: prev.tasks.map((t) => t.id === id ? { ...t, status: "completed" as const } : t) }));
     return !error;

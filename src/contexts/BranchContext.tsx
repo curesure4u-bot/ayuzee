@@ -31,7 +31,7 @@ export const BranchProvider = ({ children }: { children: ReactNode }) => {
       // Try to load branches from hms_wards (they have branch field)
       // or from a dedicated branches table if it exists
       try {
-        const { data } = await (supabase as any)
+        const { data } = await (supabase)
           .from("hms_op_patients")
           .select("branch")
           .not("branch", "is", null)

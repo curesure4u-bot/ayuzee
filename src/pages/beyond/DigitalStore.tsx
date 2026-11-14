@@ -124,7 +124,7 @@ const DigitalStore = () => {
   const [userRating, setUserRating] = useState(0);
   const [userReview, setUserReview] = useState("");
 
-  const sb = supabase as any;
+  const sb = supabase;
 
   useEffect(() => { loadStore(); }, []);
 

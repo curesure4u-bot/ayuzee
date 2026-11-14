@@ -38,7 +38,7 @@ const GRNManage = () => {
   const loadGRNRecords = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name, batch_number)")
         .eq("consumption_type", "transfer")
@@ -46,7 +46,7 @@ const GRNManage = () => {
 
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         store_name: row.hms_ward_stores?.ward_name || "—",
         product_name: row.hms_ward_stock_items?.product_name || "—",
@@ -62,7 +62,7 @@ const GRNManage = () => {
   const handleFilter = async () => {
     setLoading(true);
     try {
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name, batch_number)")
         .eq("consumption_type", "transfer")
@@ -78,7 +78,7 @@ const GRNManage = () => {
       const { data, error } = await query;
       if (error) throw error;
 
-      setRecords((data || []).map((row: any) => ({
+      setRecords((data || []).map((row) => ({
         ...row,
         store_name: row.hms_ward_stores?.ward_name || "—",
         product_name: row.hms_ward_stock_items?.product_name || "—",

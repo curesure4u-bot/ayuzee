@@ -44,7 +44,7 @@ export function useAuditTrail() {
     const email = session.session?.user?.email;
 
     try {
-      await (supabase as any)
+      await (supabase)
         .from("hms_audit_trail")
         .insert({
           user_id: uid || null,
@@ -63,7 +63,7 @@ export function useAuditTrail() {
   };
 
   const getRecentLogs = async (limit = 50, entityTable?: string) => {
-    let query = (supabase as any)
+    let query = (supabase)
       .from("hms_audit_trail")
       .select("*")
       .order("performed_at", { ascending: false })
@@ -77,7 +77,7 @@ export function useAuditTrail() {
   };
 
   const getLogsForEntity = async (entityTable: string, entityId: string) => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_audit_trail")
       .select("*")
       .eq("entity_table", entityTable)

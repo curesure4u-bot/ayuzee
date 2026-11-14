@@ -33,7 +33,7 @@ export const useMarketing = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fetchErr } = await (supabase as any)
+      const { data, error: fetchErr } = await (supabase)
         .from("hms_marketing_campaigns")
         .select("*")
         .order("start_date", { ascending: false });

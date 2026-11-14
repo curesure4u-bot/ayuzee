@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "strict": true, "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["node", "vitest/globals"] },
+  "include": ["src/vite-env.d.ts", "tests/browser/foundation/**/*", "tests/database/*native*.ts", "tests/database/*Native*.ts", "supabase/review-candidates/program-service/**/*", "supabase/review-candidates/professional-service/**/*"]
+}

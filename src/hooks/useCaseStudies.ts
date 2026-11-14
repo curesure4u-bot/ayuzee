@@ -48,7 +48,7 @@ export function useCaseStudyList() {
     const uid = session.session?.user.id ?? null;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("case_studies")
       .select("id, title, subject, system, difficulty, tags, summary, author_name, author_college, view_count, bookmark_count, created_at")
       .eq("is_published", true)
@@ -58,11 +58,11 @@ export function useCaseStudyList() {
 
     // Fetch user's bookmarks
     if (uid) {
-      const { data: bookmarks } = await (supabase as any)
+      const { data: bookmarks } = await (supabase)
         .from("case_study_bookmarks")
         .select("case_study_id")
         .eq("user_id", uid);
-      setBookmarkedIds((bookmarks || []).map((b: any) => b.case_study_id));
+      setBookmarkedIds((bookmarks || []).map((b) => b.case_study_id));
     }
 
     setLoading(false);
@@ -80,7 +80,7 @@ export function useCaseStudyList() {
 
       if (isBookmarked) {
         // Remove bookmark
-        await (supabase as any)
+        await (supabase)
           .from("case_study_bookmarks")
           .delete()
           .eq("case_study_id", caseStudyId)
@@ -94,7 +94,7 @@ export function useCaseStudyList() {
         );
       } else {
         // Add bookmark
-        await (supabase as any)
+        await (supabase)
           .from("case_study_bookmarks")
           .insert({ case_study_id: caseStudyId, user_id: userId });
 
@@ -130,7 +130,7 @@ export function useCaseStudyDetail(caseStudyId: string | undefined) {
       setUserId(uid);
 
       // Fetch full case study
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("case_studies")
         .select("*")
         .eq("id", caseStudyId)
@@ -140,7 +140,7 @@ export function useCaseStudyDetail(caseStudyId: string | undefined) {
         setCaseStudy(data as CaseStudy);
 
         // Increment view count (fire-and-forget)
-        (supabase as any)
+        (supabase)
           .from("case_studies")
           .update({ view_count: (data.view_count || 0) + 1 })
           .eq("id", caseStudyId)
@@ -149,7 +149,7 @@ export function useCaseStudyDetail(caseStudyId: string | undefined) {
 
       // Check bookmark status
       if (uid) {
-        const { data: bookmark } = await (supabase as any)
+        const { data: bookmark } = await (supabase)
           .from("case_study_bookmarks")
           .select("id")
           .eq("case_study_id", caseStudyId)
@@ -166,7 +166,7 @@ export function useCaseStudyDetail(caseStudyId: string | undefined) {
     if (!userId || !caseStudyId) return;
 
     if (isBookmarked) {
-      await (supabase as any)
+      await (supabase)
         .from("case_study_bookmarks")
         .delete()
         .eq("case_study_id", caseStudyId)
@@ -174,7 +174,7 @@ export function useCaseStudyDetail(caseStudyId: string | undefined) {
       setIsBookmarked(false);
       if (caseStudy) setCaseStudy({ ...caseStudy, bookmark_count: Math.max(caseStudy.bookmark_count - 1, 0) });
     } else {
-      await (supabase as any)
+      await (supabase)
         .from("case_study_bookmarks")
         .insert({ case_study_id: caseStudyId, user_id: userId });
       setIsBookmarked(true);

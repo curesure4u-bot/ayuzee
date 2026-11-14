@@ -61,12 +61,12 @@ export default function TherapistBranding() {
   const fetchData = async () => {
     setLoading(true);
     const [postsRes, referralRes] = await Promise.all([
-      (supabase as any)
+      (supabase)
         .from("therapist_content_posts")
         .select("*")
         .eq("therapist_id", therapist.id)
         .order("created_at", { ascending: false }),
-      (supabase as any)
+      (supabase)
         .from("therapist_referral_links")
         .select("*")
         .eq("therapist_id", therapist.id)
@@ -84,7 +84,7 @@ export default function TherapistBranding() {
       return;
     }
     setSubmitting(true);
-    const { error } = await (supabase as any).from("therapist_content_posts").insert({
+    const { error } = await (supabase).from("therapist_content_posts").insert({
       therapist_id: therapist.id,
       post_type: postType,
       title: postTitle,
@@ -111,7 +111,7 @@ export default function TherapistBranding() {
 
   const generateReferralCode = async () => {
     const code = Math.random().toString(36).substring(2, 10).toUpperCase();
-    const { data, error } = await (supabase as any).from("therapist_referral_links").insert({
+    const { data, error } = await (supabase).from("therapist_referral_links").insert({
       therapist_id: therapist.id,
       referral_code: code,
       clicks: 0,

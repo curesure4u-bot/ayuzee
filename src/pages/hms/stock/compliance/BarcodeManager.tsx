@@ -29,7 +29,7 @@ export default function BarcodeManager() {
   const loadItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, batch_number, quantity_available, product_category")
         .gt("quantity_available", 0)
@@ -37,7 +37,7 @@ export default function BarcodeManager() {
 
       if (error) throw error;
 
-      setItems((data || []).map((item: any, idx: number) => ({
+      setItems((data || []).map((item, idx: number) => ({
         ...item,
         barcode: `890123456${(7890 + idx).toString().padStart(4, "0")}`,
       })));

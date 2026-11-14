@@ -25,14 +25,14 @@ export default function StockWastage() {
   const loadWastage = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .in("consumption_type", ["wastage", "expired"])
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      setEntries((data || []).map((row: any) => ({
+      setEntries((data || []).map((row) => ({
         ...row,
         product_name: row.hms_ward_stock_items?.product_name || "—",
         store_name: row.hms_ward_stores?.ward_name || "—",

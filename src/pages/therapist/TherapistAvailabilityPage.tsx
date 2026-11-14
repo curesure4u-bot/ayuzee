@@ -69,9 +69,9 @@ export default function TherapistAvailabilityPage() {
     setLoading(true);
     try {
       const [slotsRes, blockedRes, settingsRes] = await Promise.all([
-        (supabase as any).from("therapist_availability_slots").select("*").eq("therapist_id", therapist.id),
-        (supabase as any).from("therapist_blocked_dates").select("*").eq("therapist_id", therapist.id).order("blocked_date", { ascending: true }),
-        (supabase as any).from("therapist_scheduling_settings").select("*").eq("therapist_id", therapist.id).maybeSingle(),
+        (supabase).from("therapist_availability_slots").select("*").eq("therapist_id", therapist.id),
+        (supabase).from("therapist_blocked_dates").select("*").eq("therapist_id", therapist.id).order("blocked_date", { ascending: true }),
+        (supabase).from("therapist_scheduling_settings").select("*").eq("therapist_id", therapist.id).maybeSingle(),
       ]);
 
       if (slotsRes.data) setSlots(slotsRes.data);
@@ -87,7 +87,7 @@ export default function TherapistAvailabilityPage() {
           buffer_minutes: 15,
           advance_booking_days: 30,
         };
-        const { data } = await (supabase as any).from("therapist_scheduling_settings").insert(defaultSettings).select().single();
+        const { data } = await (supabase).from("therapist_scheduling_settings").insert(defaultSettings).select().single();
         if (data) setSettings(data);
       }
     } catch (error) {
@@ -98,7 +98,7 @@ export default function TherapistAvailabilityPage() {
   };
 
   const addSlot = async () => {
-    const { error } = await (supabase as any).from("therapist_availability_slots").insert({
+    const { error } = await (supabase).from("therapist_availability_slots").insert({
       therapist_id: therapist.id,
       day_of_week: parseInt(newSlotDay),
       start_time: newSlotStart,
@@ -118,7 +118,7 @@ export default function TherapistAvailabilityPage() {
   };
 
   const removeSlot = async (slotId: string) => {
-    const { error } = await (supabase as any).from("therapist_availability_slots").delete().eq("id", slotId);
+    const { error } = await (supabase).from("therapist_availability_slots").delete().eq("id", slotId);
     if (error) {
       toast.error("Failed to remove slot");
     } else {
@@ -128,7 +128,7 @@ export default function TherapistAvailabilityPage() {
   };
 
   const toggleSlot = async (slotId: string, isActive: boolean) => {
-    const { error } = await (supabase as any).from("therapist_availability_slots").update({ is_active: !isActive }).eq("id", slotId);
+    const { error } = await (supabase).from("therapist_availability_slots").update({ is_active: !isActive }).eq("id", slotId);
     if (error) {
       toast.error("Failed to update slot");
     } else {
@@ -141,7 +141,7 @@ export default function TherapistAvailabilityPage() {
       toast.error("Please select a date");
       return;
     }
-    const { error } = await (supabase as any).from("therapist_blocked_dates").insert({
+    const { error } = await (supabase).from("therapist_blocked_dates").insert({
       therapist_id: therapist.id,
       blocked_date: newBlockDate,
       reason: newBlockReason || "Leave",
@@ -159,7 +159,7 @@ export default function TherapistAvailabilityPage() {
   };
 
   const removeBlockedDate = async (id: string) => {
-    const { error } = await (supabase as any).from("therapist_blocked_dates").delete().eq("id", id);
+    const { error } = await (supabase).from("therapist_blocked_dates").delete().eq("id", id);
     if (error) {
       toast.error("Failed to remove blocked date");
     } else {
@@ -169,7 +169,7 @@ export default function TherapistAvailabilityPage() {
   };
 
   const updateSettings = async (updates: Partial<SchedulingSettings>) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("therapist_scheduling_settings")
       .update(updates)
       .eq("therapist_id", therapist.id);

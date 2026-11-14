@@ -34,7 +34,7 @@ export default function DailyStockSummary() {
   }, [selectedStore]);
 
   const loadStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -48,38 +48,38 @@ export default function DailyStockSummary() {
       const todayStr = new Date().toISOString().split("T")[0];
 
       // Total stock (all time for this store)
-      const { data: stockItems } = await (supabase as any)
+      const { data: stockItems } = await (supabase)
         .from("hms_ward_stock_items")
         .select("quantity_available, cost_per_unit")
         .eq("ward_store_id", selectedStore);
 
       const totalItems = (stockItems || []).length;
-      const totalValue = (stockItems || []).reduce((s: number, i: any) => s + (i.quantity_available * i.cost_per_unit), 0);
+      const totalValue = (stockItems || []).reduce((s: number, i) => s + (i.quantity_available * i.cost_per_unit), 0);
 
       // Today's consumption
-      const { data: todayLog } = await (supabase as any)
+      const { data: todayLog } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*")
         .eq("ward_store_id", selectedStore)
         .gte("created_at", todayStr);
 
       const logs = todayLog || [];
-      const sold = logs.filter((l: any) => l.consumption_type === "patient_use" || l.consumption_type === "therapy_use");
-      const wastage = logs.filter((l: any) => l.consumption_type === "wastage");
-      const returned = logs.filter((l: any) => l.consumption_type === "returned");
-      const transfers = logs.filter((l: any) => l.consumption_type === "transfer");
+      const sold = logs.filter((l) => l.consumption_type === "patient_use" || l.consumption_type === "therapy_use");
+      const wastage = logs.filter((l) => l.consumption_type === "wastage");
+      const returned = logs.filter((l) => l.consumption_type === "returned");
+      const transfers = logs.filter((l) => l.consumption_type === "transfer");
 
       setSummary({
         totalItems,
         totalValue,
         todaySold: sold.length,
-        todaySoldValue: sold.reduce((s: number, l: any) => s + (l.bill_amount || 0), 0),
+        todaySoldValue: sold.reduce((s: number, l) => s + (l.bill_amount || 0), 0),
         todayReceived: transfers.length,
-        todayReceivedValue: transfers.reduce((s: number, l: any) => s + (l.bill_amount || 0), 0),
+        todayReceivedValue: transfers.reduce((s: number, l) => s + (l.bill_amount || 0), 0),
         todayWastage: wastage.length,
-        todayWastageValue: wastage.reduce((s: number, l: any) => s + (l.bill_amount || 0), 0),
+        todayWastageValue: wastage.reduce((s: number, l) => s + (l.bill_amount || 0), 0),
         todayReturned: returned.length,
-        todayReturnedValue: returned.reduce((s: number, l: any) => s + (l.bill_amount || 0), 0),
+        todayReturnedValue: returned.reduce((s: number, l) => s + (l.bill_amount || 0), 0),
         todayTransfers: transfers.length,
       });
     } catch (err: any) {

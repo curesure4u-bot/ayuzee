@@ -90,19 +90,19 @@ export function usePatient360(patientId?: string) {
       try {
         // Fetch all in parallel
         const [patientRes, visitsRes, rxRes, labRes, billsRes, pkRes] = await Promise.all([
-          (supabase as any).from("hms_op_patients").select("*").eq("id", patientId).single(),
-          (supabase as any).from("hms_op_visits").select("id, visit_date, doctor_name, purpose, status, chief_complaint, bill_amount").eq("patient_id", patientId).order("visit_date", { ascending: false }).limit(20),
-          (supabase as any).from("hms_prescriptions").select("id, doctor_name, diagnosis, status, created_at").eq("patient_id", patientId).order("created_at", { ascending: false }).limit(15),
-          (supabase as any).from("hms_lab_orders").select("id, order_number, ordered_by_name, status, order_date").eq("patient_id", patientId).order("order_date", { ascending: false }).limit(15),
-          (supabase as any).from("hms_bills").select("id, bill_number, bill_date, total_amount, paid_amount, payment_status, bill_type").eq("patient_id", patientId).eq("is_cancelled", false).order("bill_date", { ascending: false }).limit(20),
-          (supabase as any).from("hms_pk_enrollments").select("id, package_name, start_date, total_sessions, completed_sessions, pain_score_before, pain_score_after, status").eq("patient_id", patientId).order("start_date", { ascending: false }).limit(10),
+          (supabase).from("hms_op_patients").select("*").eq("id", patientId).single(),
+          (supabase).from("hms_op_visits").select("id, visit_date, doctor_name, purpose, status, chief_complaint, bill_amount").eq("patient_id", patientId).order("visit_date", { ascending: false }).limit(20),
+          (supabase).from("hms_prescriptions").select("id, doctor_name, diagnosis, status, created_at").eq("patient_id", patientId).order("created_at", { ascending: false }).limit(15),
+          (supabase).from("hms_lab_orders").select("id, order_number, ordered_by_name, status, order_date").eq("patient_id", patientId).order("order_date", { ascending: false }).limit(15),
+          (supabase).from("hms_bills").select("id, bill_number, bill_date, total_amount, paid_amount, payment_status, bill_type").eq("patient_id", patientId).eq("is_cancelled", false).order("bill_date", { ascending: false }).limit(20),
+          (supabase).from("hms_pk_enrollments").select("id, package_name, start_date, total_sessions, completed_sessions, pain_score_before, pain_score_after, status").eq("patient_id", patientId).order("start_date", { ascending: false }).limit(10),
         ]);
 
         // Get prescription item counts
         const rxIds = (rxRes.data || []).map((r: any) => r.id);
         let rxItemCounts: Record<string, number> = {};
         if (rxIds.length > 0) {
-          const { data: items } = await (supabase as any)
+          const { data: items } = await (supabase)
             .from("hms_prescription_items")
             .select("prescription_id")
             .in("prescription_id", rxIds);
@@ -115,7 +115,7 @@ export function usePatient360(patientId?: string) {
         const labIds = (labRes.data || []).map((l: any) => l.id);
         let labTestCounts: Record<string, number> = {};
         if (labIds.length > 0) {
-          const { data: items } = await (supabase as any)
+          const { data: items } = await (supabase)
             .from("hms_lab_order_items")
             .select("order_id")
             .in("order_id", labIds);

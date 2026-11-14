@@ -28,14 +28,14 @@ export default function IndentApproval() {
   const loadIndents = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name), from_store:hms_ward_stores!hms_ward_stock_transfers_from_store_id_fkey(ward_name)")
         .order("created_at", { ascending: false })
         .limit(20);
 
       if (error) throw error;
-      setIndents((data || []).map((row: any) => ({
+      setIndents((data || []).map((row) => ({
         ...row,
         to_store_name: row.to_store?.ward_name || "—",
         from_store_name: row.from_store?.ward_name || "—",
@@ -50,7 +50,7 @@ export default function IndentApproval() {
   const handleApprove = async (id: string) => {
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      await (supabase as any).from("hms_ward_stock_transfers").update({ status: "approved", approved_by: user?.id, approved_at: new Date().toISOString() }).eq("id", id);
+      await (supabase).from("hms_ward_stock_transfers").update({ status: "approved", approved_by: user?.id, approved_at: new Date().toISOString() }).eq("id", id);
       toast.success("Indent approved");
       loadIndents();
     } catch { toast.error("Failed"); }
@@ -58,7 +58,7 @@ export default function IndentApproval() {
 
   const handleReject = async (id: string) => {
     try {
-      await (supabase as any).from("hms_ward_stock_transfers").update({ status: "rejected" }).eq("id", id);
+      await (supabase).from("hms_ward_stock_transfers").update({ status: "rejected" }).eq("id", id);
       toast.success("Indent rejected");
       loadIndents();
     } catch { toast.error("Failed"); }

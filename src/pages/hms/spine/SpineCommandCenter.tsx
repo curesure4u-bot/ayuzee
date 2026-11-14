@@ -86,7 +86,7 @@ export default function SpineCommandCenter() {
         // Build live queue from real leads (fallback to demo if empty)
         const leads = recentLeadsRes.data || [];
         if (leads.length > 0) {
-          const liveQueue: QueuePatient[] = leads.map((l: any, i: number) => ({
+          const liveQueue: QueuePatient[] = leads.map((l, i: number) => ({
             id: l.id,
             name: l.name || "Patient",
             condition: l.notes || "Spine consultation",

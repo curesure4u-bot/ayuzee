@@ -43,7 +43,7 @@ export default function PanchakarmaOilTracker() {
     setLoading(true);
     try {
       // Fetch PK store items (Taila category)
-      const { data: pkStore } = await (supabase as any)
+      const { data: pkStore } = await (supabase)
         .from("hms_ward_stores")
         .select("id")
         .eq("store_type", "panchakarma")
@@ -53,23 +53,23 @@ export default function PanchakarmaOilTracker() {
       let storeId = pkStore?.id;
       // Fallback: get items with Taila category from any store
       const { data: items } = storeId
-        ? await (supabase as any).from("hms_ward_stock_items").select("*").eq("ward_store_id", storeId).order("product_name")
-        : await (supabase as any).from("hms_ward_stock_items").select("*").ilike("product_category", "%Taila%").order("product_name");
+        ? await (supabase).from("hms_ward_stock_items").select("*").eq("ward_store_id", storeId).order("product_name")
+        : await (supabase).from("hms_ward_stock_items").select("*").ilike("product_category", "%Taila%").order("product_name");
 
-      setOils((items || []).map((i: any) => ({
+      setOils((items || []).map((i) => ({
         ...i,
         low: i.quantity_available <= i.min_stock_level,
       })));
 
       // Fetch recent therapy deductions
-      const { data: logs } = await (supabase as any)
+      const { data: logs } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stock_items(product_name)")
         .eq("consumption_type", "therapy_use")
         .order("created_at", { ascending: false })
         .limit(10);
 
-      setDeductions((logs || []).map((l: any) => ({
+      setDeductions((logs || []).map((l) => ({
         ...l,
         product_name: l.hms_ward_stock_items?.product_name || "—",
       })));
@@ -92,8 +92,8 @@ export default function PanchakarmaOilTracker() {
       const oil = oils.find(o => o.id === selectedOil);
       if (!oil) { toast.error("Oil not found"); setSaving(false); return; }
 
-      await (supabase as any).from("hms_ward_consumption_log").insert({
-        ward_store_id: (await (supabase as any).from("hms_ward_stock_items").select("ward_store_id").eq("id", selectedOil).single()).data?.ward_store_id,
+      await (supabase).from("hms_ward_consumption_log").insert({
+        ward_store_id: (await (supabase).from("hms_ward_stock_items").select("ward_store_id").eq("id", selectedOil).single()).data?.ward_store_id,
         ward_stock_item_id: selectedOil,
         quantity_consumed: parseFloat(qty),
         consumption_type: "therapy_use",

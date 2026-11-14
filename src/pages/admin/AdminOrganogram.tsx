@@ -23,7 +23,7 @@ export default function AdminOrganogram() {
       setLoading(true);
       try {
         // Fetch platform user roles
-        const { data: roles } = await (supabase as any)
+        const { data: roles } = await (supabase)
           .from("platform_user_roles")
           .select("role, user_id");
 
@@ -38,17 +38,17 @@ export default function AdminOrganogram() {
         setRoleCounts(roleMap);
 
         // Counts
-        const { count: dCount } = await (supabase as any)
+        const { count: dCount } = await (supabase)
           .from("doctors")
           .select("*", { count: "exact", head: true });
         setDoctorsCount(dCount || 0);
 
-        const { count: tCount } = await (supabase as any)
+        const { count: tCount } = await (supabase)
           .from("therapists")
           .select("*", { count: "exact", head: true });
         setTherapistsCount(tCount || 0);
 
-        const { count: vCount } = await (supabase as any)
+        const { count: vCount } = await (supabase)
           .from("therapy_venues")
           .select("*", { count: "exact", head: true });
         setVenuesCount(vCount || 0);

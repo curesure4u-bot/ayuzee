@@ -38,7 +38,7 @@ export default function StockRedistribution() {
   const analyzStock = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, quantity_available, ward_store_id, hms_ward_stores(ward_name)")
         .gt("quantity_available", 0)
@@ -48,7 +48,7 @@ export default function StockRedistribution() {
 
       // Group by product
       const productMap: Record<string, StoreStock[]> = {};
-      (data || []).forEach((item: any) => {
+      (data || []).forEach((item) => {
         const name = item.product_name;
         if (!productMap[name]) productMap[name] = [];
         productMap[name].push({
@@ -107,7 +107,7 @@ export default function StockRedistribution() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error("Login required"); return; }
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .insert({
           from_store_id: suggestion.from_store_id,
@@ -135,7 +135,7 @@ export default function StockRedistribution() {
     let count = 0;
     for (const s of suggestions) {
       try {
-        await (supabase as any).from("hms_ward_stock_transfers").insert({
+        await (supabase).from("hms_ward_stock_transfers").insert({
           from_store_id: s.from_store_id,
           to_store_id: s.to_store_id,
           product_name: s.item,

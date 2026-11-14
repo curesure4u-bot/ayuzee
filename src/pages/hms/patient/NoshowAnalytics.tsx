@@ -42,8 +42,8 @@ const NoshowAnalytics = () => {
     setLoading(true);
     try {
       const [{ data: noshows }, { data: reliability }] = await Promise.all([
-        (supabase as any).from("hms_noshow_records").select("*").order("created_at", { ascending: false }),
-        (supabase as any).from("patient_reliability_scores").select("*"),
+        (supabase).from("hms_noshow_records").select("*").order("created_at", { ascending: false }),
+        (supabase).from("patient_reliability_scores").select("*"),
       ]);
       setRecords(noshows || []);
       setScores(reliability || []);

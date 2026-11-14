@@ -107,7 +107,7 @@ export const useMisStock = (filters: MisStockFilters = {}): MisStockData => {
     try {
       // ─── 1. Fetch ward stores ──────────────────────────────────────
 
-      let storesQuery = (supabase as any)
+      let storesQuery = (supabase)
         .from("hms_ward_stores")
         .select("id, ward_name, department, location, store_code, is_active")
         .eq("is_active", true);
@@ -126,7 +126,7 @@ export const useMisStock = (filters: MisStockFilters = {}): MisStockData => {
 
       if (!stores || stores.length === 0) {
         // Try the products table as fallback (marketplace products with stock field)
-        const { data: products, error: prodErr } = await (supabase as any)
+        const { data: products, error: prodErr } = await (supabase)
           .from("products")
           .select("id, name, stock, mrp, expiry_date, category, batch_number")
           .gt("stock", 0)
@@ -176,7 +176,7 @@ export const useMisStock = (filters: MisStockFilters = {}): MisStockData => {
       // ─── 2. Fetch stock items from ward stores ─────────────────────
 
       const storeIds = stores.map((s: any) => s.id);
-      const { data: stockItems, error: itemsErr } = await (supabase as any)
+      const { data: stockItems, error: itemsErr } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, ward_store_id, product_name, product_category, batch_number, expiry_date, quantity_available, min_stock_level, max_stock_level, cost_per_unit, is_critical")
         .in("ward_store_id", storeIds);

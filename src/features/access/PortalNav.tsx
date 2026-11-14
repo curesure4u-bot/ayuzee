@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Leaf, Menu, X } from 'lucide-react';
 import { useAccountSession } from '@/features/accounts/accountService';
 import { identityFromAccount } from './accountIdentity';
-import { features, mayEnterWorkspace, roleFeatures } from './policy';
+import { features, roleFeatures } from './policy';
+import { navigationWorkspace } from './navigation';
 import { grantedAccountRoles, roleLabels, workspacePath } from './roles';
 
 const link = 'inline-flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary hover:bg-primary/5';
@@ -14,8 +15,7 @@ function useNavigationWorkspace() {
   const {pathname}=useLocation();
   const identity=identityFromAccount(state);
   const grants=identity ? grantedAccountRoles(identity.roles) : [];
-  const requested=/^\/workspace\/([^/]+)(?:\/|$)/.exec(pathname)?.[1];
-  const active=mayEnterWorkspace(identity,requested) ? requested : grants.length===1 ? grants[0] : null;
+  const active=navigationWorkspace(identity,pathname);
   return {state,active,grants};
 }
 

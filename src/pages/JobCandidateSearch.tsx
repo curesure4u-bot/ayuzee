@@ -64,7 +64,7 @@ const JobCandidateSearch = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { navigate("/auth", { replace: true }); return; }
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("job_seeker_profiles")
       .select("id, user_id, full_name, headline, degree, department, skills, experience_years, current_designation, current_organization, preferred_states, expected_salary_min, expected_salary_max, notice_period, willing_to_relocate, resume_url, profile_completeness, last_active_at")
       .eq("is_actively_looking", true)

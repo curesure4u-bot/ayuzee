@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const fixture = fileURLToPath(new URL('../tests/browser/accounts/', import.meta.url));
 const service = fixture + 'accountService.fixture.ts';
-const server = await createServer({ configFile: false, root: fixture, publicDir: false, plugins: [react()],
+const server = await createServer({ configFile: false, root: fixture, cacheDir: root + 'node_modules/.vite-accounts-review', publicDir: false, plugins: [react()],
   resolve: { alias: [{ find: /^\.\/accountService$/, replacement: service },
     { find: '@/features/accounts/accountService', replacement: service }, { find: '@', replacement: root + 'src' }] },
   server: { host: '127.0.0.1', port: 4179, strictPort: true, fs: { allow: [root] } } });

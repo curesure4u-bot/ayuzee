@@ -15,7 +15,7 @@ export type LinkAbhaParams = {
 
 export function useAbdm() {
   const linkAbha = async (params: LinkAbhaParams) => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_abha_records")
       .insert({
         patient_id: params.patient_id,
@@ -40,7 +40,7 @@ export function useAbdm() {
   };
 
   const getPatientAbha = async (patientId: string) => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_abha_records")
       .select("*")
       .eq("patient_id", patientId)
@@ -52,7 +52,7 @@ export function useAbdm() {
   };
 
   const unlinkAbha = async (recordId: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_abha_records")
       .update({ status: "unlinked", updated_at: new Date().toISOString() })
       .eq("id", recordId);
@@ -67,7 +67,7 @@ export function useAbdm() {
     const abha = await getPatientAbha(patientId);
     if (!abha) throw new Error("Patient does not have a linked ABHA ID");
 
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_abdm_exchange_log")
       .insert({
         patient_id: patientId,
@@ -85,7 +85,7 @@ export function useAbdm() {
     if (error) throw error;
 
     // Increment pushed count
-    await (supabase as any)
+    await (supabase)
       .from("hms_abha_records")
       .update({
         records_pushed: (abha.records_pushed || 0) + 1,
@@ -97,7 +97,7 @@ export function useAbdm() {
   };
 
   const getExchangeHistory = async (patientId: string) => {
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (supabase)
       .from("hms_abdm_exchange_log")
       .select("*")
       .eq("patient_id", patientId)

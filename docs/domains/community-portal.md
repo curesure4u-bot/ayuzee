@@ -88,7 +88,7 @@ helper before adopting this change live.
 
 ## Remaining Phase 2 acceptance
 
-Local checklist is 5/8; hosted checklist remains 0/8. Profile/credential review,
+Original local checklist is now 8/8; hosted checklist remains 0/8. Expanded new-roadmap items below remain open. Earlier evidence snapshots are historical. Profile/credential review,
 public professional projection, remaining metadata/performance/accessibility
 journeys and the representative capacity checkpoint stay open. Media uploads are
 not enabled. Comments are bounded to the first 50 with a visible notice; a full
@@ -105,3 +105,28 @@ No live load tests or external email/provider calls were made.
 For local review from this checkout, run `npm run preview:community` and open
 `http://127.0.0.1:4183/feed`. The top review controls switch fictional identities,
 simulate a connection failure, run axe or reset local review data.
+
+## Local capacity result reviewed 7 November 2026
+
+The scoped SQL workload completed with 10,000 synthetic accounts and 100,000 posts. The one-hour 1,000-scheduled-user stage sustained 50 actions/second: 180,001 requests, zero unexpected failures, read p95 6ms and write p95 4ms. The warm-up scheduler initially overran its 100-user rate; that issue was recorded, corrected, and all three warm-up levels repeated at their intended rates. Evidence is `docs/release/community-local-capacity.json`.
+
+This is one serial PGlite/PostgreSQL session running real candidate RPCs with delegated synthetic roles. It is not 1,000 concurrent database connections, native Auth/HTTP capacity or a production-load claim. Final browser/loading closeout and hosted acceptance remain open. Crawler rules now apply to every search bot; the sitemap/prerender list contains accepted public information pages and excludes private previews. Metadata/privacy source tests pass.
+
+## Integrated lifecycle verification — 7 November 2026
+
+`phase2-community-lifecycle.sql` is now installed locally as part of a fingerprinted community assembly (`local_verification.community_install`). Its exact predecessor body is pinned; unknown drift rejects the forward transformation. The original community candidate and all installed source remain immutable. `phase1-suspension-consistency.sql` is separately pinned by `local_verification.suspension_install` and must not be edited/replayed.
+
+The community entry uses current confirmed Auth sessions and actual selected workspace grants, with professional eligibility shared by managed/legacy doctors. Legacy suspension overrides an approved managed application in directory, community, learning and payout access. Raw browser table AND column grants are revoked; the RPC projects the selected workspace instead of combining every role on a JWT. A user's separate patient grant cannot enlarge a content-admin moderation scope.
+
+Moderators require explicit audience assignments, current MFA, expiry and independent decisions. The queue excludes their own posts and other audiences; report/post locks use a consistent order. Role/session/application/moderator rows are locked before accepting the command. Actual session deletion, suspension, assignment changes and expiry deny subsequent requests. Existing comments and reports remain bounded at50; long-thread/moderation pagination is a broader new-plan acceptance item, not silently completed by the old source criteria.
+
+Ten integrated isolated scenarios and seven native scenarios pass. The native journey includes private Storage, real professional submission/review/activation and actual TOTP, anonymous opt-in discovery, selected audiences, direct table/column denial, ten duplicate likes/votes, six moderation contenders producing one audit, legacy/managed suspension and old signed-out token denial. Three synthetic users and one object plus their dependent rows were cleaned. Evidence: `docs/release/community-native-result.json`. No hosted change or external provider request occurred. This forward integration is not covered by the earlier baseline's one-hour serial SQL capacity claim; final browser/loading and native capacity/reconnect acceptance remain open.
+
+
+## UI/loading closeout — 8 November 2026
+
+Sai explicitly confirmed the browser limit had reset and authorized retry of the prepared local review. Browser access succeeded. The previous approval-service block is resolved. The actual community component was rebuilt in production mode and reviewed at a measured 390×844 viewport, using the labelled fictional adapter. Four reload samples measured FCP/LCP at92,84,80 and184ms. This is an unthrottled desktop browser engine at mobile dimensions, not mobile-network/device or hosted capacity acceptance.
+
+Feed, composer labels, Escape dismissal/focus return, fictional post persistence after reload, role navigation, empty moderation queue and connection-error containment were checked. Axe reported zero violations and one incomplete contrast check on the test-only loading overlay; computed colors are black on white (21:1), manually accepted. There is no horizontal overflow. Sitemap/prerender/robots source checks pass3/3; the production community route requests noindex. Evidence: `docs/release/community-ui-local-result.json`; screenshots remain in the canonical handover work directory.
+
+This closes original P2.7 only. Expanded R2 still requires uncertain-response idempotency, edit revisions/draft recovery, long-thread/moderation/notification pagination, broader public-page checks and native HTTP/Auth workload/reconnect tests. The earlier one-hour serial SQL result does not establish capacity for the newer lifecycle adapter. No hosted community change occurred.

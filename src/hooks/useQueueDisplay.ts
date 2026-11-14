@@ -21,7 +21,7 @@ export function useQueueDisplay(branch = "Main Branch") {
   const today = new Date().toISOString().slice(0, 10);
 
   const loadStates = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_queue_display_state")
       .select("*, hms_queue_config(display_name, doctor_name, department, prefix)")
       .eq("display_date", today)
@@ -46,7 +46,7 @@ export function useQueueDisplay(branch = "Main Branch") {
 
   const callNextToken = async (configId: string) => {
     // Get current state
-    const { data: state } = await (supabase as any)
+    const { data: state } = await (supabase)
       .from("hms_queue_display_state")
       .select("*")
       .eq("config_id", configId)
@@ -56,7 +56,7 @@ export function useQueueDisplay(branch = "Main Branch") {
     const nextToken = (state?.current_token || 0) + 1;
 
     // Find patient for this token from OPD visits
-    const { data: visit } = await (supabase as any)
+    const { data: visit } = await (supabase)
       .from("hms_op_visits")
       .select("patient_display_id")
       .eq("visit_date", today)
@@ -65,7 +65,7 @@ export function useQueueDisplay(branch = "Main Branch") {
       .single();
 
     // Get waiting count
-    const { count } = await (supabase as any)
+    const { count } = await (supabase)
       .from("hms_op_visits")
       .select("id", { count: "exact" })
       .eq("visit_date", today)
@@ -83,19 +83,19 @@ export function useQueueDisplay(branch = "Main Branch") {
     };
 
     if (state) {
-      await (supabase as any)
+      await (supabase)
         .from("hms_queue_display_state")
         .update(updateData)
         .eq("id", state.id);
     } else {
-      await (supabase as any)
+      await (supabase)
         .from("hms_queue_display_state")
         .insert({ ...updateData, config_id: configId, display_date: today, branch });
     }
   };
 
   const initializeQueue = async (configId: string) => {
-    const existing = await (supabase as any)
+    const existing = await (supabase)
       .from("hms_queue_display_state")
       .select("id")
       .eq("config_id", configId)
@@ -103,7 +103,7 @@ export function useQueueDisplay(branch = "Main Branch") {
       .maybeSingle();
 
     if (!existing.data) {
-      await (supabase as any)
+      await (supabase)
         .from("hms_queue_display_state")
         .insert({
           config_id: configId,

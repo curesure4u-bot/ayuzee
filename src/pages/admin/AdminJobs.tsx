@@ -28,7 +28,7 @@ const AdminJobs = () => {
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await (supabase as any).from("job_listings").select("*").order("created_at", { ascending: false });
+    const { data, error } = await (supabase).from("job_listings").select("*").order("created_at", { ascending: false });
     if (error) toast.error(error.message);
     setJobs(data ?? []);
     setLoading(false);
@@ -38,14 +38,14 @@ const AdminJobs = () => {
   }, []);
 
   const updateJob = async (id: string, patch: Partial<AdminJob>, message: string) => {
-    const { error } = await (supabase as any).from("job_listings").update(patch).eq("id", id);
+    const { error } = await (supabase).from("job_listings").update(patch).eq("id", id);
     if (error) return toast.error(error.message);
     toast.success(message);
     load();
   };
 
   const deleteJob = async (id: string) => {
-    const { error } = await (supabase as any).from("job_listings").delete().eq("id", id);
+    const { error } = await (supabase).from("job_listings").delete().eq("id", id);
     if (error) return toast.error(error.message);
     toast.success("Job deleted");
     load();

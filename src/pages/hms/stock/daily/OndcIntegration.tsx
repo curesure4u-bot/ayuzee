@@ -26,7 +26,7 @@ export default function OndcIntegration() {
   const loadCatalog = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, quantity_available, cost_per_unit, is_critical")
         .gt("quantity_available", 0)
@@ -34,7 +34,7 @@ export default function OndcIntegration() {
 
       if (error) throw error;
 
-      setCatalog((data || []).map((item: any) => ({
+      setCatalog((data || []).map((item) => ({
         ...item,
         listed: !item.is_critical && item.quantity_available > 5, // Don't list critical or low stock
       })));

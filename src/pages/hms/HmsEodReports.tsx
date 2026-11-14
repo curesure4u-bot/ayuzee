@@ -69,7 +69,7 @@ const HmsEodReports = () => {
 
   const loadTemplates = async () => {
     try {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_eod_report_templates")
         .select("*")
         .eq("is_active", true);

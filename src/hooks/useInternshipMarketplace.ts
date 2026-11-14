@@ -46,7 +46,7 @@ export function useInternshipMarketplace() {
     const uid = session.session?.user.id ?? null;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("internship_listings")
       .select("*")
       .eq("is_active", true)
@@ -55,7 +55,7 @@ export function useInternshipMarketplace() {
     setListings((data || []) as InternshipListing[]);
 
     if (uid) {
-      const { data: apps } = await (supabase as any)
+      const { data: apps } = await (supabase)
         .from("internship_applications")
         .select("*")
         .eq("user_id", uid)
@@ -65,7 +65,7 @@ export function useInternshipMarketplace() {
 
       // Enrich with listing info
       const listingMap: Record<string, { title: string; hospital: string }> = {};
-      (data || []).forEach((l: any) => { listingMap[l.id] = { title: l.title, hospital: l.hospital_name }; });
+      (data || []).forEach((l) => { listingMap[l.id] = { title: l.title, hospital: l.hospital_name }; });
       appList.forEach((a) => {
         a.listing_title = listingMap[a.listing_id]?.title || "Internship";
         a.hospital_name = listingMap[a.listing_id]?.hospital || "";
@@ -83,7 +83,7 @@ export function useInternshipMarketplace() {
   const apply = useCallback(async (listingId: string, coverNote: string) => {
     if (!userId) return { success: false, error: "Not logged in" };
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("internship_applications")
       .insert({ listing_id: listingId, user_id: userId, cover_note: coverNote });
 

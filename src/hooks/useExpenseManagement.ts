@@ -89,7 +89,7 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
 
     try {
       // Fetch expense entries
-      let query = (supabase as any)
+      let query = (supabase)
         .from("hms_expense_entries")
         .select("*")
         .order("expense_date", { ascending: false })
@@ -120,7 +120,7 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
       }
 
       // Map rows
-      let expenses: ExpenseEntry[] = rows.map((r: any) => ({
+      let expenses: ExpenseEntry[] = rows.map((r) => ({
         id: r.id,
         voucherNo: r.voucher_no || "—",
         date: r.expense_date,
@@ -148,7 +148,7 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
       // Calculate category summaries
       const catMap = new Map<string, number>();
       let totalAll = 0;
-      for (const e of rows.filter((r: any) => r.status === "Approved")) {
+      for (const e of rows.filter((r) => r.status === "Approved")) {
         const cat = e.category;
         const amt = Number(e.amount);
         catMap.set(cat, (catMap.get(cat) || 0) + amt);
@@ -167,10 +167,10 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
       weekAgo.setDate(weekAgo.getDate() - 7);
       const weekStr = weekAgo.toISOString().split("T")[0];
       const totalWeek = rows
-        .filter((r: any) => r.expense_date >= weekStr && r.status === "Approved")
-        .reduce((s: number, r: any) => s + Number(r.amount), 0);
+        .filter((r) => r.expense_date >= weekStr && r.status === "Approved")
+        .reduce((s: number, r) => s + Number(r.amount), 0);
 
-      const pendingCount = rows.filter((r: any) => r.status === "Pending").length;
+      const pendingCount = rows.filter((r) => r.status === "Pending").length;
 
       setData({
         expenses,
@@ -194,7 +194,7 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
   const createExpense = async (expense: Omit<ExpenseEntry, "id" | "voucherNo">): Promise<boolean> => {
     const { data: sess } = await supabase.auth.getSession();
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_expense_entries")
       .insert({
         expense_date: expense.date,
@@ -215,7 +215,7 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
 
   const approveExpense = async (id: string): Promise<boolean> => {
     const { data: sess } = await supabase.auth.getSession();
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_expense_entries")
       .update({ status: "Approved", approved_by: sess.session?.user?.id, updated_at: new Date().toISOString() })
       .eq("id", id);
@@ -225,7 +225,7 @@ export const useExpenseManagement = (filters?: { search?: string; category?: str
   };
 
   const rejectExpense = async (id: string): Promise<boolean> => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hms_expense_entries")
       .update({ status: "Rejected", updated_at: new Date().toISOString() })
       .eq("id", id);

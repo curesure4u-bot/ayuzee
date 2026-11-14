@@ -43,7 +43,7 @@ export function useFreelanceGigs() {
     const uid = session.session?.user.id ?? null;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("freelance_gigs")
       .select("*")
       .eq("is_active", true)
@@ -52,7 +52,7 @@ export function useFreelanceGigs() {
     setGigs((data || []) as FreelanceGig[]);
 
     if (uid) {
-      const { data: apps } = await (supabase as any)
+      const { data: apps } = await (supabase)
         .from("freelance_gig_applications")
         .select("*")
         .eq("user_id", uid)
@@ -60,7 +60,7 @@ export function useFreelanceGigs() {
 
       const appList = (apps || []) as GigApplication[];
       const gigMap: Record<string, string> = {};
-      (data || []).forEach((g: any) => { gigMap[g.id] = g.title; });
+      (data || []).forEach((g) => { gigMap[g.id] = g.title; });
       appList.forEach((a) => { a.gig_title = gigMap[a.gig_id] || "Gig"; });
 
       setMyApplications(appList);
@@ -73,7 +73,7 @@ export function useFreelanceGigs() {
 
   const applyToGig = useCallback(async (gigId: string, pitch: string, portfolioUrl?: string) => {
     if (!userId) return { success: false, error: "Not logged in" };
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("freelance_gig_applications")
       .insert({ gig_id: gigId, user_id: userId, pitch, portfolio_url: portfolioUrl || null });
     if (error) {

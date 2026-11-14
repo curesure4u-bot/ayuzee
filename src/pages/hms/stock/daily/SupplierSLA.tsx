@@ -35,7 +35,7 @@ export default function SupplierSLA() {
     setLoading(true);
     try {
       // Fetch all PO-related transfers (supplier orders)
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*")
         .ilike("transfer_reason", "%supplier%")
@@ -46,7 +46,7 @@ export default function SupplierSLA() {
       // Group by supplier (extracted from transfer_reason)
       const supplierMap: Record<string, { total: number; received: number; pending: number; dates: number[] }> = {};
 
-      (data || []).forEach((t: any) => {
+      (data || []).forEach((t) => {
         const reason = t.transfer_reason || "";
         const supplierMatch = reason.match(/supplier:\s*(\w+)/i);
         const supplier = supplierMatch ? supplierMatch[1].toUpperCase() : "UNKNOWN";

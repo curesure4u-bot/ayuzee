@@ -46,14 +46,14 @@ const PatientFind = () => {
 
     try {
       // Search hms_patient_cards by name, phone, or uhid
-      const { data: dbResults } = await (supabase as any)
+      const { data: dbResults } = await (supabase)
         .from("hms_patient_cards")
         .select("*")
         .or(`patient_name.ilike.%${query}%,phone.ilike.%${query}%,uhid.ilike.%${query}%`)
         .limit(20);
 
       if (dbResults && dbResults.length > 0) {
-        const mapped: PatientSearchResult[] = dbResults.map((r: any, idx: number) => ({
+        const mapped: PatientSearchResult[] = dbResults.map((r, idx: number) => ({
           sNo: idx + 1,
           id: r.uhid || r.card_number || "—",
           name: r.patient_name || "Patient",

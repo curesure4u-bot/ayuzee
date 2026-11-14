@@ -37,7 +37,7 @@ export default function BranchTransferRequest() {
   const loadTransfers = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*, to_store:hms_ward_stores!hms_ward_stock_transfers_to_store_id_fkey(ward_name), from_store:hms_ward_stores!hms_ward_stock_transfers_from_store_id_fkey(ward_name)")
         .order("created_at", { ascending: false })
@@ -45,7 +45,7 @@ export default function BranchTransferRequest() {
 
       if (error) throw error;
 
-      setRequests((data || []).map((row: any) => ({
+      setRequests((data || []).map((row) => ({
         ...row,
         from_store_name: row.from_store?.ward_name || "—",
         to_store_name: row.to_store?.ward_name || "—",
@@ -60,7 +60,7 @@ export default function BranchTransferRequest() {
   const handleApprove = async (id: string) => {
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .update({ status: "approved", approved_by: user?.id, approved_at: new Date().toISOString() })
         .eq("id", id);
@@ -74,7 +74,7 @@ export default function BranchTransferRequest() {
 
   const handleDispatch = async (id: string) => {
     try {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .update({ status: "in_transit" })
         .eq("id", id);
@@ -89,7 +89,7 @@ export default function BranchTransferRequest() {
   const handleReceive = async (id: string) => {
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .update({ status: "received", received_by: user?.id, received_at: new Date().toISOString() })
         .eq("id", id);

@@ -34,7 +34,7 @@ export function useBilling() {
     const uid = session.session?.user?.id;
 
     // Generate bill number
-    const { data: billNumber } = await (supabase as any).rpc("generate_bill_number", {
+    const { data: billNumber } = await (supabase).rpc("generate_bill_number", {
       p_branch: params.branch || "Main Branch",
     });
 
@@ -44,7 +44,7 @@ export function useBilling() {
     const totalAmount = subtotal - discountAmount + taxAmount;
 
     // Insert bill
-    const { data: bill, error: billError } = await (supabase as any)
+    const { data: bill, error: billError } = await (supabase)
       .from("hms_bills")
       .insert({
         bill_number: billNumber || `INV-${Date.now()}`,
@@ -88,13 +88,13 @@ export function useBilling() {
         hsn_code: item.hsn_code || null,
       }));
 
-      await (supabase as any).from("hms_bill_items").insert(lineItems);
+      await (supabase).from("hms_bill_items").insert(lineItems);
     }
 
     // Create payment receipt
-    const { data: receiptNumber } = await (supabase as any).rpc("generate_receipt_number");
+    const { data: receiptNumber } = await (supabase).rpc("generate_receipt_number");
 
-    await (supabase as any).from("hms_payment_receipts").insert({
+    await (supabase).from("hms_payment_receipts").insert({
       receipt_number: receiptNumber || `RCP-${Date.now()}`,
       bill_id: bill.id,
       patient_id: params.patient_id,
@@ -107,7 +107,7 @@ export function useBilling() {
 
     // Also update the visit billing status if visit_id provided
     if (params.visit_id) {
-      await (supabase as any)
+      await (supabase)
         .from("hms_op_visits")
         .update({
           bill_amount: totalAmount,

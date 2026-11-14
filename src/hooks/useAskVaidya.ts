@@ -47,7 +47,7 @@ export function useVaidyaQuestions() {
     const uid = session.session?.user.id ?? null;
     setUserId(uid);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("vaidya_questions")
       .select("*")
       .order("created_at", { ascending: false });
@@ -57,13 +57,13 @@ export function useVaidyaQuestions() {
     // Enrich with author names
     const userIds = [...new Set(qList.map((q) => q.user_id))];
     if (userIds.length > 0) {
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("student_profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
 
       const nameMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
+      (profiles || []).forEach((p) => {
         nameMap[p.user_id] = p.full_name;
       });
       qList.forEach((q) => {
@@ -75,11 +75,11 @@ export function useVaidyaQuestions() {
 
     // Fetch user's upvotes
     if (uid) {
-      const { data: upvotes } = await (supabase as any)
+      const { data: upvotes } = await (supabase)
         .from("vaidya_question_upvotes")
         .select("question_id")
         .eq("user_id", uid);
-      setMyUpvotedIds((upvotes || []).map((u: any) => u.question_id));
+      setMyUpvotedIds((upvotes || []).map((u) => u.question_id));
     }
 
     setLoading(false);
@@ -93,7 +93,7 @@ export function useVaidyaQuestions() {
     async (title: string, body: string, subject: string, tags: string[]) => {
       if (!userId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("vaidya_questions")
         .insert({ user_id: userId, title, body, subject, tags })
         .select()
@@ -115,7 +115,7 @@ export function useVaidyaQuestions() {
       const isUpvoted = myUpvotedIds.includes(questionId);
 
       if (isUpvoted) {
-        await (supabase as any)
+        await (supabase)
           .from("vaidya_question_upvotes")
           .delete()
           .eq("question_id", questionId)
@@ -126,7 +126,7 @@ export function useVaidyaQuestions() {
           prev.map((q) => (q.id === questionId ? { ...q, upvotes: Math.max(q.upvotes - 1, 0) } : q))
         );
       } else {
-        await (supabase as any)
+        await (supabase)
           .from("vaidya_question_upvotes")
           .insert({ question_id: questionId, user_id: userId });
 
@@ -143,7 +143,7 @@ export function useVaidyaQuestions() {
     async (questionId: string) => {
       if (!userId) return false;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("vaidya_questions")
         .update({ is_resolved: true, updated_at: new Date().toISOString() })
         .eq("id", questionId)
@@ -175,7 +175,7 @@ export function useVaidyaAnswers(questionId: string | undefined) {
     const { data: session } = await supabase.auth.getSession();
     setUserId(session.session?.user.id ?? null);
 
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("vaidya_answers")
       .select("*")
       .eq("question_id", questionId)
@@ -188,13 +188,13 @@ export function useVaidyaAnswers(questionId: string | undefined) {
     // Enrich with author names
     const userIds = [...new Set(aList.map((a) => a.user_id))];
     if (userIds.length > 0) {
-      const { data: profiles } = await (supabase as any)
+      const { data: profiles } = await (supabase)
         .from("student_profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
 
       const nameMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
+      (profiles || []).forEach((p) => {
         nameMap[p.user_id] = p.full_name;
       });
       aList.forEach((a) => {
@@ -214,7 +214,7 @@ export function useVaidyaAnswers(questionId: string | undefined) {
     async (content: string) => {
       if (!userId || !questionId) return null;
 
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("vaidya_answers")
         .insert({ question_id: questionId, user_id: userId, content })
         .select()
@@ -231,7 +231,7 @@ export function useVaidyaAnswers(questionId: string | undefined) {
 
   const deleteAnswer = useCallback(
     async (answerId: string) => {
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("vaidya_answers")
         .delete()
         .eq("id", answerId)

@@ -72,7 +72,7 @@ export default function SpineFollowUpRules() {
           .limit(6);
         if (data && data.length > 0) {
           const ruleNames = ["Day 1 Check-in", "Mid-Treatment Encouragement", "Package Ending Reminder", "30-Day Maintenance", "Referral Request", "Missed Appointment"];
-          setLiveDue(data.map((l: any, i: number) => ({
+          setLiveDue(data.map((l, i: number) => ({
             id: l.id,
             patient: l.name || "Patient",
             rule: ruleNames[i % ruleNames.length],

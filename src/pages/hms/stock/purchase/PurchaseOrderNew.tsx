@@ -25,7 +25,7 @@ const PurchaseOrderNew = () => {
   }, []);
 
   const loadWardStores = async () => {
-    const { data } = await (supabase as any)
+    const { data } = await (supabase)
       .from("hms_ward_stores")
       .select("id, ward_name")
       .eq("is_active", true);
@@ -51,7 +51,7 @@ const PurchaseOrderNew = () => {
         ? wardStores.find(s => s.id !== toStoreId)?.id || toStoreId
         : toStoreId;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .insert({
           from_store_id: fromStoreId,

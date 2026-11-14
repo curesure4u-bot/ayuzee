@@ -68,7 +68,7 @@ const HrmsHolidays = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: err } = await (supabase as any)
+      const { data, error: err } = await (supabase)
         .from("hrms_holidays")
         .select("*")
         .eq("is_active", true)
@@ -115,7 +115,7 @@ const HrmsHolidays = () => {
       return;
     }
 
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hrms_holidays")
       .insert({
         name: formName,
@@ -138,7 +138,7 @@ const HrmsHolidays = () => {
 
   // Delete holiday
   const handleDelete = async (id: string) => {
-    const { error } = await (supabase as any)
+    const { error } = await (supabase)
       .from("hrms_holidays")
       .update({ is_active: false })
       .eq("id", id);

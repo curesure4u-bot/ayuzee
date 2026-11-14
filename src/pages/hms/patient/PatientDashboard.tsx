@@ -84,15 +84,15 @@ const PatientDashboard = () => {
   const loadStats = async () => {
     try {
       const [{ count: triageCount }, { count: noshowCount }, { data: advances }, { count: cardCount }] = await Promise.all([
-        (supabase as any).from("hms_triage_records").select("*", { count: "exact", head: true }),
-        (supabase as any).from("hms_noshow_records").select("*", { count: "exact", head: true }),
-        (supabase as any).from("hms_patient_advances").select("amount"),
-        (supabase as any).from("hms_patient_cards").select("*", { count: "exact", head: true }),
+        (supabase).from("hms_triage_records").select("*", { count: "exact", head: true }),
+        (supabase).from("hms_noshow_records").select("*", { count: "exact", head: true }),
+        (supabase).from("hms_patient_advances").select("amount"),
+        (supabase).from("hms_patient_cards").select("*", { count: "exact", head: true }),
       ]);
       setStats({
         triageCount: triageCount || 0,
         noshowCount: noshowCount || 0,
-        advanceTotal: (advances || []).reduce((s: number, a: any) => s + (a.amount || 0), 0),
+        advanceTotal: (advances || []).reduce((s: number, a) => s + (a.amount || 0), 0),
         cardCount: cardCount || 0,
       });
     } catch (err) {

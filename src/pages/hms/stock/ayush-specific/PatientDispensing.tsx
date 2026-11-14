@@ -24,7 +24,7 @@ export default function PatientDispensing() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stock_items(product_name)")
         .in("consumption_type", ["patient_use", "therapy_use"])
@@ -34,7 +34,7 @@ export default function PatientDispensing() {
 
       // Group by patient (extracted from notes)
       const patientMap: Record<string, { total: number; amount: number; medicines: Set<string>; lastDate: string }> = {};
-      (data || []).forEach((row: any) => {
+      (data || []).forEach((row) => {
         const match = (row.notes || "").match(/Patient:\s*([^.]+)/i);
         const name = match ? match[1].trim() : "Walk-in";
         const product = row.hms_ward_stock_items?.product_name || "Unknown";

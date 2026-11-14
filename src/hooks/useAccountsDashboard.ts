@@ -119,14 +119,14 @@ export const useAccountsDashboard = (period: string = "this-month"): AccountsDas
       const todayStr = today.toISOString().split("T")[0];
 
       // Fetch revenue from mis_daily_collection (this month)
-      const { data: collections, error: collErr } = await (supabase as any)
+      const { data: collections, error: collErr } = await (supabase)
         .from("mis_daily_collection")
         .select("amount, payment_mode, department")
         .gte("collection_date", monthStart)
         .lte("collection_date", todayStr);
 
       // Fetch expenses this month
-      const { data: expenses, error: expErr } = await (supabase as any)
+      const { data: expenses, error: expErr } = await (supabase)
         .from("hms_expense_entries")
         .select("amount, category")
         .gte("expense_date", monthStart)
@@ -149,12 +149,12 @@ export const useAccountsDashboard = (period: string = "this-month"): AccountsDas
       }
 
       // Calculate revenue from collections
-      const collectionTotal = (collections || []).reduce((s: number, c: any) => s + (Number(c.amount) || 0), 0);
-      const apptTotal = (apptFees || []).reduce((s: number, a: any) => s + (Number(a.fee) || 0), 0);
+      const collectionTotal = (collections || []).reduce((s: number, c) => s + (Number(c.amount) || 0), 0);
+      const apptTotal = (apptFees || []).reduce((s: number, a) => s + (Number(a.fee) || 0), 0);
       const totalRevenue = collectionTotal > 0 ? collectionTotal : apptTotal;
 
       // Calculate expenses
-      const totalExpenses = (expenses || []).reduce((s: number, e: any) => s + (Number(e.amount) || 0), 0);
+      const totalExpenses = (expenses || []).reduce((s: number, e) => s + (Number(e.amount) || 0), 0);
       const netProfit = totalRevenue - totalExpenses;
 
       // If no real data yet, keep mock

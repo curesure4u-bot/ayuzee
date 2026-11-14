@@ -56,7 +56,7 @@ const StudentGamification = () => {
   useEffect(() => {
     (async () => {
       try {
-        const { data } = await (supabase as any)
+        const { data } = await (supabase)
           .from("student_quiz_progress")
           .select("user_id, xp, streak, student_profiles(full_name, college_name)")
           .order("xp", { ascending: false })

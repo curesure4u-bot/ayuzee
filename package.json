@@ -75,7 +75,8 @@
     "typecheck:wallet": "tsc -p tsconfig.wallet.json --noEmit",
     "lint:wallet": "eslint src/features/wallet tests/database/wallet.native.test.ts",
     "test:wallet:local": "vitest run --config vitest.wallet-native.config.ts",
-    "review:features": "node scripts/feature-review.mjs"
+    "review:features": "node scripts/feature-review.mjs",
+    "reconcile:legacy:dry-run": "node scripts/reconcile-legacy-funds.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.2",

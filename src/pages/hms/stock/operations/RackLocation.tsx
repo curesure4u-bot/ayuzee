@@ -46,7 +46,7 @@ const RackLocation = () => {
   const loadItems = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_items")
         .select("id, product_name, product_category, quantity_available, min_stock_level, batch_number")
         .gt("quantity_available", 0)
@@ -54,7 +54,7 @@ const RackLocation = () => {
 
       if (error) throw error;
 
-      setItems((data || []).map((item: any, idx: number) => {
+      setItems((data || []).map((item, idx: number) => {
         const loc = getRack(item.product_category, idx);
         return {
           ...item,

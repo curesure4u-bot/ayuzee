@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.app.json","compilerOptions":{"strict":true,"types":["node","vitest/globals"]},"include":["src/vite-env.d.ts","src/features/profiles/**/*","supabase/review-candidates/professional-service/**/*"]}

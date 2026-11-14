@@ -130,12 +130,12 @@ export default function AdminAuditLog() {
   const PAGE_SIZE = 50;
 
   const fetchStats = async () => {
-    const { count: total } = await (supabase as any)
+    const { count: total } = await (supabase)
       .from("platform_audit_log")
       .select("*", { count: "exact", head: true });
     setTotalCount(total || 0);
 
-    const { count: critical } = await (supabase as any)
+    const { count: critical } = await (supabase)
       .from("platform_audit_log")
       .select("*", { count: "exact", head: true })
       .eq("severity", "critical");
@@ -143,7 +143,7 @@ export default function AdminAuditLog() {
 
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
-    const { count: today } = await (supabase as any)
+    const { count: today } = await (supabase)
       .from("platform_audit_log")
       .select("*", { count: "exact", head: true })
       .gte("created_at", todayStart.toISOString());
@@ -152,7 +152,7 @@ export default function AdminAuditLog() {
 
   const fetchEntries = async (pageNum: number, append = false) => {
     setLoading(true);
-    let query = (supabase as any)
+    let query = (supabase)
       .from("platform_audit_log")
       .select("*")
       .order("created_at", { ascending: false })

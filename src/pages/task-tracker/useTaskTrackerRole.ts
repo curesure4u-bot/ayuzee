@@ -34,7 +34,7 @@ export function useTaskTrackerRole(): { role: RoleContext; isLoading: boolean } 
           return;
         }
 
-        const { data: roles } = await (supabase as any)
+        const { data: roles } = await (supabase)
           .from("user_roles")
           .select("role")
           .eq("user_id", userId);

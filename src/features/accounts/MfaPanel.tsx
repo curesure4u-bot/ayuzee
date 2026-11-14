@@ -1,0 +1,22 @@
+import { useState, type FormEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import type { MfaSource } from './mfa';
+import '../profiles/profiles.css';
+export function MfaPanel({ source, contextKey }: { source: MfaSource; contextKey: string }) {
+  const state = useQuery({ queryKey: ['account', 'mfa', contextKey], queryFn: () => source.status(), retry: false, gcTime: 0 });
+  const [enrollment, setEnrollment] = useState<Awaited<ReturnType<MfaSource['enroll']>> | null>(null);
+  const [code, setCode] = useState(''), [selected, setSelected] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
+  const [confirmRemoval, setConfirmRemoval] = useState('');
+  async function run(work: () => Promise<void>) { if (busy) return; setBusy(true); setError(''); setNotice(''); try { await work(); } catch { setError('The security request could not be confirmed. Retry or contact Ayuzee if you have lost your authenticator.'); } finally { setCode(''); setBusy(false); } }
+  async function verify(event: FormEvent) { event.preventDefault(); await run(async () => { await source.verify(enrollment?.id ?? selected, code); setEnrollment(null); await state.refetch(); setNotice('Authenticator verification completed. Sensitive actions will check your current access again.'); }); }
+  const verified = state.data?.factors.filter(item => item.verified) ?? [];
+  return <section className="profile-panel" aria-label="Authenticator security"><h2>Authenticator security</h2><p>Professional reviews and other sensitive actions require an authenticator code. Normal patient sign-in remains email and password.</p>
+    {state.isFetching ? <p role="status">Checking account security…</p> : state.isError ? <div role="alert"><p>Account security could not be checked.</p><button onClick={() => { void state.refetch(); }}>Retry security check</button></div> : state.data && <>
+      <p>Current session: {state.data.current === 'aal2' ? 'Second factor verified' : 'Password or email verified; second factor still required for sensitive actions'}.</p>
+      {enrollment ? <div><h3>Set up your authenticator</h3><p>Add this account in your authenticator app, then enter its six-digit code. Keep the setup key private.</p><img src={enrollment.qr} alt="Authenticator setup QR code" width={220} height={220}/><details><summary>Enter a setup key manually</summary><code style={{ overflowWrap: 'anywhere' }}>{enrollment.secret}</code></details></div> : verified.length === 0 ? <button disabled={busy} onClick={() => { void run(async () => { setEnrollment(await source.enroll()); }); }}>Set up authenticator</button> : <label>Authenticator<select value={selected} onChange={event => setSelected(event.target.value)}><option value="" disabled>Choose an authenticator</option>{verified.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+      {(enrollment || verified.length > 0 && state.data.current !== 'aal2') && <form onSubmit={verify}><fieldset disabled={busy}><legend>Verify authenticator</legend><label>Six-digit authenticator code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} value={code} required onChange={event => setCode(event.target.value.replace(/[^0-9]/g, ''))}/></label><button type="submit" disabled={!enrollment && !selected}>Verify code</button></fieldset></form>}
+      {enrollment && <button disabled={busy} onClick={() => { void run(async () => { await source.remove(enrollment.id); setEnrollment(null); }); }}>Cancel setup</button>}
+      {state.data.current === 'aal2' && verified.map(item => <div key={item.id}><button disabled={busy} onClick={() => setConfirmRemoval(item.id)}>Remove {item.name}</button>{confirmRemoval === item.id && <div><p>Removing this authenticator blocks sensitive actions until another verified authenticator is available.</p><button disabled={busy} onClick={() => { void run(async () => { await source.remove(item.id); setConfirmRemoval(''); await state.refetch(); setNotice('Authenticator removed. Sensitive access must be verified again.'); }); }}>Confirm authenticator removal</button><button disabled={busy} onClick={() => setConfirmRemoval('')}>Keep authenticator</button></div>}</div>)}
+    </>}{busy && <p role="status">Updating account security…</p>}{error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
+  </section>;
+}

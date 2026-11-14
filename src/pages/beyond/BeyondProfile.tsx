@@ -90,13 +90,13 @@ const BeyondProfile = () => {
     const userId = session.session.user.id;
 
     const [profRes, xpRes, coinRes, badgeRes, streakRes, lessonRes, bookRes] = await Promise.all([
-      (supabase as any).from("beyond_profiles").select("*").eq("user_id", userId).maybeSingle(),
-      (supabase as any).from("beyond_user_xp").select("total_xp, current_level, level_title").eq("user_id", userId).maybeSingle(),
-      (supabase as any).from("beyond_coin_balance").select("balance").eq("user_id", userId).maybeSingle(),
-      (supabase as any).from("beyond_user_badges").select("id").eq("user_id", userId),
-      (supabase as any).from("beyond_streaks").select("longest_count").eq("user_id", userId),
-      (supabase as any).from("beyond_lesson_completions").select("id").eq("user_id", userId),
-      (supabase as any).from("beyond_reading_logs").select("id").eq("user_id", userId).eq("status", "finished"),
+      (supabase).from("beyond_profiles").select("*").eq("user_id", userId).maybeSingle(),
+      (supabase).from("beyond_user_xp").select("total_xp, current_level, level_title").eq("user_id", userId).maybeSingle(),
+      (supabase).from("beyond_coin_balance").select("balance").eq("user_id", userId).maybeSingle(),
+      (supabase).from("beyond_user_badges").select("id").eq("user_id", userId),
+      (supabase).from("beyond_streaks").select("longest_count").eq("user_id", userId),
+      (supabase).from("beyond_lesson_completions").select("id").eq("user_id", userId),
+      (supabase).from("beyond_reading_logs").select("id").eq("user_id", userId).eq("status", "finished"),
     ]);
 
     if (profRes.data) {
@@ -115,7 +115,7 @@ const BeyondProfile = () => {
       setProfile((p) => ({ ...p, full_name: session.session!.user.email?.split("@")[0] || "" }));
     }
 
-    const bestStreak = (streakRes.data || []).reduce((max: number, s: any) => Math.max(max, s.longest_count || 0), 0);
+    const bestStreak = (streakRes.data || []).reduce((max: number, s) => Math.max(max, s.longest_count || 0), 0);
 
     setStats({
       totalXp: xpRes.data?.total_xp || 0,
@@ -137,7 +137,7 @@ const BeyondProfile = () => {
     const { data: session } = await supabase.auth.getSession();
     if (!session.session) { setSaving(false); return; }
 
-    await (supabase as any).from("beyond_profiles").upsert({
+    await (supabase).from("beyond_profiles").upsert({
       user_id: session.session.user.id,
       full_name: profile.full_name,
       career_stage: profile.career_stage,

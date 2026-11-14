@@ -29,7 +29,7 @@ export default function VendorRating() {
   const loadVendors = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_stock_transfers")
         .select("*")
         .ilike("transfer_reason", "%supplier%")
@@ -38,7 +38,7 @@ export default function VendorRating() {
       if (error) throw error;
 
       const vendorMap: Record<string, { total: number; received: number }> = {};
-      (data || []).forEach((t: any) => {
+      (data || []).forEach((t) => {
         const match = (t.transfer_reason || "").match(/supplier:\s*(\w+)/i);
         const name = match ? match[1].toUpperCase() : "UNKNOWN";
         if (!vendorMap[name]) vendorMap[name] = { total: 0, received: 0 };

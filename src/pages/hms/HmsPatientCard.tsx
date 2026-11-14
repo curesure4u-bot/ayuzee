@@ -57,7 +57,7 @@ const HmsPatientCard = () => {
   const loadPatientCard = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_patient_cards")
         .select("*")
         .limit(1)
@@ -108,7 +108,7 @@ const HmsPatientCard = () => {
   const handleSearch = async () => {
     if (!searchPhone.trim()) return toast.error("Enter phone number to search");
     try {
-      const { data } = await (supabase as any)
+      const { data } = await (supabase)
         .from("hms_patient_cards")
         .select("*")
         .or(`phone.eq.${searchPhone},uhid.eq.${searchPhone}`)

@@ -35,11 +35,11 @@ export function useStockGrn() {
   const createPurchaseOrder = async (params: CreatePoParams) => {
     const { data: session } = await supabase.auth.getSession();
     const uid = session.session?.user?.id;
-    const { data: poNumber } = await (supabase as any).rpc("generate_po_number");
+    const { data: poNumber } = await (supabase).rpc("generate_po_number");
 
     const totalAmount = params.items.reduce((s, i) => s + i.quantity * i.rate, 0);
 
-    const { data: po, error } = await (supabase as any)
+    const { data: po, error } = await (supabase)
       .from("hms_purchase_orders")
       .insert({
         po_number: poNumber || `PO-${Date.now()}`,
@@ -63,12 +63,12 @@ export function useStockGrn() {
   const createGrn = async (params: CreateGrnParams) => {
     const { data: session } = await supabase.auth.getSession();
     const uid = session.session?.user?.id;
-    const { data: grnNumber } = await (supabase as any).rpc("generate_grn_number");
+    const { data: grnNumber } = await (supabase).rpc("generate_grn_number");
 
     const totalAmount = params.items.reduce((s, i) => s + i.received_qty * i.purchase_rate, 0);
 
     // Insert GRN header
-    const { data: grn, error: grnError } = await (supabase as any)
+    const { data: grn, error: grnError } = await (supabase)
       .from("hms_grn")
       .insert({
         grn_number: grnNumber || `GRN-${Date.now()}`,
@@ -102,7 +102,7 @@ export function useStockGrn() {
       total: item.received_qty * item.purchase_rate,
     }));
 
-    const { error: itemsError } = await (supabase as any)
+    const { error: itemsError } = await (supabase)
       .from("hms_grn_items")
       .insert(lineItems);
 
@@ -112,14 +112,14 @@ export function useStockGrn() {
     for (const item of params.items) {
       if (item.product_id) {
         // Increment current_stock
-        const { data: prod } = await (supabase as any)
+        const { data: prod } = await (supabase)
           .from("hms_stock_products")
           .select("current_stock")
           .eq("id", item.product_id)
           .single();
 
         if (prod) {
-          await (supabase as any)
+          await (supabase)
             .from("hms_stock_products")
             .update({
               current_stock: (prod.current_stock || 0) + item.received_qty + (item.free_qty || 0),
@@ -132,7 +132,7 @@ export function useStockGrn() {
 
     // Update PO status if linked
     if (params.po_id) {
-      await (supabase as any)
+      await (supabase)
         .from("hms_purchase_orders")
         .update({ status: "fully_received", updated_at: new Date().toISOString() })
         .eq("id", params.po_id);
@@ -142,7 +142,7 @@ export function useStockGrn() {
   };
 
   const getProducts = async (branch = "Main Branch", search?: string) => {
-    let query = (supabase as any)
+    let query = (supabase)
       .from("hms_stock_products")
       .select("*")
       .eq("branch", branch)

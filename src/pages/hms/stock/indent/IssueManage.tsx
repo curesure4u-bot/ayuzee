@@ -34,7 +34,7 @@ const IssueManage = () => {
   const loadIssues = async () => {
     setLoading(true);
     try {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await (supabase)
         .from("hms_ward_consumption_log")
         .select("*, hms_ward_stores(ward_name), hms_ward_stock_items(product_name)")
         .in("consumption_type", ["patient_use", "therapy_use"])
@@ -43,11 +43,11 @@ const IssueManage = () => {
       if (error) throw error;
 
       // Filter to only "Issue" entries (from notes)
-      const issueRecords = (data || []).filter((row: any) =>
+      const issueRecords = (data || []).filter((row) =>
         (row.notes || "").toLowerCase().includes("issue to")
       );
 
-      setRecords(issueRecords.map((row: any) => ({
+      setRecords(issueRecords.map((row) => ({
         ...row,
         store_name: row.hms_ward_stores?.ward_name || "—",
         product_name: row.hms_ward_stock_items?.product_name || "—",
