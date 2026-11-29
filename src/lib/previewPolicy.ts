@@ -1,5 +1,5 @@
 import indexableRoutes from './indexableRoutes.json';
-export const informationalRoutes: readonly string[] = indexableRoutes;
+export const informationalRoutes: readonly string[] = [...indexableRoutes, "/coming-soon"];
 
 export function previewForPath(pathname: string): string | null {
   let path: string;

@@ -27,6 +27,16 @@ describe('legacy entrypoints and shared navigation', () => {
     expect(mayEnterRoute(identity(['super_admin']),'/hms/clinical')).toBe(false);
     expect(mayEnterRoute(identity(['doctor']),'/workspace/doctor/patient.records')).toBe(false);
   });
+  it('classifies staff commerce routes before the public product matcher', () => {
+    expect(mayEnterRoute(null, '/shop/synthetic-product')).toBe(true);
+    expect(mayEnterRoute(null, '/checkout/orders')).toBe(false);
+    expect(mayEnterRoute(identity(['patient']), '/checkout/orders')).toBe(true);
+    expect(mayEnterRoute(identity(['patient']), '/shop/manage')).toBe(false);
+    expect(mayEnterRoute(identity(['manufacturer']), '/shop/manage')).toBe(true);
+    expect(mayEnterRoute(identity(['manufacturer']), '/shop/fulfilment')).toBe(false);
+    expect(mayEnterRoute(identity(['orders_admin']), '/shop/fulfilment')).toBe(true);
+    expect(mayEnterRoute(identity(['orders_admin']), '/shop/refunds')).toBe(true);
+  });
   it('checks every registered route and keeps unknown legacy paths contained', () => {
     expect(inventory.count).toBeGreaterThan(1000);
     for(const pattern of inventory.paths){const path=pattern.replace(/:[^/]+/g,'synthetic-id').replace('*','synthetic-unknown');const policy=routePolicy(path);expect(['public','account','roles','hospital','contained']).toContain(policy.kind);if(policy.kind!=='public')expect(mayEnterRoute(null,path),pattern).toBe(false);}

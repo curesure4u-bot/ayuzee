@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checks, runBuild, validateNetlifyContext, validatePublicEnvironment } from './netlify-build.mjs';
+import { checks, resolveBuildEnvironment, runBuild, validateNetlifyContext, validatePublicEnvironment } from './netlify-build.mjs';
 
 const env = { VITE_SUPABASE_URL: 'https://syntheticproject.supabase.co', VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_synthetic' };
 const jwt = claims => ['header', Buffer.from(JSON.stringify(claims)).toString('base64url'), 'signature'].join('.');
@@ -65,6 +65,9 @@ test('Netlify builds require an explicit target and deny production credentials 
   const production = { ...env, NETLIFY: 'true', CONTEXT: 'production',
     AYUZEE_PRODUCTION_SUPABASE_REF: 'syntheticproject' };
   assert.deepEqual(validateNetlifyContext(production), []);
+  assert.ok(validateNetlifyContext({
+    ...production, VITE_AYUZEE_STAGING_DIRECTORY_ORIGIN: production.VITE_SUPABASE_URL,
+  }).length);
   assert.ok(validateNetlifyContext({ ...production, VITE_SUPABASE_URL: 'https://other.supabase.co' }).length);
   assert.ok(validateNetlifyContext({ ...production, CONTEXT: undefined }).length);
   for (const context of ['deploy-preview', 'branch-deploy', 'preview-server']) {
@@ -83,4 +86,20 @@ test('Netlify builds require an explicit target and deny production credentials 
       });
     }
   }
+});
+
+test('preview-only settings leave production inputs intact and resolve a separate public project', () => {
+  const production = { ...env, NETLIFY: 'true', CONTEXT: 'production',
+    AYUZEE_PRODUCTION_SUPABASE_REF: 'syntheticproject',
+    AYUZEE_STAGING_SUPABASE_REF: 'staging',
+    AYUZEE_STAGING_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_staging' };
+  assert.deepEqual(resolveBuildEnvironment(production), production);
+  const preview = { ...production, CONTEXT: 'deploy-preview' };
+  runBuild(preview, (_script, buildEnv) => {
+    assert.equal(buildEnv.VITE_SUPABASE_URL, 'https://staging.supabase.co');
+    assert.equal(buildEnv.VITE_SUPABASE_PUBLISHABLE_KEY, 'sb_publishable_staging');
+    return { status: 0 };
+  });
+  assert.throws(() => runBuild({ ...preview, AYUZEE_STAGING_SUPABASE_REF: undefined },
+    () => assert.fail('Build started')), /AYUZEE_STAGING_SUPABASE_REF/);
 });

@@ -53,6 +53,9 @@ export function validatePublicEnvironment(env) {
 }
 
 export function validateNetlifyContext(env) {
+  if (env.VITE_AYUZEE_STAGING_DIRECTORY_ORIGIN) {
+    return ['The staging directory origin must be derived by the Netlify build.'];
+  }
   if (env.NETLIFY !== 'true') return [];
   const productionRef = env.AYUZEE_PRODUCTION_SUPABASE_REF;
   if (!/^[a-z0-9]+$/.test(productionRef ?? '')) {
@@ -71,6 +74,9 @@ export function validateNetlifyContext(env) {
       !matchesProjectOrigin(env.VITE_SUPABASE_URL, stagingRef)) {
     problems.push('Netlify previews require AYUZEE_STAGING_SUPABASE_REF and its matching non-production VITE_SUPABASE_URL.');
   }
+  if (!env.VITE_SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_')) {
+    problems.push('Netlify previews require a Supabase publishable key.');
+  }
   const runtimeCredentials = [
     'SUPABASE_SERVICE_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'GEMINI_API_KEY',
     'TELEGRAM_BOT_TOKEN', 'WHATSAPP_TOKEN', 'WHATSAPP_ACCESS_TOKEN',
@@ -87,16 +93,29 @@ function matchesProjectOrigin(url, ref) {
 }
 
 export const checks = [
-  'schema:check', 'test:hosting', 'test:phase0', 'check:functions', 'test:phase1', 'test',
+  'schema:check', 'test:hosting', 'test:phase0', 'check:functions', 'test:phase1', 'test:hms-appointments', 'test',
   'lint:phase0', 'lint:phase1', 'lint:directory', 'lint:access', 'typecheck:preview', 'typecheck:accounts', 'typecheck:directory', 'typecheck:access', 'progress:check',
   'typecheck:config', 'typecheck:app', 'audit:deps',
 ];
 
+export function resolveBuildEnvironment(env) {
+  if (env.NETLIFY !== 'true' || !env.AYUZEE_STAGING_SUPABASE_PUBLISHABLE_KEY ||
+      !['deploy-preview', 'branch-deploy', 'preview-server'].includes(env.CONTEXT)) {
+    return env;
+  }
+  return {
+    ...env,
+    VITE_SUPABASE_URL: `https://${env.AYUZEE_STAGING_SUPABASE_REF}.supabase.co`,
+    VITE_SUPABASE_PUBLISHABLE_KEY: env.AYUZEE_STAGING_SUPABASE_PUBLISHABLE_KEY,
+  };
+}
+
 export function runBuild(env, run) {
+  env = resolveBuildEnvironment(env);
   const problems = [...validatePublicEnvironment(env), ...validateNetlifyContext(env)];
   if (problems.length) throw new Error(problems.join('\n'));
   for (const script of [...checks, 'build']) {
-    const result = run(script);
+    const result = run(script, env);
     if (result.error || result.signal || result.status !== 0) {
       throw new Error(`Release stopped at ${script}; no subsequent build step was run.`);
     }
@@ -107,8 +126,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const root = fileURLToPath(new URL('../', import.meta.url));
     const env = { ...loadEnv('production', root, ''), ...process.env };
-    runBuild(env, script => spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', script], {
-      cwd: root, env, stdio: 'inherit', timeout: 10 * 60 * 1000,
+    runBuild(env, (script, buildEnv) => spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', script], {
+      cwd: root,
+      env: {
+        ...buildEnv,
+        ...(script === 'build' && env.NETLIFY === 'true' && env.CONTEXT !== 'production' && {
+          VITE_AYUZEE_STAGING_DIRECTORY_ORIGIN: `https://${env.AYUZEE_STAGING_SUPABASE_REF}.supabase.co`,
+        }),
+      },
+      stdio: 'inherit', timeout: 10 * 60 * 1000,
     }));
   } catch (error) {
     // Values, child environments and provider responses must never be logged here.

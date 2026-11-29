@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import ComingSoon from "./ComingSoon";
 import { PreviewForm } from "./PreviewForm";
 import { PublicPreviewHome } from "./PublicPreviewHome";
 import { PublicPreviewNav } from "./PublicPreviewNav";
@@ -47,6 +48,18 @@ describe("public preview safety", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Welcome to Ayuzee");
     expect(screen.getByText(/services are not available yet/i)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /book|check delivery|add to cart/i })).not.toBeInTheDocument();
+  });
+
+  it("opens Coming Soon without enabling an integration action", () => {
+    render(<MemoryRouter><FeaturePreviewBoundary><PublicPreviewNav /><Routes>
+      <Route path="/" element={<p>Home</p>} />
+      <Route path="/coming-soon" element={<ComingSoon />} />
+    </Routes></FeaturePreviewBoundary></MemoryRouter>);
+    fireEvent.click(screen.getByRole("link", { name: "Coming Soon" }));
+    expect(screen.getByRole("heading", { name: "Coming Soon", level: 1 })).toBeInTheDocument();
+    expect(screen.getByText("Website help chatbot")).toBeInTheDocument();
+    expect(screen.getByText("WhatsApp automation")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("does not initialize account hooks for hidden legacy navigation", () => {

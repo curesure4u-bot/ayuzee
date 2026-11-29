@@ -65,11 +65,11 @@
 ## Repository and implementation rules
 
 - Reuse this canonical checkout, recorded in `phase-0-code-handover.md`:
-  `/Users/sai/Codex/2026-10-14/alright-im-fine-with-the-plan/work/ayuzee`.
+  `/Users/sai/Codex/Ayuzee/repo`.
   Repository `curesure4u-bot/ayuzee`; branch `Sai-Branch`. Check branch/status
   before editing. Do not create duplicate clones, reset changes or switch branches.
 - Keep work and generated artifacts under `/Users/sai/Codex`. The canonical
-  handover is `/Users/sai/Codex/Ayuzee-Project-Handover`. If checkout access is
+  handover is `/Users/sai/Codex/Ayuzee/handover`. If checkout access is
   unavailable, explain and pause file creation instead of creating elsewhere.
 - Preserve all existing files/changes unless an authorized edit or reviewed
   cleanup calls for changing them; archive recovery copies before removals.
@@ -133,7 +133,7 @@
   is isolated-fixture covered, not proved against the older local enum or live.
 - Use the pinned CLI and inspect `--help`; never use remote flags for local tests.
   CLI state belongs under the existing handover:
-  `SUPABASE_HOME=/Users/sai/Codex/Ayuzee-Project-Handover/work/phase0-2-2026-11-04/cli-state`,
+  `SUPABASE_HOME=/Users/sai/Codex/Ayuzee/handover/work/phase0-2-2026-11-04/cli-state`,
   with `DO_NOT_TRACK=1` and `SUPABASE_NO_UPDATE_NOTIFIER=1`. Never redefine HOME.
 - Automatic approval review rejected a hosted role-metadata lookup under the
   local-only restriction and an earlier bulk hosted implementation export.

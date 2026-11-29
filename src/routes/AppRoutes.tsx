@@ -2,6 +2,8 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { RouteFallback } from "@/components/common/PageLoader";
 import * as P from "@/routes/lazyPages";
+import { stagingDirectoryEnabled } from "@/lib/stagingDirectory";
+const StagingDoctorDetail = lazy(() => import('@/features/professionals/StagingDoctorDetail'));
 const Workspace = lazy(() => import('@/features/access/Workspace'));
 // Route guards may initialize account services; public pages and inert previews
 // must load without importing a configured live client.
@@ -24,6 +26,7 @@ export const AppRoutes = () => (
             <Route path="/astg/musculoskeletal" element={withSuspense(<P.MusculoskeletalReference />)} />
             <Route path="/astg/musculoskeletal/:id" element={withSuspense(<P.MusculoskeletalDiseaseDetail />)} />
             <Route path="/about-us" element={withSuspense(<P.AboutUs />)} />
+            <Route path="/coming-soon" element={withSuspense(<P.ComingSoon />)} />
             <Route path="/contact" element={withSuspense(<P.Contact />)} />
             <Route path="/press" element={withSuspense(<P.Press />)} />
             <Route path="/refund-policy" element={withSuspense(<P.RefundPolicy />)} />
@@ -134,7 +137,7 @@ export const AppRoutes = () => (
             <Route path="/consultation/:id/summary" element={withSuspense(<P.ConsultationSummary />)} />
             <Route path="/referral" element={withSuspense(<P.Referral />)} />
             <Route path="/doctors" element={withSuspense(<P.Doctors />)} />
-            <Route path="/doctors/:id" element={withSuspense(<P.DoctorDetail />)} />
+            <Route path="/doctors/:id" element={withSuspense(stagingDirectoryEnabled ? <StagingDoctorDetail /> : <P.DoctorDetail />)} />
             <Route path="/clinics" element={withSuspense(<P.Clinics />)} />
             <Route path="/offers" element={withSuspense(<P.Offers />)} />
             <Route path="/search" element={withSuspense(<P.Search />)} />

@@ -65,6 +65,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:phase1
+      - run: npm run test:hms-appointments
       - run: npm run typecheck:accounts
       - run: npm run lint:phase1
       - run: npm run typecheck:access

@@ -9,6 +9,11 @@ export function routePolicy(input: string): RoutePolicy {
   if (path.includes('\\') || Array.from(path).some(character => character.charCodeAt(0) < 32)) return { kind: 'contained' };
   if (informationalRoutes.includes(path) || path === '/guides' || /^\/guides\/[a-z0-9-]+$/.test(path) || path === '/blog' || /^\/learning\/blogs(?:\/[^/]+)?$/.test(path) || /^\/doctors(?:\/[^/]+)?$/.test(path)) return { kind: 'public' };
   if (/^\/(?:auth(?:\/callback)?|login|reset-password)$/.test(path) || /^\/(?:doctor|student|therapist|venue|provider|manufacturer|admin|hms)\/auth$/.test(path)) return { kind: 'public' };
+  if (path === '/shop/manage') return { kind: 'roles', roles: ['manufacturer', 'product_admin', 'admin', 'super_admin'] };
+  if (path === '/shop/fulfilment' || path === '/shop/refunds') {
+    return { kind: 'roles', roles: ['orders_admin', 'admin', 'super_admin'] };
+  }
+  if (['/shop/resolution', '/shop/prescription', '/shop/prescription-cart', '/checkout/orders'].includes(path)) return { kind: 'account' };
   if (/^\/shop(?:\/(?:orders|track|checkout|cart|prescriptions))(?:\/|$)/.test(path)) return { kind: 'account' };
   if (/^\/shop(?:\/[^/]+){0,2}$/.test(path)) return { kind: 'public' };
   if (path === '/learning' || /^\/learning\/courses\/[^/]+\/quiz$/.test(path)) return { kind: 'account' };

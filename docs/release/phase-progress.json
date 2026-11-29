@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-14",
+  "updated": "2026-11-29",
   "branch": "Sai-Branch",
   "hostedAccess": "The original production access and onboarding repairs are verified. The Netlify site is a CLI deploy without a linked Git repository or source commit. The isolated Free Supabase project Ayuzee Staging now has the account, community, catalog and checkout candidates. Staging account isolation, sessions, community isolation, interactions, moderation, in-app notifications and unpaid orders passed hosted checks. Provider acceptance and the hosted browser release remain open.",
   "countingRule": "Counts are equally counted checklist criteria, not effort estimates or a claim of production readiness. Local source/fixture verification and hosted acceptance are counted separately. A phase closes only when every criterion and its exit condition is verified.",
@@ -808,7 +808,7 @@
     {
       "id": 5,
       "name": "Bookings and consultations",
-      "status": "Pending; no booking action enabled by workspace cards."
+      "status": "Reception booking, check-in and cancellation pass the isolated database review. The reception UI exercises the same transitions with sample data. Native Auth/PostgREST, competing requests and hosted acceptance remain open."
     },
     {
       "id": 6,
@@ -818,7 +818,7 @@
     {
       "id": 7,
       "name": "Tools and integrations",
-      "status": "Pending; each tool requires its own capability and direct API tests."
+      "status": "Optional integrations are listed on the local Coming Soon page. Provider and API acceptance remain open."
     },
     {
       "id": 8,
@@ -826,7 +826,7 @@
       "status": "Pending; whole-system role and capacity acceptance is not inferred from local tests."
     }
   ],
-  "executionStatus": "The expanded local plan has **15 of 29 work packages verified**. R1 is **4/10**, R2 is **3/9** and R3 is **8/10**. The original local checklist is **44/44**.\n\nThe combined database baseline replayed twice with matching schema, constraints, indexes, policies and functions. The rollback rehearsal preserved synthetic records when an incompatible relation blocked the forward change. Native Auth tests covered all 17 account roles and 12 hospital roles. Community replies, moderation reports and notifications now support pages beyond the first 50 records.\n\nWorkspace navigation now checks the signed-in account\u2019s current effective roles. Older backend guards still need to apply the same expiry and suspension rules. Lint fell from 1,304 to **1,084 errors** after removing 220 annotations where TypeScript could infer a concrete type. The detailed checklist below lists the remaining work.\n\nHosted acceptance is **9/36**, including seven checks passed in Ayuzee Staging. R4 starts after the remaining local R1\u2013R3 checks pass.",
+  "executionStatus": "The expanded local plan has **15 of 29 work packages verified**. R1 is **4/10**, R2 is **3/9** and R3 is **8/10**. The original local checklist is **44/44**.\n\nThe combined database baseline replayed twice with matching schema, constraints, indexes, policies and functions. The rollback rehearsal preserved synthetic records when an incompatible relation blocked the forward change. Native Auth tests covered all 17 account roles and 12 hospital roles. Community replies, moderation reports and notifications now support pages beyond the first 50 records.\n\nWorkspace navigation now checks the signed-in account\u2019s current effective roles. Older backend guards still need to apply the same expiry and suspension rules. Lint fell from 1,304 to **1,084 errors** after removing 220 annotations where TypeScript could infer a concrete type. The detailed checklist below lists the remaining work.\n\nHosted acceptance is **9/36**, including seven checks passed in Ayuzee Staging. Core HMS and ecommerce are in the staging plan. Reception booking passes isolated database checks and the staging UI works with sample data. The production build target is 15 December 2026. The remaining local and hosted gates are open.",
   "productionPlan": "PRODUCTION_PLAN.md",
   "checkpointEvidence": [
     {
@@ -848,6 +848,14 @@
     {
       "label": "Hosted staging verification",
       "path": "docs/release/hosted-staging-2026-11-14.md"
+    },
+    {
+      "label": "Staging implementation plan",
+      "path": "docs/release/sai-branch-staging-plan.md"
+    },
+    {
+      "label": "Isolated HMS appointment checks",
+      "path": "scripts/hms-appointments.test.mjs"
     }
   ]
 }

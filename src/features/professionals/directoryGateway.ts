@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { DIRECTORY_PAGE_SIZE, directorySearchPattern, readDirectoryFilters, directoryParams } from './directoryModel';
-import type { DirectorySource, DirectoryFilters, DirectoryPage } from './directoryModel';
+import type { DirectorySource, DirectoryFilters, DirectoryPage, PublicDoctor } from './directoryModel';
 
 // Explicit public projection. Never fall back to the private doctors table.
 export const directoryFields = 'id,full_name,specialization,category,city,clinic_name,experience_years,consultation_fee,rating,total_reviews,video_available,in_clinic_available,languages,is_verified,is_approved,public_profile' as const;
@@ -34,15 +34,19 @@ export function createDirectorySource(request: DirectoryRequest): DirectorySourc
       }
       return {
         total: response.count,
-        doctors: parsed.data.map(row => ({
-          id: row.id, name: row.full_name, specialization: row.specialization, category: row.category,
-          city: row.city, clinic: row.clinic_name, experience: row.experience_years,
-          fee: row.consultation_fee, rating: row.rating, reviews: row.total_reviews,
-          video: row.video_available === true, inClinic: row.in_clinic_available === true,
-          languages: row.languages ?? [], verified: row.is_verified === true,
-        })),
+        doctors: parsed.data.map(toPublicDoctor),
       };
     },
+  };
+}
+
+export function toPublicDoctor(row: z.infer<typeof publicDoctorRow>): PublicDoctor {
+  return {
+    id: row.id, name: row.full_name, specialization: row.specialization, category: row.category,
+    city: row.city, clinic: row.clinic_name, experience: row.experience_years,
+    fee: row.consultation_fee, rating: row.rating, reviews: row.total_reviews,
+    video: row.video_available === true, inClinic: row.in_clinic_available === true,
+    languages: row.languages ?? [], verified: row.is_verified === true,
   };
 }
 

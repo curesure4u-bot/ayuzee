@@ -2,11 +2,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { preservedPreviewForPath } from "@/features/previews/resolve";
 import { previewForPath } from "@/lib/previewPolicy";
+import { isStagingDirectoryPath } from "@/lib/stagingDirectory";
 
 export function FeaturePreviewBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const feature = preservedPreviewForPath(pathname);
-  const title = feature?.title ?? previewForPath(pathname);
+  const title = isStagingDirectoryPath(pathname) ? null : feature?.title ?? previewForPath(pathname);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {

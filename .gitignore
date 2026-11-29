@@ -32,3 +32,6 @@ dist-ssr
 .env
 .env.local
 .env.production
+
+# Local hosting builds and staging scratch data
+/.hosting-staging-work/

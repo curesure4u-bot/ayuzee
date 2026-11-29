@@ -5,7 +5,7 @@ import type { publicDoctorRow } from './directoryGateway';
 // Proposed projection contract, deliberately separate from generated live
 // schema types. The 4 November hosted inspection found doctors_public absent.
 // Its migration and direct API tests must pass before releasing the directory.
-type DirectoryDatabase = {
+export type DirectoryDatabase = {
   public: {
     Tables: Record<never, never>;
     Views: { doctors_public: { Row: z.infer<typeof publicDoctorRow>; Relationships: [] } };

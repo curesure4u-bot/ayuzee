@@ -5,6 +5,7 @@ export const lazyPage = <T extends ComponentType<unknown>>(
 ) => lazy(factory);
 
 export const AboutAyuzeePartner = lazyPage(() => import("@/pages/doctor/sections/AboutAyuzeePartner"));
+export const ComingSoon = lazyPage(() => import("@/components/common/ComingSoon"));
 export const AboutUs = lazyPage(() => import("@/pages/AboutUs"));
 export const AcupointsAndUses = lazyPage(() => import("@/pages/treatments/AcupointsAndUses"));
 export const Acupuncture300Diseases = lazyPage(() => import("@/pages/treatments/Acupuncture300Diseases"));

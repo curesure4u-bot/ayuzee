@@ -8,7 +8,7 @@ import type { DirectorySource, PublicDoctor } from './directoryModel';
 const field = 'mt-2 min-h-12 w-full rounded-xl border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 const action = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50';
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 });
-function DoctorCard({ doctor }: { doctor: PublicDoctor }) {
+export function DoctorCard({ doctor, profileLink = true }: { doctor: PublicDoctor; profileLink?: boolean }) {
   const initials = doctor.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
   return <article className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6" aria-label={doctor.name}>
     <div className="flex items-start gap-4">
@@ -32,7 +32,7 @@ function DoctorCard({ doctor }: { doctor: PublicDoctor }) {
       {doctor.video && <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-2 text-primary"><Video aria-hidden="true" className="h-4 w-4" />Video consultations</span>}
       {doctor.inClinic && <span className="rounded-full bg-muted px-3 py-2">In-clinic consultations</span>}
     </div>
-    <Link to={`/doctors/${encodeURIComponent(doctor.id)}`} className={`${action} mt-5 border border-border`}>View profile<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+    {profileLink && <Link to={`/doctors/${encodeURIComponent(doctor.id)}`} className={`${action} mt-5 border border-border`}>View profile<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>}
   </article>;
 }
 

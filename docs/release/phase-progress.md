@@ -1,6 +1,6 @@
 # Ayuzee phase progress
 
-Updated 2026-11-14 · branch `Sai-Branch`.
+Updated 2026-11-29 · branch `Sai-Branch`.
 
 ## Latest verified checkpoint
 
@@ -10,9 +10,9 @@ The combined database baseline replayed twice with matching schema, constraints,
 
 Workspace navigation now checks the signed-in account’s current effective roles. Older backend guards still need to apply the same expiry and suspension rules. Lint fell from 1,304 to **1,084 errors** after removing 220 annotations where TypeScript could infer a concrete type. The detailed checklist below lists the remaining work.
 
-Hosted acceptance is **9/36**, including seven checks passed in Ayuzee Staging. R4 starts after the remaining local R1–R3 checks pass.
+Hosted acceptance is **9/36**, including seven checks passed in Ayuzee Staging. Core HMS and ecommerce are in the staging plan. Reception booking passes isolated database checks and the staging UI works with sample data. The production build target is 15 December 2026. The remaining local and hosted gates are open.
 
-[Local verification results](../../docs/release/local-checks-2026-11-12.json) · [Native community tests](../../docs/release/community-native-result.json) · [Combined baseline replay](../../scripts/r1-r3-baseline.test.mjs) · [Netlify and Supabase hosting verification](../../docs/release/hosting-checkpoint-2026-11-13.md) · [Hosted staging verification](../../docs/release/hosted-staging-2026-11-14.md)
+[Local verification results](../../docs/release/local-checks-2026-11-12.json) · [Native community tests](../../docs/release/community-native-result.json) · [Combined baseline replay](../../scripts/r1-r3-baseline.test.mjs) · [Netlify and Supabase hosting verification](../../docs/release/hosting-checkpoint-2026-11-13.md) · [Hosted staging verification](../../docs/release/hosted-staging-2026-11-14.md) · [Staging implementation plan](../../docs/release/sai-branch-staging-plan.md) · [Isolated HMS appointment checks](../../scripts/hms-appointments.test.mjs)
 
 ## Original implementation checklist
 
@@ -521,9 +521,9 @@ External acceptance, excluded from local counts: Provider sandbox, hosted jobs/o
 
 ## Later phases
 
-- **Phase 5 — Bookings and consultations:** Pending; no booking action enabled by workspace cards.
+- **Phase 5 — Bookings and consultations:** Reception booking, check-in and cancellation pass the isolated database review. The reception UI exercises the same transitions with sample data. Native Auth/PostgREST, competing requests and hosted acceptance remain open.
 - **Phase 6 — Hospital operations:** Pending; Phase 1 defines scoped role vocabulary, while actual operational adapters and hospital workflow acceptance belong here.
-- **Phase 7 — Tools and integrations:** Pending; each tool requires its own capability and direct API tests.
+- **Phase 7 — Tools and integrations:** Optional integrations are listed on the local Coming Soon page. Provider and API acceptance remain open.
 - **Phase 8 — Combined acceptance and capacity:** Pending; whole-system role and capacity acceptance is not inferred from local tests.
 
 Regenerate with `npm run progress`; CI checks consistency with `npm run progress:check`. Update criterion status only after its stated evidence is obtained. No commit, push, deployment or hosted database change is implied by this ledger.

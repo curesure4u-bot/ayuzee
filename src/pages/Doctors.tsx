@@ -9,6 +9,7 @@ export default function Doctors() {
     title: 'Find an AYUSH doctor | Ayuzee',
     description: 'Explore public AYUSH professional profiles by name, city, type of care and consultation fee.',
     canonicalPath: '/doctors',
+    noIndex: true,
   });
   return <><SiteNav /><DoctorDirectory source={doctorDirectory} /><Footer appLevel /></>;
 }

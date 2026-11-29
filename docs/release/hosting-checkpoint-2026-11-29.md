@@ -1,0 +1,13 @@
+# Ayuzee hosting checkpoint · 29 November 2026
+
+Production build deadline is **15 December 2026 (IST)**. Core HMS and ecommerce remain in release scope.
+
+| Area | Verified in this pass | Remaining |
+| --- | --- | --- |
+| Supabase staging | Restored the existing staging project to ACTIVE_HEALTHY. The anonymous database role can query the 16-column `doctors_public` view. It currently returns zero rows. The staged community and commerce catalog RPCs exist. | Seed eligible and ineligible cases through staging Auth. The SQL fixture attempt was rolled back when the account provisioning trigger rejected the SQL session. Verify the real browser journey and PostgREST results. |
+| Directory UI | The checked-out staging build wires search, filters, pagination, public profile detail, and retry to the staging projection. Build environment validation derives the staging origin only for a validated preview context. | Protected deployed browser acceptance. |
+| Netlify | Confirmed team login for non-production and that deploy `6af332e09e7f0e30f3b0a906` is the current production deployment. The production custom domain opened over HTTPS. Added and read back the staging reference and publishable key in the Deploy Previews build scope. | Establish an authenticated draft deploy path for the exact release commit. Scope the inherited Gemini credential to its intended production function before starting a managed preview build. Verify preview access, routing, headers, caching and crawler behavior on the resulting URL. |
+| Source and build | Seven hosting contract tests, 27 Phase 0 checks, 771 application tests, scoped lint and TypeScript passed. Compiled the staging bundle separately with the staging public configuration. | The gated build stopped at npm audit because the local runtime could not resolve the registry. Exact-commit hosted CI and the dependency audit remain open. The local runtime also denied binding a preview server port. |
+| Production data | The production database lacks the scoped doctor view and checked newer account, community and commerce RPCs. Metadata confirms an unrestricted SELECT policy on the legacy doctors table and anonymous SELECT privileges on its phone, rejection/suspension reasons and HMS access columns. No record values were retrieved. | Rehearse moving legacy consumers to the public projection and tightening the live grants together. Verify old and new clients with the release migration before promotion. |
+
+The release ledger's hosted acceptance totals carry forward. The new candidate has no published preview or production deployment. Full Auth, HMS, commerce, private storage, provider integration and operational acceptance remain open.

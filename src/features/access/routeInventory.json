@@ -1,7 +1,7 @@
 {
   "source": "src/routes/AppRoutes.tsx",
-  "sha256": "5dec8d66c92330aafd7aa4a8261db13672f43ded3de0eb449f0891194417996b",
-  "count": 1169,
+  "sha256": "7076dfd3b7a6370c5b5ee072f9549a9e76d9137a61c198d4ed6493764d79fc86",
+  "count": 1170,
   "paths": [
     "/",
     "/*",
@@ -198,6 +198,7 @@
     "/classical-references",
     "/clinics",
     "/colleges",
+    "/coming-soon",
     "/consultation/:id/post-feedback",
     "/consultation/:id/pre-form",
     "/consultation/:id/room",
