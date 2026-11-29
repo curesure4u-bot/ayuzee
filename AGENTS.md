@@ -96,14 +96,27 @@
   use two only when their work can progress independently.
 - Map nicknames in prompts to these agent roles when delegating: Holt to
   `explorer`, jake to `domain_implementer`, and amy to `boundary_reviewer`.
-- Use the built-in `explorer` with GPT-6 Luna at high reasoning when available
-  to trace an unfamiliar flow. Assign read-only work and ask for file and symbol
-  references. Use `domain_implementer` for a feature slice with an agreed
-  contract and explicit write paths. Use `boundary_reviewer` for a stable diff
-  that changes access, patient data, schema, financial state or shared behavior.
+- The project `explorer` definition pins Holt to GPT-6 Luna at high reasoning
+  for read-only tracing of an unfamiliar flow. jake uses GPT-6.2 Sol at medium
+  for a feature slice with an agreed contract and explicit write paths. amy
+  uses GPT-6.2 Sol at high for a stable diff that changes access, patient data,
+  schema, financial state or shared behavior. Keep simple fixes in the main
+  chat. Use GPT-6.2 Astra only for an unresolved, demanding decision.
 - Give each agent the checkout and baseline, entry points, relevant domain
   contract, owned paths and acceptance checks. Ask for a concise report with
   findings or changed files, verification evidence and remaining gaps.
+- Use fresh context for a bounded handoff when the client supports it. Include
+  the necessary facts and paths. Reuse findings and return to the same agent
+  for related follow-up. Re-read evidence when it changed or needs independent
+  verification. Avoid automatically running Holt, jake and amy in sequence.
+- Search symbols and paths before reading files. Exclude dependencies, build
+  output and archived previews unless relevant. Read only the domain documents
+  needed for the assignment. Summarize logs and keep handoffs concise while
+  preserving complete code, actionable findings and material verification gaps.
+- Run focused checks first and broaden for affected shared behavior. Repeat
+  checks after relevant changes or failures. Prefer Standard speed for plan
+  efficiency. Subagents inherit the root speed setting. Close completed
+  agent threads after collecting results.
 - Default to one writer. Use parallel writers only with disjoint paths, a stable
   interface and independent fixtures. The main agent owns shared routes, access
   policy, generated types, migrations and cross-domain state transitions.

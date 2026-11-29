@@ -1,5 +1,7 @@
 import { Activity } from "lucide-react";
 import { GuideLayout, StepCard, TipBox, KeyboardShortcuts } from "./GuideLayout";
+import { SpineMenuReference } from "./SpineMenuReference";
+import { SpineV2Preview } from "./SpineV2Preview";
 
 const SpineAyushGuide = () => {
   return (
@@ -11,6 +13,10 @@ const SpineAyushGuide = () => {
       estimatedTime="25 min"
       roles={["Doctor", "Therapist", "Franchise Manager"]}
     >
+      <a className="text-sm font-medium text-primary underline underline-offset-4" href="#spine-v2-preview">
+        Jump to the Spine AYUSH V2 preview
+      </a>
+
       {/* Section 1: Overview */}
       <h2>1. Spine AYUSH — Module Overview</h2>
       <p className="text-sm text-muted-foreground mb-4">
@@ -348,6 +354,9 @@ const SpineAyushGuide = () => {
           <li>Review Spine Cashflow Game leaderboard for gamified performance tracking.</li>
         </ul>
       </StepCard>
+
+      <SpineMenuReference />
+      <SpineV2Preview />
 
       <KeyboardShortcuts
         shortcuts={[
