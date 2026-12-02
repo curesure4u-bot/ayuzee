@@ -17,7 +17,7 @@ type Product = {
   price: number;
   category: string;
   image_url: string;
-  requires_prescription?: boolean;
+  is_prescription_required?: boolean;
 };
 
 export default function Pharma() {
@@ -35,8 +35,8 @@ export default function Pharma() {
     const fetchProducts = async () => {
       const { data, error } = await supabase
         .from("products")
-        .select("id, name, description, price, category, image_url, requires_prescription")
-        .eq("is_active", true)
+        .select("id, name, description, price, category, image_url, is_prescription_required")
+        .eq("is_approved", true)
         .ilike("brand", "%ayuzee%")
         .order("name")
         .limit(20);
@@ -176,14 +176,14 @@ export default function Pharma() {
                 <CardContent className="p-4">
                   <h3 className="font-semibold line-clamp-2">{product.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
-                  {product.requires_prescription && (
+                  {product.is_prescription_required && (
                     <div className="mt-2 text-xs text-amber-600 font-medium">
                       Hospital Use Only — Physician Consultation Required
                     </div>
                   )}
                   <div className="mt-3 flex items-center justify-between">
                     <span className="font-semibold text-green-600">₹{product.price}</span>
-                    {product.requires_prescription ? (
+                    {product.is_prescription_required ? (
                       <Button size="sm" asChild className="bg-amber-600 hover:bg-amber-700">
                         <a href={`https://wa.me/919042225333?text=Hi, I would like to inquire about ${encodeURIComponent(product.name)}`} target="_blank" rel="noopener noreferrer">
                           <MessageCircle className="mr-1 h-3 w-3" />
@@ -196,7 +196,7 @@ export default function Pharma() {
                       </Button>
                     )}
                   </div>
-                  {product.requires_prescription && (
+                  {product.is_prescription_required && (
                     <p className="mt-2 text-[10px] text-muted-foreground">
                       Ayurvedic proprietary medicine. Available on physician consultation at Al Shifa Ayush clinics. Use only as directed by a qualified Ayurvedic physician.
                     </p>
