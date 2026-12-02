@@ -19,6 +19,8 @@ type Product = {
   category: string;
   image_url: string;
   is_prescription_required?: boolean;
+  manufacturer_id?: string;
+  unit?: string;
 };
 
 export default function Pharma() {
@@ -36,9 +38,9 @@ export default function Pharma() {
     const fetchProducts = async () => {
       const { data, error } = await supabase
         .from("products")
-        .select("id, name, description, price, mrp, category, image_url, is_prescription_required")
+        .select("id, name, description, price, mrp, category, image_url, is_prescription_required, manufacturer_id, unit")
         .eq("is_active", true)
-        .in("category", ["Ayurvedic Proprietary Medicine", "Herbal Personal Care"])
+        .eq("manufacturer_id", "755c5b33-a63e-4f57-88c1-fe62e651573e")
         .order("name")
         .limit(20);
 
@@ -183,11 +185,9 @@ export default function Pharma() {
                     </div>
                   )}
                   <div className="mt-3 flex items-center justify-between">
-                    <div>
-                      {product.mrp && product.mrp > product.price && (
-                        <span className="text-xs text-muted-foreground line-through mr-1">₹{product.mrp}</span>
-                      )}
-                      <span className="font-semibold text-green-600">₹{product.price}</span>
+                    <div className="flex flex-col">
+                      <span className="font-semibold text-green-600">MRP ₹{product.price} (incl. of all taxes)</span>
+                      {product.unit && <span className="text-xs text-muted-foreground">{product.unit}</span>}
                     </div>
                     {product.category === "Ayurvedic Proprietary Medicine" ? (
                       <Button size="sm" asChild className="bg-amber-600 hover:bg-amber-700">
