@@ -123,7 +123,7 @@ export const Hero = () => {
         <div className="flex flex-col justify-center">
           <div className="flex flex-wrap gap-2">
             <span className="rounded-full border border-primary/20 bg-accent px-4 py-1.5 text-xs font-semibold text-primary">
-              🌿 India's #1 AYUSH Aggregator
+              🌿 Trusted AYUSH Platform
             </span>
             <span className="rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
               ⭐ 4.9/5 from 12,000+ patients

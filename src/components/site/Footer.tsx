@@ -129,7 +129,7 @@ export const Footer = () => {
             <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-foreground/10"><Leaf className="h-5 w-5 text-primary-foreground" /></span>
             <span className="font-display text-2xl font-semibold text-primary-foreground">Ayuzee</span>
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-footer-muted">India's #1 AYUSH Aggregator Platform — connecting doctors, patients, therapists, and venues in one ecosystem.</p>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-footer-muted">Trusted AYUSH Platform — connecting doctors, patients, therapists, and venues in one ecosystem.</p>
           <div className="mt-4 flex flex-wrap gap-3">
             {["🛡️ Verified by Ministry of AYUSH", "🔒 SSL Secured", "🇮🇳 Made in India"].map((badge) => <span key={badge} className="rounded-full bg-footer-pill px-3 py-1 text-xs text-footer-foreground">{badge}</span>)}
           </div>
@@ -161,6 +161,32 @@ export const Footer = () => {
             <span className="flex items-center gap-2 rounded-md bg-footer-pill px-4 py-2 text-footer-foreground"><Apple className="h-4 w-4" /> App Store</span>
             <span className="flex items-center gap-2 rounded-md bg-footer-pill px-4 py-2 text-footer-foreground"><Play className="h-4 w-4" /> Play Store</span>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-footer-border bg-footer-panel py-6">
+        <div className="container">
+          <h4 className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-foreground">Manufacturer &amp; Licensing</h4>
+          <address className="not-italic">
+            <div className="grid gap-y-1 text-xs leading-5 text-footer-muted sm:grid-cols-2 lg:grid-cols-3">
+              <p className="font-semibold text-primary-foreground">Ayuzee Pharmaceuticals</p>
+              <p className="sm:col-span-2 lg:col-span-2">
+                No. 21/1, Rahumaniyapuram South Street, Kadayanallur – 627751, Tenkasi District, Tamil Nadu, India
+              </p>
+              <p>Drug Manufacturing Licence No. 1645 (Tamil Nadu State Drug Licensing Authority – Indian Medicine)</p>
+              <p>GMP Certified – Form 26-E-1, D.Dis.No.575/D3/2025 dated 23.04.2025</p>
+              <p>
+                Phone:{" "}
+                <a href="tel:+919042225333" className="transition-smooth hover:text-primary-foreground">
+                  +91 90422 25333
+                </a>{" "}
+                | Email:{" "}
+                <a href="mailto:md@alshifaayush.com" className="transition-smooth hover:text-primary-foreground">
+                  md@alshifaayush.com
+                </a>
+              </p>
+            </div>
+          </address>
         </div>
       </section>
 

@@ -31,7 +31,7 @@ const defaultConfig: WhiteLabelConfig = {
   logo_url: "",
   favicon_url: "",
   custom_domain: "",
-  footer_text: "India's #1 AYUSH Aggregator Platform",
+  footer_text: "Trusted AYUSH Platform",
   support_email: "",
   whatsapp_number: "",
 };

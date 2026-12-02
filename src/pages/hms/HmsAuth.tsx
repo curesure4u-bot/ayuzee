@@ -168,7 +168,7 @@ const HmsAuth = () => {
             </div>
             <span className="font-display text-xl font-bold tracking-tight">Ayuzee HMS</span>
           </div>
-          <p className="text-white/60 text-sm">India's #1 AYUSH Hospital Management System</p>
+          <p className="text-white/60 text-sm">Trusted AYUSH Hospital Management System</p>
         </div>
 
         <div className="space-y-5 my-auto">

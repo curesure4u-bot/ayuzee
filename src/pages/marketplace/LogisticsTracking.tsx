@@ -97,7 +97,7 @@ export default function LogisticsTracking() {
         <div>
           <h1 className="text-3xl font-bold">Order & Logistics Tracking</h1>
           <p className="text-muted-foreground">
-            Track your AYUSH medicine deliveries — cold-chain guaranteed
+            Track your AYUSH medicine deliveries — cold-chain maintained
           </p>
         </div>
       </div>

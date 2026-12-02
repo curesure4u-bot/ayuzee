@@ -137,7 +137,7 @@ const AdminRoadmap = () => {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-300">Strategic roadmap · Confidential</p>
             <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">The Ayuzee AI Super App</h1>
-            <p className="mt-3 max-w-2xl text-base text-emerald-100/90">India's #1 AYUSH Intelligence Platform — Ayurveda, Homeopathy, Siddha, Unani & Yoga. Built for 1 billion patients. Powered by AI.</p>
+            <p className="mt-3 max-w-2xl text-base text-emerald-100/90">Trusted AYUSH Intelligence Platform — Ayurveda, Homeopathy, Siddha, Unani & Yoga. Built for 1 billion patients. Powered by AI.</p>
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider text-emerald-100">
               <span className="rounded-full bg-white/10 px-3 py-1">9 Phases</span>
               <span className="rounded-full bg-white/10 px-3 py-1">{stats.total} Modules</span>

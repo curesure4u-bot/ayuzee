@@ -103,7 +103,7 @@ const Jobs = () => {
         <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/5 via-background to-accent/5">
           <div className="container py-16 md:py-20">
             <div className="max-w-3xl mx-auto text-center">
-              <Badge variant="secondary" className="mb-4">India's #1 AYUSH Job Platform</Badge>
+              <Badge variant="secondary" className="mb-4">Trusted AYUSH Job Platform</Badge>
               <h1 className="font-display text-4xl font-bold md:text-5xl lg:text-6xl">
                 Find Your Dream <span className="text-primary">AYUSH Job</span>
               </h1>

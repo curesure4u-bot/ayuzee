@@ -11,7 +11,7 @@ const pillars = [
 
 export default function AboutUs() {
   usePageSEO({
-    title: "About Ayuzee — India's #1 AYUSH Platform",
+    title: "About Ayuzee — Trusted AYUSH Platform",
     description: "Ayuzee connects patients to verified Ayurveda, Homeopathy, Siddha, Unani and Yoga practitioners across India with authentic medicines and holistic therapies.",
     canonicalPath: "/about-us",
   });
@@ -21,7 +21,7 @@ export default function AboutUs() {
         <header className="mx-auto max-w-3xl text-center">
           <h1 className="font-display text-4xl font-semibold md:text-5xl">About Ayuzee</h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Ayuzee is India's #1 AYUSH aggregator platform — connecting people to authentic
+            Ayuzee is a trusted AYUSH platform — connecting people to authentic
             traditional medicine through technology, transparency and care.
           </p>
         </header>

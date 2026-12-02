@@ -281,13 +281,13 @@ const HmsSpineAyush = () => {
               </div>
             </CardContent>
           </Card>
-          {/* Spine Score Guarantee */}
+          {/* Spine Score Commitment */}
           <Card className="border-amber-300 bg-amber-50/30">
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
                 <Shield className="h-6 w-6 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-amber-800">Spine Score Guarantee™</p>
+                  <p className="font-bold text-amber-800">Spine Score Commitment™</p>
                   <p className="text-sm text-amber-700 mt-1">If your Spine Score doesn't improve by at least 50% within the treatment duration, we extend your treatment FREE until it does.</p>
                   <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                     <div className="p-2 bg-white rounded border"><p className="text-lg font-bold text-green-600">92%</p><p className="text-[10px] text-muted-foreground">Patients hit 50%+ improvement</p></div>
@@ -902,7 +902,7 @@ const HmsSpineAyush = () => {
                 ))}
               </div>
               <div className="mt-4 p-3 rounded-lg bg-green-50 border border-green-200">
-                <p className="text-xs text-green-700"><Zap className="h-3 w-3 inline mr-1" /><strong>Conversion Strategy:</strong> After Level 1, patient feels immediate relief → Doctor says: "This was emergency relief. For permanent cure, you need a 7-day Kati Basti protocol. Shall we schedule?" → 62% convert to package.</p>
+                <p className="text-xs text-green-700"><Zap className="h-3 w-3 inline mr-1" /><strong>Conversion Strategy:</strong> After Level 1, patient feels immediate relief → Doctor says: "This was emergency relief. For lasting results, a 7-day Kati Basti protocol is recommended. Shall we schedule?" → 62% convert to package.</p>
               </div>
             </CardContent>
           </Card>

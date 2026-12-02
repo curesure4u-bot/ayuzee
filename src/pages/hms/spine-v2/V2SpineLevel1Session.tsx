@@ -325,7 +325,7 @@ export default function SpineLevel1Session() {
                 </div>
                 <div className="p-2 bg-white rounded border flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
-                  <span>"This was emergency relief. For permanent cure, you need the full protocol"</span>
+                  <span>"This was emergency relief. For lasting results, a 7-day protocol is recommended"</span>
                 </div>
                 <div className="p-2 bg-white rounded border flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />

@@ -306,7 +306,7 @@ export const SiteNav = ({ appLevel = false }: { appLevel?: boolean }) => {
     <header ref={navRef} className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-md">
       <div className="hidden border-b border-border bg-muted/40 md:block">
         <div className="container flex h-7 items-center justify-between text-xs text-muted-foreground">
-          <span>🌿 India's #1 AYUSH Aggregator Platform</span>
+          <span>🌿 Trusted AYUSH Platform</span>
           <div className="flex items-center gap-3">
             {utilityLinks.map((x) => <Link key={x} to={`/${x.toLowerCase().replace(/\s+/g, "-")}`} className="hover:text-primary">{x}</Link>)}
             <Link to="/atmri-help" className="relative inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 transition-all hover:bg-amber-100">

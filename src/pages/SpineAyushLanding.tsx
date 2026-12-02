@@ -18,7 +18,7 @@ export default function SpineAyushLanding() {
 
   usePageSEO({
     title: "Spine AYUSH — India's First Integrative Spine Wellness Platform",
-    description: "Get permanent relief from back pain, sciatica, neck pain & disc problems using 15 global therapy systems. Ayurveda + Acupuncture + Yoga + Panchakarma. 83% success rate. Free consultation available.",
+    description: "Ayurvedic and integrative care for back pain, sciatica, neck pain & disc problems using 15 global therapy systems. Ayurveda + Acupuncture + Yoga + Panchakarma. Free consultation available.",
     canonicalPath: "/spine",
     ogType: "website",
     ogImage: "/og-image.png",
@@ -80,7 +80,7 @@ export default function SpineAyushLanding() {
   ];
 
   const pathDetails: Record<string, { headline: string; points: string[]; cta: string }> = {
-    pain: { headline: "We treat the ROOT CAUSE of your pain — not just mask symptoms", points: ["Identify which spinal level + muscle imbalance causes YOUR pain", "15 therapy systems combined (not just one approach)", "Self-management tools so you never depend on clinics forever", "83% of our patients become pain-free within 3-6 months"], cta: "Get Your Spine Assessed" },
+    pain: { headline: "We address your pain holistically — not just mask symptoms", points: ["Identify which spinal level + muscle imbalance affects YOUR pain", "15 therapy systems combined (not just one approach)", "Self-management tools so you never depend on clinics forever", "Most patients report significant improvement within 3-6 months"], cta: "Get Your Spine Assessed" },
     posture: { headline: "Your posture shapes your health, confidence, and aging", points: ["13-module posture assessment & correction program", "Identify YOUR specific pattern (UCS, LCS, Sway Back, etc.)", "Corrective exercises designed for YOUR body type (Dosha)", "Visible changes within 4-6 weeks of consistent practice"], cta: "Start Posture Analysis" },
     energy: { headline: "Your spine carries PRANA (life force) to every cell", points: ["Blocked spinal segments = blocked energy to organs", "Specific vertebral levels control specific organ functions", "AYUSH therapies (Basti, Marma, Yoga) restore Pranic flow", "Most people notice energy improvement within 2 weeks"], cta: "Discover Your Blocks" },
     prevention: { headline: "The best time to fix your spine was 10 years ago. The second best time is NOW", points: ["AI-powered Spine Health Score (baseline + tracking)", "Identify problems BEFORE they become pain", "Simple daily routines (5-10 min) that prevent degeneration", "Community of people committed to lifelong spine health"], cta: "Get Your Spine Score" },
@@ -109,7 +109,7 @@ export default function SpineAyushLanding() {
     { q: "What exactly is Spine AYUSH?", a: "Spine AYUSH is India's first integrative spine wellness platform. We combine Ayurveda, Panchakarma, Yoga, Acupuncture, and 15 global therapy systems under one roof. Our approach is scientific — we assess with AI tools, treat with multiple systems, educate you through 13 structured modules, and track progress with measurable outcome tools. It's not just a clinic — it's a complete transformation ecosystem with community support." },
     { q: "Is this only for people with back pain?", a: "Not at all. We serve people with pain, posture problems, low energy, those wanting prevention, people with organ issues connected to spine (acidity, PCOD, migraine, thyroid), and athletes wanting peak performance. Your spine is the axis of ALL health — 80% of chronic diseases have a spinal nerve connection." },
     { q: "How is this different from regular physiotherapy or chiropractor?", a: "Three key differences: (1) We use 15 healing systems, not just one — whatever YOUR body responds to best. (2) We TEACH you to manage your own spine through 13 learning modules — no lifelong dependency on clinics. (3) We have a community of people on the same journey — accountability, support, and celebration together. Plus, we measure everything scientifically." },
-    { q: "I've tried many treatments and nothing worked. Will this help?", a: "68% of patients who come to us after 'failed conservative treatment' still improve. Why? Because most previous treatments used only ONE approach. We combine Ayurveda + Acupuncture + Trigger Point therapy + Yoga + 11 more systems. Also, we address the ROOT CAUSE (posture, muscle imbalance, nerve) — not just the pain symptom." },
+    { q: "I've tried many treatments and nothing worked. Will this help?", a: "68% of patients who come to us after 'failed conservative treatment' still improve. Why? Because most previous treatments used only ONE approach. We combine Ayurveda + Acupuncture + Trigger Point therapy + Yoga + 11 more systems. Also, we address underlying factors (posture, muscle imbalance, nerve) — not just the pain symptom." },
     { q: "How long does it take to see results?", a: "Most patients feel 40-60% improvement within 1-2 weeks of starting treatment. Complete programs run 3-12 months depending on severity and goals. Mild issues: 2-3 months. Moderate (disc, chronic): 3-6 months. Complex/surgical cases: 6-12 months. We track progress with scientific tools so you SEE your improvement in numbers." },
     { q: "Can I join from another city? Is online available?", a: "Yes, partially. After initial in-person assessment and treatment phase (2-4 weeks), many components can be done remotely: module learning, self-treatment practice, community support, video check-ins with doctors. Clinic visits reduce over time as you master self-management." },
     { q: "What is the community about? Why does it matter?", a: "Healing alone is hard. Our community includes people at every stage — from fresh patients to fully recovered alumni. You get: daily accountability, weekly group calls, celebration of wins, peer support during tough days, and mentorship from those who've walked the path before you. Research shows community-supported healing is 3x more effective." },
@@ -259,7 +259,7 @@ export default function SpineAyushLanding() {
                 { phase: "Discover", title: "Understand Your Spine", desc: "AI-powered assessment finds exactly what's wrong — which level, which muscles, which pattern. No guessing.", what: "Posture analysis · Dosha evaluation · Spine Health Score · Personalized report", icon: Target },
                 { phase: "Relieve", title: "Feel Better Fast", desc: "Targeted therapies from 15 systems give relief. Most feel 40-60% better within 1-2 sessions.", what: "Kati/Greeva Basti · Acupuncture · Trigger Point therapy · Immediate care", icon: Zap },
                 { phase: "Learn", title: "Understand Why It Happened", desc: "13 learning modules teach you about YOUR specific condition. Knowledge = power to heal.", what: "Posture modules · Muscle imbalance theory · Your syndrome pattern · Self-assessment", icon: Brain },
-                { phase: "Rebuild", title: "Fix the Root Cause", desc: "Corrective exercises + ongoing therapies address the actual imbalance — not just the symptom.", what: "4-phase corrective model · 15 therapy systems · Self-treatment mastery · Progress tracking", icon: Activity },
+                { phase: "Rebuild", title: "Address the Underlying Imbalance", desc: "Corrective exercises + ongoing therapies address the actual imbalance — not just the symptom.", what: "4-phase corrective model · 15 therapy systems · Self-treatment mastery · Progress tracking", icon: Activity },
                 { phase: "Thrive", title: "Never Go Back", desc: "Community support, maintenance routines, and self-management keep you healthy for life.", what: "Community · Daily routines · Monthly check-ins · Lifelong wellness", icon: Star },
               ].map((step, i) => (
                 <div key={step.phase} className="flex gap-4 md:gap-6 items-start">
@@ -313,11 +313,11 @@ export default function SpineAyushLanding() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
             {[
               { title: "Deep Tissue Nourishment", desc: "Therapies penetrate deep into disc and bone tissue — reaches areas no pill or injection can." },
-              { title: "Root Cause Treatment", desc: "Addresses the underlying Dosha imbalance causing degeneration — not just masking symptoms." },
+              { title: "Holistic Ayurvedic Care", desc: "Addresses the underlying Dosha imbalance contributing to degeneration — not just masking symptoms." },
               { title: "Natural Regeneration", desc: "Stimulates your body's own healing mechanisms. Discs can rehydrate, nerves can recover." },
-              { title: "Zero Side Effects", desc: "100% natural herbs and oils. No chemicals, no dependency, no long-term medication burden." },
+              { title: "Traditional Formulations", desc: "Natural herbs and oils used under qualified guidance. No chemicals, no dependency." },
               { title: "Whole Body Healing", desc: "Spine treatment simultaneously improves digestion, sleep, energy, and mental clarity." },
-              { title: "Long-Lasting Results", desc: "Treats the root — so problems don't keep coming back like they do with painkillers." },
+              { title: "Long-Lasting Results", desc: "Addresses the underlying imbalance — so problems don't keep coming back like they do with painkillers." },
             ].map(item => (
               <Card key={item.title} className="border-amber-100 hover:shadow-md hover:border-amber-300 transition">
                 <CardContent className="p-5 space-y-2">

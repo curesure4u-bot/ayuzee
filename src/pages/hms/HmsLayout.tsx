@@ -809,7 +809,7 @@ const HmsLayout = () => {
           {primaryTabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => { if (tab.id === "more") setMoreOpen(!moreOpen); else { setActiveTab(tab.id); setMoreOpen(false); if (tab.id === "spine") navigate("/hms/spine-ayush"); if (tab.id === "spinev2") navigate("/hms/spine-ayush-v2/dashboard"); }}}
+              onClick={() => { if (tab.id === "more") setMoreOpen(!moreOpen); else { setActiveTab(tab.id); setMoreOpen(false); if (tab.id === "spine") navigate("/hms/spine-ayush"); if (tab.id === "spinev2") navigate("/hms/spine-ayush-v2"); }}}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition ${activeTab === tab.id ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:bg-muted"}`}
             >
               <tab.icon className="h-3.5 w-3.5" />
@@ -894,7 +894,7 @@ const HmsLayout = () => {
         {primaryTabs.slice(0, 5).map((tab) => (
           <button
             key={tab.id}
-            onClick={() => { setActiveTab(tab.id); setMoreOpen(false); if (tab.id === "spine") navigate("/hms/spine-ayush"); if (tab.id === "spinev2") navigate("/hms/spine-ayush-v2/dashboard"); }}
+            onClick={() => { setActiveTab(tab.id); setMoreOpen(false); if (tab.id === "spine") navigate("/hms/spine-ayush"); if (tab.id === "spinev2") navigate("/hms/spine-ayush-v2"); }}
             className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded transition ${activeTab === tab.id ? "text-primary" : "text-muted-foreground"}`}
           >
             <tab.icon className="h-4 w-4" />

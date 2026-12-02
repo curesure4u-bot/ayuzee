@@ -47,7 +47,7 @@ const AyushSystemsSection = () => (
       </div>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">🌿 100% Synthetic-Free</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">🎯 Root Cause Treatment</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">🎯 Personalised Ayurvedic Care</span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700">🔒 Private & Secured</span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">🔄 Free Follow-Up in 7 days</span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700">💬 Text Chat from ₹99</span>
@@ -62,7 +62,7 @@ const Index = () => {
 
   useEffect(() => {
     setSEO(
-      "Ayuzee — India's #1 AYUSH Platform | Ayurveda Doctors, Panchakarma Therapists, Medicines",
+      "Ayuzee — Trusted AYUSH Platform | Ayurveda Doctors, Panchakarma Therapists, Medicines",
       "Book verified Ayurveda, Homeopathy, Siddha & Unani doctors online. GPS-tracked Panchakarma therapists. Authentic medicines delivered pan-India. Prakriti AI diagnosis.",
     );
 
@@ -72,7 +72,7 @@ const Index = () => {
       "@context": "https://schema.org",
       "@type": "MedicalOrganization",
       name: "Ayuzee",
-      description: "India's #1 AYUSH Aggregator Platform — Ayurveda doctors, Panchakarma therapists, authentic medicines",
+      description: "Trusted AYUSH Platform — Ayurveda doctors, Panchakarma therapists, authentic medicines",
       url: "https://ayuzee.com",
       logo: "https://ayuzee.com/icon-512.png",
       medicalSpecialty: ["Ayurveda", "Homeopathy", "Unani", "Siddha", "Yoga"],

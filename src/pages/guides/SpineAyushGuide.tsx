@@ -131,7 +131,7 @@ const SpineAyushGuide = () => {
           <li>Navigate to <strong>Spine → Level 1: First Treatment</strong>.</li>
           <li>Goal: Patient feels 30-40% relief on the same day — builds trust instantly.</li>
           <li>Options: Viddha Karma, Agnikarma, Marma Therapy, Hijama/Cupping, Doctor's Therapy, Trigger Point, Varma Therapy, Mudra Therapy.</li>
-          <li>After Level 1 relief, convert to a package: "This was emergency relief. For permanent cure, you need a 7-day protocol."</li>
+          <li>After Level 1 relief, convert to a package: "This was emergency relief. For lasting results, a 7-day protocol is recommended."</li>
         </ul>
       </StepCard>
 
@@ -161,7 +161,7 @@ const SpineAyushGuide = () => {
         </ul>
       </StepCard>
 
-      <TipBox title="Spine Score Guarantee™">
+      <TipBox title="Spine Score Commitment™">
         <p>If the patient's Spine Score doesn't improve by 50%+ within the treatment duration, extend treatment FREE until it does. 92% of patients hit this target. Auto-tracked by AI using VAS/ODI scores.</p>
       </TipBox>
 
@@ -315,7 +315,7 @@ const SpineAyushGuide = () => {
       </StepCard>
 
       <TipBox title="Revenue Strategy">
-        <p>The Spine Score Guarantee™ + ₹199 entry assessment + evidence-based outcomes creates a trust-first funnel. Connected disease upsell (spine → related organ conditions) increases patient LTV by 3x.</p>
+        <p>The Spine Score Commitment™ + ₹199 entry assessment + evidence-based outcomes creates a trust-first funnel. Connected disease upsell (spine → related organ conditions) increases patient LTV by 3x.</p>
       </TipBox>
 
       {/* Section 10: Quick Reference */}
@@ -399,7 +399,7 @@ const SpineAyushGuide = () => {
       {/* Treatment Delivery */}
       <StepCard number={5} title="Treatment Delivery">
         <ul>
-          <li><strong>Level 1: First Treatment</strong> — Same-day OPD relief therapy. Goal: patient feels 30–40% improvement before leaving. Options include Viddha Karma, Agnikarma, Marma Therapy, Hijama/Cupping, Trigger Point, Varma Therapy, and Mudra Therapy. After Level 1 relief, convert to a package: "This was emergency relief — for permanent cure, you need a 7-day protocol."</li>
+          <li><strong>Level 1: First Treatment</strong> — Same-day OPD relief therapy. Goal: patient feels 30–40% improvement before leaving. Options include Viddha Karma, Agnikarma, Marma Therapy, Hijama/Cupping, Trigger Point, Varma Therapy, and Mudra Therapy. After Level 1 relief, convert to a package: "This was emergency relief — for lasting results, a 7-day protocol is recommended."</li>
           <li><strong>Level 2: Panchakarma</strong> — Multi-day Panchakarma treatment following the planned protocol. Stages: Poorvakarma (preparation — oleation, fomentation) → Pradhana Karma (main therapy — Basti, Nasya, etc.) → Paschath Karma (post-treatment regimen). All 10 standard protocols are listed here with their respective day-by-day schedules.</li>
           <li><strong>All Therapies (19)</strong> — Complete catalog of all 19 integrated therapy systems used in Spine AYUSH. Each has: Protocol steps, Duration, Materials list, Contraindications, Expected outcomes, and success data. Browse to educate patients or to select an adjunct therapy.</li>
           <li><strong>T19: Functional Neurology</strong> — The 19th and most advanced therapy. Targets the neurological component of spine conditions. Includes: sensory-motor integration exercises, proprioception retraining, vestibular rehabilitation, and neural mobilization. Used for complex disc herniation, radiculopathy, and post-surgical cases.</li>
@@ -409,7 +409,7 @@ const SpineAyushGuide = () => {
         </ul>
       </StepCard>
 
-      <TipBox title="Spine Score Guarantee™">
+      <TipBox title="Spine Score Commitment™">
         <p>If the patient's Spine Score doesn't improve by 50%+ within the treatment duration, extend treatment FREE until it does. 92% of patients hit this target. Auto-tracked by AI using VAS/ODI scores.</p>
       </TipBox>
 
@@ -541,7 +541,7 @@ const SpineAyushGuide = () => {
       </StepCard>
 
       <TipBox title="Revenue Strategy">
-        <p>The Spine Score Guarantee™ + ₹199 entry assessment + connected disease upsell (spine → related organ conditions) increases patient LTV by 3x. The community + follow-up automation ensures 70%+ retention into maintenance plans — the real long-term revenue driver.</p>
+        <p>The Spine Score Commitment™ + ₹199 entry assessment + connected disease upsell (spine → related organ conditions) increases patient LTV by 3x. The community + follow-up automation ensures 70%+ retention into maintenance plans — the real long-term revenue driver.</p>
       </TipBox>
 
       <KeyboardShortcuts
