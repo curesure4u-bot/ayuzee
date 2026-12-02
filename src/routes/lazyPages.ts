@@ -310,6 +310,7 @@ export const GuidePharmacy = lazyPage(() => import("@/pages/guides/PharmacyGuide
 export const GuideLab = lazyPage(() => import("@/pages/guides/LabGuide"));
 export const GuidePatient = lazyPage(() => import("@/pages/guides/PatientGuide"));
 export const GuideSpineAyush = lazyPage(() => import("@/pages/guides/SpineAyushGuide"));
+export const Pharma = lazyPage(() => import("@/pages/Pharma"));
 export const GuideBillingAccounts = lazyPage(() => import("@/pages/guides/BillingAccountsGuide"));
 export const GuideStockPurchase = lazyPage(() => import("@/pages/guides/StockPurchaseGuide"));
 export const GuideIpdNursing = lazyPage(() => import("@/pages/guides/IpdNursingGuide"));

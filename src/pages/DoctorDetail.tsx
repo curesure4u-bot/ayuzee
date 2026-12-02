@@ -305,7 +305,7 @@ const DoctorDetail = () => {
               {/* Trust Badges */}
               <div className="mt-6 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
-                  🌿 100% Synthetic-Free Treatment
+                  🌿 Traditional Herbal Formulations
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
                   🎯 Personalised Ayurvedic Approach

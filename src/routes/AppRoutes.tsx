@@ -21,6 +21,7 @@ export const AppRoutes = () => (
             <Route path="/astg/musculoskeletal" element={withSuspense(<P.MusculoskeletalReference />)} />
             <Route path="/astg/musculoskeletal/:id" element={withSuspense(<P.MusculoskeletalDiseaseDetail />)} />
             <Route path="/about-us" element={withSuspense(<P.AboutUs />)} />
+            <Route path="/pharma" element={withSuspense(<P.Pharma />)} />
             <Route path="/contact" element={withSuspense(<P.Contact />)} />
             <Route path="/press" element={withSuspense(<P.Press />)} />
             <Route path="/refund-policy" element={withSuspense(<P.RefundPolicy />)} />

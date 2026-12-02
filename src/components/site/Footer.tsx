@@ -33,7 +33,7 @@ const patientLinks = [["Find AYUSH Doctor", "/doctors"], ["Book Panchakarma", "/
 const doctorLinks = [["Join as Doctor", "/doctor/auth"], ["Doctor Dashboard", "/doctor"], ["Bulk Purchase", "/bulk"], ["Vaidya HMS Tool", "/vaidya"], ["Learning Hub", "/learning/courses"], ["Payouts & Earnings", "/doctor/payouts"]];
 const therapistLinks = [["Join as Therapist", "/therapist/auth"], ["Therapist Dashboard", "/therapist"], ["Register Your Venue", "/venue/auth"], ["Venue Dashboard", "/venue"], ["Browse Therapists", "/therapist/browse"], ["Browse Venues", "/venue/browse"]];
 const learnLinks = [["Courses & CME", "/learning/courses"], ["Webinars", "/learning/webinars"], ["Health Blogs", "/learning/blogs"], ["Doctor Feed", "/feed"], ["Student Portal", "/student"], ["Jobs Board", "/jobs"]];
-const companyLinks = [["About Ayuzee", "/about-us"], ["Careers", "/jobs"], ["Partner With Us", "/partner"], ["Press & Media", "/press"], ["Contact Us", "/contact"]];
+const companyLinks = [["About Ayuzee", "/about-us"], ["Ayuzee Pharmaceuticals", "/pharma"], ["Careers", "/jobs"], ["Partner With Us", "/partner"], ["Press & Media", "/press"], ["Contact Us", "/contact"]];
 const legalLinks = [["Privacy Policy", "/privacy-policy"], ["Terms of Use", "/terms-of-use"], ["Refund Policy", "/refund-policy"], ["Medical Disclaimer", "/medical-disclaimer"]];
 
 const FacebookIcon = ({ className }: { className?: string }) => (
@@ -131,7 +131,7 @@ export const Footer = () => {
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-footer-muted">Trusted AYUSH Platform — connecting doctors, patients, therapists, and venues in one ecosystem.</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            {["🛡️ Verified by Ministry of AYUSH", "🔒 SSL Secured", "🇮🇳 Made in India"].map((badge) => <span key={badge} className="rounded-full bg-footer-pill px-3 py-1 text-xs text-footer-foreground">{badge}</span>)}
+            {["🏭 GMP Certified Manufacturer – Lic. No. 1645", "🔒 SSL Secured", "🇮🇳 Made in India"].map((badge) => <span key={badge} className="rounded-full bg-footer-pill px-3 py-1 text-xs text-footer-foreground">{badge}</span>)}
           </div>
           <div className="mt-4 flex gap-3">
             {socialLinks.map(({ label, href, Icon }) => (
@@ -188,6 +188,14 @@ export const Footer = () => {
             </div>
           </address>
         </div>
+      </section>
+
+      <section className="container border-t border-footer-border py-4">
+        <p className="text-xs leading-relaxed text-footer-muted">
+          <strong>Disclaimer:</strong> Ayurvedic products are not intended to diagnose, treat, cure or prevent any disease. 
+          Consult a qualified physician before use. Results may vary. Individual outcomes depend on various factors including 
+          lifestyle, diet, adherence to recommendations, and personal health conditions.
+        </p>
       </section>
 
       <section className="container flex flex-wrap items-center justify-between gap-3 border-t border-footer-border py-4 text-xs text-footer-muted">

@@ -85,7 +85,7 @@ export default function SpineReferralApply() {
         {/* Hero */}
         <div className="text-center">
           <Badge className="bg-violet-100 text-violet-700"><Sparkles className="h-3 w-3 mr-1" /> Ayuzee Spine Partner Program</Badge>
-          <h1 className="text-3xl font-bold mt-3">Refer. Earn. Help People Heal.</h1>
+          <h1 className="text-3xl font-bold mt-3">Refer. Earn. Help People Recover.</h1>
           <p className="text-muted-foreground mt-2 max-w-xl mx-auto">Join our network and earn rewards for every person you help get expert spine & back-pain care.</p>
         </div>
 

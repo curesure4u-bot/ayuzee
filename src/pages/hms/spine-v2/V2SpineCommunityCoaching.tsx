@@ -380,7 +380,7 @@ export default function SpineCommunityCoaching() {
             </div>
           ))}
           <div className="bg-purple-50 p-3 rounded text-xs text-purple-800">
-            <strong>The Win:</strong> Members heal → become advocates → attract new members → community grows → everyone benefits. Diamond members become Team Leaders → earn revenue share → build their own local spine wellness community chapter.
+            <strong>The Win:</strong> Members recover → become advocates → attract new members → community grows → everyone benefits. Diamond members become Team Leaders → earn revenue share → build their own local spine wellness community chapter.
           </div>
         </CardContent>
       </Card>

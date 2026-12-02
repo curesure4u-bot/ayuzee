@@ -221,8 +221,8 @@ export default function SpineDispenzaDashboard() {
             </div>
             <div className="text-center p-3 bg-white/70 rounded-lg">
               <div className="text-2xl mb-1">✨</div>
-              <p className="font-semibold">4. Heal</p>
-              <p className="text-gray-600 text-xs">Neurochemicals reduce inflammation & regenerate tissue.</p>
+              <p className="font-semibold">4. Restore</p>
+              <p className="text-gray-600 text-xs">Neurochemicals reduce inflammation & support tissue health.</p>
             </div>
           </div>
         </CardContent>

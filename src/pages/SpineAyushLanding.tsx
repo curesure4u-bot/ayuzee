@@ -258,7 +258,7 @@ export default function SpineAyushLanding() {
               {[
                 { phase: "Discover", title: "Understand Your Spine", desc: "AI-powered assessment finds exactly what's wrong — which level, which muscles, which pattern. No guessing.", what: "Posture analysis · Dosha evaluation · Spine Health Score · Personalized report", icon: Target },
                 { phase: "Relieve", title: "Feel Better Fast", desc: "Targeted therapies from 15 systems give relief. Most feel 40-60% better within 1-2 sessions.", what: "Kati/Greeva Basti · Acupuncture · Trigger Point therapy · Immediate care", icon: Zap },
-                { phase: "Learn", title: "Understand Why It Happened", desc: "13 learning modules teach you about YOUR specific condition. Knowledge = power to heal.", what: "Posture modules · Muscle imbalance theory · Your syndrome pattern · Self-assessment", icon: Brain },
+                { phase: "Learn", title: "Understand Why It Happened", desc: "13 learning modules teach you about YOUR specific condition. Knowledge = power to improve.", what: "Posture modules · Muscle imbalance theory · Your syndrome pattern · Self-assessment", icon: Brain },
                 { phase: "Rebuild", title: "Address the Underlying Imbalance", desc: "Corrective exercises + ongoing therapies address the actual imbalance — not just the symptom.", what: "4-phase corrective model · 15 therapy systems · Self-treatment mastery · Progress tracking", icon: Activity },
                 { phase: "Thrive", title: "Never Go Back", desc: "Community support, maintenance routines, and self-management keep you healthy for life.", what: "Community · Daily routines · Monthly check-ins · Lifelong wellness", icon: Star },
               ].map((step, i) => (
