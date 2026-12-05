@@ -1,0 +1,6 @@
+project_id = "ayuzee-v2"
+
+# Razorpay webhooks authenticate with their raw-body signature. Browser requests
+# carry a JWT validated by the actor-scoped Store RPCs.
+[functions.store-test-payments]
+verify_jwt = false

@@ -1,0 +1,17 @@
+# Dedicated admin deployment configuration. Apply to a separate site after owner approval.
+[build]
+  command = "npm run build:admin"
+  publish = "dist-admin"
+  edge_functions = ".admin-edge"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[edge_functions]]
+  function = "admin-origin"
+  path = "/*"
+
+[[redirects]]
+  from = "/*"
+  to = "/admin.html"
+  status = 200

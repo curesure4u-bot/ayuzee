@@ -1,0 +1,34 @@
+{
+  "name": "ayuzee-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "build:netlify": "node scripts/check-netlify.mjs && npm run build",
+    "build:admin": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json && vite build --mode admin && vite build --mode admin-edge"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.110.0",
+    "jose": "6.2.15",
+    "lucide-react": "1.23.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.0",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "jsdom": "20.0.3",
+    "typescript": "6.0.2",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  }
+}
